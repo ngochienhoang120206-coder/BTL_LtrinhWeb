@@ -1,0 +1,178 @@
+
+<!--Chỉ cần giữ nguyên <header> và <footer>, chuyển class is-active sang đúng mục menu của trang đó và viết nội dung riêng trong <main>--><!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Khám phá thực đơn Verde Sana: salad tươi, nước ép lạnh, smoothie và liệu trình Detox.">
+  <meta name="keywords" content="thực đơn Verde Sana, salad, cold-pressed juice, smoothie, detox">
+  <title>Thực đơn — Công ty TNHH Verde Sana</title>
+
+  <!-- Google Fonts chuẩn Tiếng Việt: Lora (Tiêu đề) & Be Vietnam Pro (Nội dung) -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;600;700&family=Lora:wght@600;700&display=swap" rel="stylesheet">
+  
+  <!-- CSS dùng chung từ public/assets/ -->
+  <link rel="stylesheet" href="../../public/assets/css/variables.css">
+  <link rel="stylesheet" href="../../public/assets/css/client.css">
+  <!-- Thêm CSS riêng của từng trang bên dưới dòng này nếu cần -->
+  <link rel="stylesheet" href="../../public/assets/css/products.css">
+</head>
+<body>
+  <!-- ==================== THANH THÔNG TIN NHANH ==================== -->
+  <div class="top-bar">
+    <div class="container top-bar__inner">
+      <span>Tươi mới mỗi ngày — Giao lạnh nội thành trong 45 phút</span>
+      <span>Hotline: <a href="tel:02838689999">02838689999</a> | Giờ mở cửa: 07:00 – 21:00</span>
+    </div>
+  </div>
+
+  <!-- ==================== HEADER & MENU RESPONSIVE ==================== -->
+  <header id="siteHeader" class="site-header">
+    <div class="container header-inner">
+      <a href="index.html" class="brand">
+        <img src="../../public/assets/images/brand/logo-verdesana.svg" alt="Logo Công ty TNHH Verde Sana" width="42" height="42">
+        <span class="brand__text">
+          <span class="brand__name">Verde Sana</span>
+          <span class="brand__tagline">FRESH SALAD & COLD-PRESSED</span>
+        </span>
+      </a>
+      <nav id="mainNav" class="main-nav" aria-label="Điều hướng chính">
+        <ul class="main-nav__list">
+          <li><a class="main-nav__link" href="index.html">Trang chủ</a></li>
+          <li><a class="main-nav__link" href="about.html">Giới thiệu</a></li>
+          <li><a class="main-nav__link is-active" href="products.html" aria-current="page">Thực đơn</a></li>
+          <li><a class="main-nav__link main-nav__link--accent" href="salad-builder.html">Tự trộn Salad & Bảng giá</a></li>
+          <li><a class="main-nav__link" href="news.html">Tin tức</a></li>
+          <li><a class="main-nav__link" href="faq.html">Hỏi/đáp</a></li>
+          <li><a class="main-nav__link" href="contact.html">Liên hệ</a></li>
+        </ul>
+      </nav>
+      <div class="header-actions">
+        <a href="cart.html" class="cart-btn" aria-label="Giỏ hàng của bạn">
+          <span>Giỏ hàng</span><span class="cart-btn__badge">0</span>
+        </a>
+        <a href="login.html" class="btn btn--outline">Đăng nhập</a>
+        <a href="register.html" class="btn btn--primary">Đăng ký</a>
+        <button id="mobileMenuToggle" class="mobile-toggle" type="button" aria-label="Mở menu điều hướng" aria-expanded="false">☰</button>
+      </div>
+    </div>
+  </header>
+
+  <!-- ==================== NỘI DUNG RIÊNG CỦA TỪNG TRANG ==================== -->
+  <main class="site-main catalog-page">
+    <div class="container products-container">
+      <nav class="products-breadcrumb" aria-label="Đường dẫn">
+        <a href="index.html">Trang chủ</a><span aria-hidden="true">/</span><span aria-current="page">Thực đơn</span>
+      </nav>
+      <section class="products-hero">
+        <div>
+          <p class="products-eyebrow">Ăn lành, sống xanh</p>
+          <h1>Thực đơn tươi mỗi ngày</h1>
+          <p>Khám phá 12 lựa chọn theo danh mục, thành phần và mức giá tham khảo.</p>
+        </div>
+        <a class="products-builder-link" href="salad-builder.html">Tự phối tô Salad của bạn <span aria-hidden="true">→</span></a>
+      </section>
+
+      <section class="catalog-section" aria-labelledby="catalog-title">
+        <div class="catalog-heading">
+          <div>
+            <p class="products-eyebrow">Chọn theo khẩu vị</p>
+            <h2 id="catalog-title">Món được yêu thích</h2>
+          </div>
+          <p id="catalogResultCount" class="catalog-result-count" aria-live="polite"></p>
+        </div>
+        <form id="catalogFilters" class="catalog-filters">
+          <label class="catalog-search">
+            <span>Tìm món ăn</span>
+            <input id="catalogSearch" type="search" placeholder="Tên món, nguyên liệu..." autocomplete="off">
+          </label>
+          <label>
+            <span>Danh mục</span>
+            <select id="catalogCategory">
+              <option value="">Tất cả danh mục</option>
+              <option value="salad">Salad</option>
+              <option value="juice">Cold-Pressed Juice</option>
+              <option value="smoothie">Smoothie</option>
+              <option value="detox">Detox</option>
+            </select>
+          </label>
+          <label>
+            <span>Mức giá</span>
+            <select id="catalogPrice">
+              <option value="">Mọi mức giá</option>
+              <option value="under-80000">Dưới 80.000₫</option>
+              <option value="80000-150000">80.000₫ – 150.000₫</option>
+              <option value="over-150000">Trên 150.000₫</option>
+            </select>
+          </label>
+          <label>
+            <span>Mục tiêu sức khỏe</span>
+            <select id="catalogGoal">
+              <option value="">Tất cả mục tiêu</option>
+              <option value="light">Bữa ăn nhẹ</option>
+              <option value="protein">Giàu đạm</option>
+              <option value="energy">Bổ sung năng lượng</option>
+              <option value="detox">Thanh lọc</option>
+            </select>
+          </label>
+          <button class="products-filter-button" type="submit">Lọc thực đơn</button>
+          <button class="products-reset-button" id="catalogReset" type="reset">Xóa lọc</button>
+        </form>
+
+        <div id="productGrid" class="product-grid" aria-live="polite"></div>
+        <nav id="catalogPagination" class="products-pagination" aria-label="Phân trang thực đơn"></nav>
+      </section>
+    </div>
+  </main>
+
+  <!-- ==================== FOOTER DÙNG CHUNG ==================== -->
+  <footer class="site-footer">
+    <div class="container">
+      <div class="footer-grid">
+        <div>
+          <h2 class="footer-title">Công ty TNHH Verde Sana</h2>
+          <p class="footer-text">Chuyên cung cấp mô hình Build-Your-Own Salad kết hợp Sauce tự chọn, nước ép lạnh (Cold-Pressed Juice), sinh tố dinh dưỡng (Smoothie) và liệu trình Detox nguyên chất.</p>
+          <p class="footer-text">Địa chỉ: 268 Lý Thường Kiệt, Quận 10, TP. Hồ Chí Minh</p>
+        </div>
+        <div>
+          <h2 class="footer-title">Khám phá</h2>
+          <ul class="footer-links">
+            <li><a href="about.html">Về Verde Sana</a></li>
+            <li><a href="products.html">Thực đơn Sản phẩm</a></li>
+            <li><a href="salad-builder.html">Tự trộn Salad & Bảng giá</a></li>
+            <li><a href="news.html">Kiến thức dinh dưỡng</a></li>
+          </ul>
+        </div>
+        <div>
+          <h2 class="footer-title">Hỗ trợ khách hàng</h2>
+          <ul class="footer-links">
+            <li><a href="faq.html">Câu hỏi thường gặp (FAQ)</a></li>
+            <li><a href="contact.html">Liên hệ & Đặt tiệc doanh nghiệp</a></li>
+            <li><a href="profile.html">Tài khoản thành viên</a></li>
+            <li><a href="my-orders.html">Tra cứu lịch sử đơn hàng</a></li>
+          </ul>
+        </div>
+        <div>
+          <h2 class="footer-title">Liên hệ nhanh</h2>
+          <p class="footer-text">Email: lienhe@verdesana.vn</p>
+          <p class="footer-text">Hotline: 028 3868 9999</p>
+          <p class="footer-text">Thời gian phục vụ: 07:00 – 21:00 (Thứ 2 – Chủ nhật)</p>
+        </div>
+      </div>
+      <div class="footer-bottom">
+        <div class="footer-bottom__inner">
+          <span>© 2026 Công ty TNHH Verde Sana. Bảo lưu mọi quyền.</span>
+          <span>Chuẩn HTML5/CSS3 W3C • Thiết kế Responsive</span>
+        </div>
+      </div>
+    </div>
+  </footer>
+  <script src="../../public/assets/js/main.js"></script>
+  <script src="../../public/assets/js/validator.js"></script>
+  <!-- Thêm JS riêng của từng trang (vd: salad-builder.js, cart.js, upload-preview.js) bên dưới -->
+  <script src="../../public/assets/js/cart.js"></script>
+  <script src="../../public/assets/js/salad-builder.js"></script>
+</body>
+</html>

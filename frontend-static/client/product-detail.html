@@ -4,9 +4,9 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <meta name="description" content="Công ty TNHH Verde Sana — Build-Your-Own Salad kết hợp Sauce tự chọn, Cold-Pressed Juice, Smoothie và Detox nguyên chất.">
+  <meta name="description" content="Xem chi tiết sản phẩm Verde Sana, thành phần, dinh dưỡng và lựa chọn dung tích.">
   <meta name="keywords" content="Verde Sana, salad tự trộn, nước ép lạnh, cold-pressed juice, smoothie, detox">
-  <title>Tên trang — Công ty TNHH Verde Sana</title>
+  <title>Chi tiết sản phẩm — Công ty TNHH Verde Sana</title>
 
   <!-- Google Fonts chuẩn Tiếng Việt: Lora (Tiêu đề) & Be Vietnam Pro (Nội dung) -->
   <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -17,13 +17,14 @@
   <link rel="stylesheet" href="../../public/assets/css/variables.css">
   <link rel="stylesheet" href="../../public/assets/css/client.css">
   <!-- Thêm CSS riêng của từng trang bên dưới dòng này nếu cần -->
+  <link rel="stylesheet" href="../../public/assets/css/products.css">
 </head>
 <body>
   <!-- ==================== THANH THÔNG TIN NHANH ==================== -->
   <div class="top-bar">
     <div class="container top-bar__inner">
       <span>Tươi mới mỗi ngày — Giao lạnh nội thành trong 45 phút</span>
-      <span>Hotline: <a href="tel:02838689999">028 3868 9999</a> | Giờ mở cửa: 07:00 – 21:00</span>
+      <span>Hotline: <a href="tel:02838689999">02838689999</a> | Giờ mở cửa: 07:00 – 21:00</span>
     </div>
   </div>
 
@@ -31,7 +32,7 @@
   <header id="siteHeader" class="site-header">
     <div class="container header-inner">
       <a href="index.html" class="brand">
-        <img src="../../public/assets/images/logo-verdesana.svg" alt="Logo Công ty TNHH Verde Sana" width="42" height="42">
+        <img src="../../public/assets/images/brand/logo-verdesana.svg" alt="Logo Công ty TNHH Verde Sana" width="42" height="42">
         <span class="brand__text">
           <span class="brand__name">Verde Sana</span>
           <span class="brand__tagline">FRESH SALAD & COLD-PRESSED</span>
@@ -40,9 +41,9 @@
 
       <nav id="mainNav" class="main-nav" aria-label="Điều hướng chính">
         <ul class="main-nav__list">
-          <li><a class="main-nav__link is-active" href="index.html">Trang chủ</a></li>
+          <li><a class="main-nav__link" href="index.html">Trang chủ</a></li>
           <li><a class="main-nav__link" href="about.html">Giới thiệu</a></li>
-          <li><a class="main-nav__link" href="products.html">Thực đơn</a></li>
+          <li><a class="main-nav__link is-active" href="products.html" aria-current="page">Thực đơn</a></li>
           <li><a class="main-nav__link main-nav__link--accent" href="salad-builder.html">Tự trộn Salad & Bảng giá</a></li>
           <li><a class="main-nav__link" href="news.html">Tin tức</a></li>
           <li><a class="main-nav__link" href="faq.html">Hỏi/đáp</a></li>
@@ -64,10 +65,77 @@
 
   <!-- ==================== NỘI DUNG RIÊNG CỦA TỪNG TRANG ==================== -->
   <main class="site-main">
-    <div class="container" style="padding-top: 40px; padding-bottom: 40px;">
-      <!-- Thành viên viết toàn bộ nội dung trang của mình tại đây -->
-      <h1>Tiêu đề trang mẫu</h1>
-      <p>Thay thế vùng này bằng nội dung HTML5 chuẩn W3C của trang tương ứng.</p>
+    <div class="container products-container product-detail-page">
+      <nav class="products-breadcrumb" aria-label="Đường dẫn">
+        <a href="index.html">Trang chủ</a><span aria-hidden="true">/</span><a href="products.html">Thực đơn</a><span aria-hidden="true">/</span><span aria-current="page">Chi tiết sản phẩm</span>
+      </nav>
+      <p id="detailFeedback" class="detail-feedback" role="status" aria-live="polite"></p>
+      <section class="product-detail-layout" aria-labelledby="detailName">
+        <div class="product-gallery">
+          <div class="product-gallery__main">
+            <img id="detailMainImage" src="../../public/assets/images/products/juice-green-detox.jpg" alt="Green Detox Juice" width="720" height="560">
+          </div>
+          <div id="detailThumbnails" class="product-gallery__thumbs" role="group" aria-label="Ảnh sản phẩm">
+            <button type="button" class="product-thumb is-active" data-gallery-image="../../public/assets/images/products/juice-green-detox.jpg" aria-label="Xem ảnh sản phẩm">
+              <img src="../../public/assets/images/products/juice-green-detox.jpg" alt="" width="90" height="72">
+            </button>
+            <button type="button" class="product-thumb product-thumb--zoom is-active" data-gallery-image="../../public/assets/images/products/juice-green-detox.jpg" aria-label="Xem ảnh cận cảnh">
+              <img src="../../public/assets/images/products/juice-green-detox.jpg" alt="" width="90" height="72">
+            </button>
+          </div>
+        </div>
+        <div class="product-detail-copy">
+          <span id="detailCategory" class="product-category product-category--juice">Cold-Pressed Juice</span>
+          <p class="products-eyebrow">Tươi mới mỗi ngày</p>
+          <h1 id="detailName">Green Detox Juice</h1>
+          <p id="detailDescription" class="product-detail-description">Thức uống phối hợp táo, dưa leo và rau xanh, có hương vị thanh nhẹ.</p>
+          <p id="detailLongDescription" class="product-detail-description"></p>
+          <div id="detailIngredientsBlock" class="detail-product-facts" hidden>
+            <h2>Thành phần</h2>
+            <ul id="detailIngredients"></ul>
+          </div>
+          <div id="detailSauceBlock" class="detail-product-facts" hidden>
+            <h2>Tùy chọn Sauce</h2>
+            <ul id="detailSauceOptions"></ul>
+          </div>
+          <div class="detail-price-row"><strong id="detailPrice">49.000₫</strong><span>Giá trong thực đơn mẫu</span></div>
+          <p id="detailServing" class="detail-serving" hidden></p>
+          <div class="detail-variant-row">
+            <label for="productVariant">Dung tích</label>
+            <select id="productVariant"></select>
+          </div>
+          <p id="detailVariantNote" class="detail-variant-note" role="status" aria-live="polite"></p>
+          <div class="detail-nutrition" role="group" aria-labelledby="nutrition-title">
+            <h2 id="nutrition-title">Thông tin dinh dưỡng</h2>
+            <p class="detail-nutrition-note">Số liệu dinh dưỡng là thông tin minh họa; mục chưa có dữ liệu sẽ được ghi rõ.</p>
+            <dl>
+              <div><dt>Năng lượng</dt><dd><span id="detailKcal">Chưa cập nhật</span><span id="detailKcalUnit" class="nutrition-unit" hidden> kcal</span></dd></div>
+              <div><dt>Protein</dt><dd><span id="detailProtein">Chưa cập nhật</span><span id="detailProteinUnit" class="nutrition-unit" hidden> g</span></dd></div>
+              <div><dt>Carb</dt><dd><span id="detailCarbs">Chưa cập nhật</span><span id="detailCarbsUnit" class="nutrition-unit" hidden> g</span></dd></div>
+              <div><dt>Fat</dt><dd><span id="detailFat">Chưa cập nhật</span><span id="detailFatUnit" class="nutrition-unit" hidden> g</span></dd></div>
+            </dl>
+          </div>
+          <button id="detailAddToCart" class="products-filter-button detail-add-button" type="button">Thêm vào giỏ hàng</button>
+          <p class="detail-delivery-note">Giao lạnh nội thành trong 45 phút · Miễn phí giao hàng từ 250.000₫</p>
+        </div>
+      </section>
+
+      <section class="detail-reviews" aria-labelledby="reviews-title">
+        <div>
+          <p class="products-eyebrow">Chia sẻ trải nghiệm</p>
+          <h2 id="reviews-title">Đánh giá từ thành viên</h2>
+          <p>Phần đánh giá sao sẽ được mở khi tài khoản thành viên được kết nối.</p>
+        </div>
+        <div class="review-placeholder" role="group" aria-label="Chưa có đánh giá">
+          <span class="review-stars" aria-hidden="true">★★★★★</span>
+          <strong>Đánh giá thành viên</strong>
+          <span>Chưa có đánh giá cho sản phẩm này</span>
+        </div>
+      </section>
+      <section class="related-products" aria-labelledby="related-title">
+        <div class="section-heading"><div><p class="products-eyebrow">Thử thêm vị mới</p><h2 id="related-title">Sản phẩm liên quan</h2></div></div>
+        <div id="relatedProductGrid" class="product-grid product-grid--related"></div>
+      </section>
     </div>
   </main>
 
@@ -122,5 +190,7 @@
   <script src="../../public/assets/js/main.js"></script>
   <script src="../../public/assets/js/validator.js"></script>
   <!-- Thêm JS riêng của từng trang (vd: salad-builder.js, cart.js, upload-preview.js) bên dưới -->
+  <script src="../../public/assets/js/cart.js"></script>
+  <script src="../../public/assets/js/salad-builder.js"></script>
 </body>
 </html>
