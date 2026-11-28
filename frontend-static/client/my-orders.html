@@ -4,9 +4,9 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <meta name="description" content="Công ty TNHH Verde Sana — Build-Your-Own Salad kết hợp Sauce tự chọn, Cold-Pressed Juice, Smoothie và Detox nguyên chất.">
+  <meta name="description" content="Theo dõi đơn hàng và lịch sử mua sắm tại Verde Sana.">
   <meta name="keywords" content="Verde Sana, salad tự trộn, nước ép lạnh, cold-pressed juice, smoothie, detox">
-  <title>Tên trang — Công ty TNHH Verde Sana</title>
+  <title>Đơn hàng của tôi — Công ty TNHH Verde Sana</title>
 
   <!-- Google Fonts chuẩn Tiếng Việt: Lora (Tiêu đề) & Be Vietnam Pro (Nội dung) -->
   <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -17,13 +17,14 @@
   <link rel="stylesheet" href="../../public/assets/css/variables.css">
   <link rel="stylesheet" href="../../public/assets/css/client.css">
   <!-- Thêm CSS riêng của từng trang bên dưới dòng này nếu cần -->
+  <link rel="stylesheet" href="../../public/assets/css/cart-orders.css">
 </head>
 <body>
   <!-- ==================== THANH THÔNG TIN NHANH ==================== -->
   <div class="top-bar">
     <div class="container top-bar__inner">
       <span>Tươi mới mỗi ngày — Giao lạnh nội thành trong 45 phút</span>
-      <span>Hotline: <a href="tel:02838689999">028 3868 9999</a> | Giờ mở cửa: 07:00 – 21:00</span>
+      <span>Hotline: <a href="tel:02838689999">02838689999</a> | Giờ mở cửa: 07:00 – 21:00</span>
     </div>
   </div>
 
@@ -31,7 +32,7 @@
   <header id="siteHeader" class="site-header">
     <div class="container header-inner">
       <a href="index.html" class="brand">
-        <img src="../../public/assets/images/logo-verdesana.svg" alt="Logo Công ty TNHH Verde Sana" width="42" height="42">
+        <img src="../../public/assets/images/brand/logo-verdesana.svg" alt="Logo Công ty TNHH Verde Sana" width="42" height="42">
         <span class="brand__text">
           <span class="brand__name">Verde Sana</span>
           <span class="brand__tagline">FRESH SALAD & COLD-PRESSED</span>
@@ -40,7 +41,7 @@
 
       <nav id="mainNav" class="main-nav" aria-label="Điều hướng chính">
         <ul class="main-nav__list">
-          <li><a class="main-nav__link is-active" href="index.html">Trang chủ</a></li>
+          <li><a class="main-nav__link" href="index.html">Trang chủ</a></li>
           <li><a class="main-nav__link" href="about.html">Giới thiệu</a></li>
           <li><a class="main-nav__link" href="products.html">Thực đơn</a></li>
           <li><a class="main-nav__link main-nav__link--accent" href="salad-builder.html">Tự trộn Salad & Bảng giá</a></li>
@@ -64,10 +65,74 @@
 
   <!-- ==================== NỘI DUNG RIÊNG CỦA TỪNG TRANG ==================== -->
   <main class="site-main">
-    <div class="container" style="padding-top: 40px; padding-bottom: 40px;">
-      <!-- Thành viên viết toàn bộ nội dung trang của mình tại đây -->
-      <h1>Tiêu đề trang mẫu</h1>
-      <p>Thay thế vùng này bằng nội dung HTML5 chuẩn W3C của trang tương ứng.</p>
+    <div class="container cart-orders-container">
+      <nav class="commerce-breadcrumb" aria-label="Đường dẫn">
+        <a href="index.html">Trang chủ</a><span aria-hidden="true">/</span><span aria-current="page">Tài khoản</span>
+      </nav>
+      <div class="commerce-page-heading">
+        <div>
+          <p class="commerce-eyebrow">Khu vực thành viên</p>
+          <h1>Xin chào, bạn!</h1>
+          <p class="commerce-lead">Theo dõi đơn hàng và những món ngon bạn đã chọn.</p>
+        </div>
+        <a class="commerce-primary-button heading-action" href="products.html">Khám phá thực đơn</a>
+      </div>
+
+      <p class="commerce-feedback" id="orderPlacedFeedback" role="status" hidden></p>
+      <div class="member-layout">
+        <aside class="commerce-card member-sidebar" aria-label="Điều hướng tài khoản">
+          <div class="member-profile">
+            <span class="member-avatar" aria-hidden="true">VS</span>
+            <div><strong>Thành viên Verde Sana</strong><span>Khách hàng thân thiết</span></div>
+          </div>
+          <nav class="member-nav" aria-label="Các mục tài khoản">
+            <a href="profile.html">Tổng quan tài khoản</a>
+            <a href="profile.html">Thông tin cá nhân</a>
+            <a class="is-current" href="my-orders.html" aria-current="page">Đơn hàng của tôi</a>
+            <a href="change-password.html">Đổi mật khẩu</a>
+            <a href="login.html">Đăng xuất</a>
+          </nav>
+        </aside>
+
+        <section class="commerce-card member-orders-card" aria-labelledby="member-orders-title">
+          <div class="commerce-card__heading member-orders-heading">
+            <div>
+              <h2 id="member-orders-title">Lịch sử đơn hàng</h2>
+              <p id="memberOrdersCount">Lịch sử minh họa; đơn mới sẽ lưu trong trình duyệt này.</p>
+            </div>
+            <label class="member-order-filter">
+              <span class="visually-hidden">Lọc đơn hàng theo trạng thái</span>
+              <select id="memberOrderStatus" class="commerce-input">
+                <option value="">Tất cả trạng thái</option>
+                <option value="Chờ xác nhận">Chờ xác nhận</option>
+                <option value="Đang pha chế">Đang pha chế</option>
+                <option value="Đang giao">Đang giao</option>
+                <option value="Hoàn thành">Hoàn thành</option>
+                <option value="Đã hủy">Đã hủy</option>
+              </select>
+            </label>
+          </div>
+          <div class="commerce-table-wrap">
+            <table class="commerce-table orders-table">
+              <caption class="visually-hidden">Lịch sử đơn hàng thành viên</caption>
+              <thead>
+                <tr>
+                  <th scope="col">Mã đơn / Ngày đặt</th>
+                  <th scope="col">Món ăn</th>
+                  <th scope="col">Tổng tiền</th>
+                  <th scope="col">Trạng thái</th>
+                  <th scope="col">Chi tiết</th>
+                </tr>
+              </thead>
+              <tbody id="memberOrdersBody"></tbody>
+            </table>
+          </div>
+          <div class="commerce-pagination">
+            <p id="memberOrdersPageInfo" class="pagination-info"></p>
+            <nav id="memberOrdersPagination" aria-label="Phân trang đơn hàng"></nav>
+          </div>
+        </section>
+      </div>
     </div>
   </main>
 
@@ -122,5 +187,6 @@
   <script src="../../public/assets/js/main.js"></script>
   <script src="../../public/assets/js/validator.js"></script>
   <!-- Thêm JS riêng của từng trang (vd: salad-builder.js, cart.js, upload-preview.js) bên dưới -->
+  <script src="../../public/assets/js/cart.js"></script>
 </body>
 </html>
