@@ -1,22 +1,22 @@
-<!--Chỉ cần giữ nguyên <header> và <footer>, chuyển class is-active sang đúng mục menu của trang đó và viết nội dung riêng trong <main>-->
-<!DOCTYPE html>
+<!--Chỉ cần giữ nguyên <header> và <footer>, chuyển class is-active sang đúng mục menu của trang đó và viết nội dung riêng trong <main>--><!DOCTYPE html>
 <html lang="vi">
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <meta name="description" content="Công ty TNHH Verde Sana — Build-Your-Own Salad kết hợp Sauce tự chọn, Cold-Pressed Juice, Smoothie và Detox nguyên chất.">
   <meta name="keywords" content="Verde Sana, salad tự trộn, nước ép lạnh, cold-pressed juice, smoothie, detox">
-  <title>Tên trang — Công ty TNHH Verde Sana</title>
+  <title>Đăng ký — Công ty TNHH Verde Sana</title>
 
   <!-- Google Fonts chuẩn Tiếng Việt: Lora (Tiêu đề) & Be Vietnam Pro (Nội dung) -->
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;600;700&family=Lora:wght@600;700&display=swap" rel="stylesheet">
-
+  
   <!-- CSS dùng chung từ public/assets/ -->
   <link rel="stylesheet" href="../../public/assets/css/variables.css">
   <link rel="stylesheet" href="../../public/assets/css/client.css">
   <!-- Thêm CSS riêng của từng trang bên dưới dòng này nếu cần -->
+  <link rel="stylesheet" href="../../public/assets/css/auth.css">
 </head>
 <body>
   <!-- ==================== THANH THÔNG TIN NHANH ==================== -->
@@ -31,7 +31,7 @@
   <header id="siteHeader" class="site-header">
     <div class="container header-inner">
       <a href="index.html" class="brand">
-        <img src="../../public/assets/images/logo-verdesana.svg" alt="Logo Công ty TNHH Verde Sana" width="42" height="42">
+        <img src="../../public/assets/images/brand/logo-verdesana.svg" alt="Logo Công ty TNHH Verde Sana" width="42" height="42">
         <span class="brand__text">
           <span class="brand__name">Verde Sana</span>
           <span class="brand__tagline">FRESH SALAD & COLD-PRESSED</span>
@@ -40,7 +40,7 @@
 
       <nav id="mainNav" class="main-nav" aria-label="Điều hướng chính">
         <ul class="main-nav__list">
-          <li><a class="main-nav__link is-active" href="index.html">Trang chủ</a></li>
+          <li><a class="main-nav__link" href="index.html">Trang chủ</a></li>
           <li><a class="main-nav__link" href="about.html">Giới thiệu</a></li>
           <li><a class="main-nav__link" href="products.html">Thực đơn</a></li>
           <li><a class="main-nav__link main-nav__link--accent" href="salad-builder.html">Tự trộn Salad & Bảng giá</a></li>
@@ -63,12 +63,66 @@
   </header>
 
   <!-- ==================== NỘI DUNG RIÊNG CỦA TỪNG TRANG ==================== -->
-  <main class="site-main">
-    <div class="container" style="padding-top: 40px; padding-bottom: 40px;">
-      <!-- Thành viên viết toàn bộ nội dung trang của mình tại đây -->
-      <h1>Tiêu đề trang mẫu</h1>
-      <p>Thay thế vùng này bằng nội dung HTML5 chuẩn W3C của trang tương ứng.</p>
-    </div>
+  <main class="auth-shell auth-shell--register">
+    <aside class="auth-banner" aria-label="Thông điệp Verde Sana"></aside>
+
+    <section class="auth-panel" aria-labelledby="register-title">
+      <div class="auth-panel__inner">
+        <a class="auth-mobile-brand" href="index.html">
+          <img src="../../public/assets/images/brand/logo-verdesana.svg" alt="" width="40" height="40">
+          <span>Verde Sana</span>
+        </a>
+
+        <div class="auth-heading">
+          <h1 id="register-title">Tạo tài khoản</h1>
+          <p>Đăng ký để cùng chúng tôi sống xanh mỗi ngày.</p>
+        </div>
+
+        <div class="auth-notice auth-notice--success" id="register-message" role="status" hidden>
+          Thông tin hợp lệ. Tính năng tạo tài khoản sẽ được kết nối trong giai đoạn tiếp theo.
+        </div>
+
+        <form class="auth-form" action="#" method="post" data-validate="true" novalidate>
+          <div class="auth-field">
+            <label for="register-name">Họ và tên</label>
+            <input class="auth-input" id="register-name" name="name" type="text" autocomplete="name" placeholder="Nguyễn Văn An" required data-msg-required="Vui lòng nhập họ và tên.">
+          </div>
+
+          <div class="auth-field">
+            <label for="register-email">Email</label>
+            <input class="auth-input" id="register-email" name="email" type="email" autocomplete="email" placeholder="ban@example.com" required data-msg-required="Vui lòng nhập email.">
+          </div>
+
+          <div class="auth-field">
+            <label for="register-phone">Số điện thoại</label>
+            <input class="auth-input" id="register-phone" name="phone" type="tel" inputmode="tel" autocomplete="tel" placeholder="0901234567" data-rule="phone" required data-msg-required="Vui lòng nhập số điện thoại.">
+          </div>
+
+          <div class="auth-field">
+            <label for="register-password">Mật khẩu</label>
+            <input class="auth-input" id="register-password" name="password" type="password" autocomplete="new-password" placeholder="Tối thiểu 8 ký tự" minlength="8" required data-msg-required="Vui lòng tạo mật khẩu.">
+          </div>
+
+          <div class="auth-field">
+            <label for="register-confirm-password">Xác nhận mật khẩu</label>
+            <input class="auth-input" id="register-confirm-password" name="password_confirmation" type="password" autocomplete="new-password" placeholder="Nhập lại mật khẩu" minlength="8" data-match="#register-password" required data-msg-required="Vui lòng xác nhận mật khẩu.">
+          </div>
+
+          <div class="auth-terms">
+            <label class="auth-check" for="register-terms">
+              <input id="register-terms" type="checkbox" name="terms" required aria-describedby="terms-error">
+              <span>Tôi đồng ý với điều khoản sử dụng và chính sách bảo mật.</span>
+            </label>
+            <span class="form-error" id="terms-error" hidden>Vui lòng đồng ý với điều khoản để tiếp tục.</span>
+          </div>
+
+          <button class="auth-submit" type="submit">Tạo tài khoản</button>
+        </form>
+
+        <p class="auth-switch">Đã có tài khoản? <a href="login.html">Đăng nhập</a></p>
+        <p class="auth-legal">Thông tin của bạn được sử dụng để hỗ trợ trải nghiệm thành viên Verde Sana.</p>
+      </div>
+    </section>
   </main>
 
   <!-- ==================== FOOTER DÙNG CHUNG ==================== -->
@@ -122,5 +176,38 @@
   <script src="../../public/assets/js/main.js"></script>
   <script src="../../public/assets/js/validator.js"></script>
   <!-- Thêm JS riêng của từng trang (vd: salad-builder.js, cart.js, upload-preview.js) bên dưới -->
+  <script>
+    document.addEventListener('DOMContentLoaded', function () {
+      const form = document.querySelector('.auth-form');
+      const terms = document.getElementById('register-terms');
+      const termsError = document.getElementById('terms-error');
+      const message = document.getElementById('register-message');
+
+      function updateTermsError() {
+        const hasError = !terms.checked;
+        termsError.hidden = !hasError;
+        terms.setAttribute('aria-invalid', String(hasError));
+        if (!hasError) {
+          message.hidden = true;
+        }
+      }
+
+      terms.addEventListener('change', updateTermsError);
+      form.addEventListener('submit', function (event) {
+        if (!terms.checked) {
+          event.preventDefault();
+          updateTermsError();
+          terms.focus();
+          return;
+        }
+        if (form.querySelector('.is-invalid')) {
+          message.hidden = true;
+          return;
+        }
+        event.preventDefault();
+        message.hidden = false;
+      });
+    });
+  </script>
 </body>
 </html>
