@@ -1,11 +1,10 @@
-<!--Chỉ cần giữ nguyên <header> và <footer>, chuyển class is-active sang đúng mục menu của trang đó và viết nội dung riêng trong <main>-->
 <!DOCTYPE html>
 <html lang="vi">
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <meta name="description" content="Công ty TNHH Verde Sana — Build-Your-Own Salad kết hợp Sauce tự chọn, Cold-Pressed Juice, Smoothie và Detox nguyên chất.">
-  <meta name="keywords" content="Verde Sana, salad tự trộn, nước ép lạnh, cold-pressed juice, smoothie, detox">
+  <meta name="description" content="Verde Sana mang đến các lựa chọn Salad trộn theo ý thích (Build-Your-Own Salad), nước ép lạnh Cold-Pressed Juice, Smoothie và Detox từ nguyên liệu tươi mỗi ngày.">
+  <meta name="keywords" content="Verde Sana, salad tự trộn, build-your-own salad, nước ép lạnh, cold-pressed juice, smoothie, detox">
   <title>Trang chủ — Công ty TNHH Verde Sana</title>
   <link rel="icon" type="image/png" href="../../public/assets/images/brand/favicon.png">
 
@@ -14,17 +13,17 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;600;700&family=Lora:wght@600;700&display=swap" rel="stylesheet">
 
-  <!-- CSS dùng chung từ public/assets/ -->
+  <!-- CSS dùng chung & CSS riêng phân hệ [R1] -->
   <link rel="stylesheet" href="../../public/assets/css/variables.css">
   <link rel="stylesheet" href="../../public/assets/css/client.css">
-  <!-- Thêm CSS riêng của từng trang bên dưới dòng này nếu cần -->
+  <link rel="stylesheet" href="../../public/assets/css/home-contact.css">
 </head>
 <body>
   <!-- ==================== THANH THÔNG TIN NHANH ==================== -->
   <div class="top-bar">
     <div class="container top-bar__inner">
-      <span>Tươi xanh mỗi ngày - Trọn vị lành mạnh</span>
-      <span>Hotline: <a href="tel:02838689999">028 3868 9999</a> | Giờ mở cửa: 08:00 - 20:00 (Thứ Hai - Chủ Nhật)</span>
+      <span>Tươi xanh mỗi ngày – Trọn vị lành mạnh</span>
+      <span>Hotline: <a href="tel:02838689999">028 3868 9999</a> | Giờ mở cửa: 08:00 – 20:00 (Thứ Hai – Chủ Nhật)</span>
     </div>
   </div>
 
@@ -54,7 +53,7 @@
       <div class="header-actions">
         <a href="cart.html" class="cart-btn" aria-label="Giỏ hàng của bạn">
           <span>Giỏ hàng</span>
-          <span class="cart-btn__badge">0</span>
+          <span id="headerCartBadge" class="cart-btn__badge">0</span>
         </a>
         <a href="login.html" class="btn btn--outline">Đăng nhập</a>
         <a href="register.html" class="btn btn--primary">Đăng ký</a>
@@ -63,14 +62,331 @@
     </div>
   </header>
 
-  <!-- ==================== NỘI DUNG RIÊNG CỦA TỪNG TRANG ==================== -->
   <main class="site-main">
-    <div class="container" style="padding-top: 40px; padding-bottom: 40px;">
-      <!-- Thành viên viết toàn bộ nội dung trang của mình tại đây -->
-      <h1>Tiêu đề trang mẫu</h1>
-      <p>Thay thế vùng này bằng nội dung HTML5 chuẩn W3C của trang tương ứng.</p>
+<!-- 1. BANNER CAROUSEL (3 SLIDE) -->
+    <div id="heroCarousel" class="hero-carousel" role="region" aria-label="Banner nổi bật Verde Sana">
+      <div id="heroTrack" class="hero-carousel__track">
+        <!-- Slide 1 -->
+        <div class="hero-slide">
+          <img class="hero-slide__img" src="../../public/assets/images/banners/hero-01-tuoi-ngon.jpg" alt="Tô Salad đầy màu sắc và thức uống tươi ngon tại Verde Sana" width="1600" height="720">
+          <div class="hero-slide__overlay" aria-hidden="true"></div>
+          <div class="container">
+            <div class="hero-slide__content">
+              <span class="hero-slide__badge">Verde Sana • Tươi xanh mỗi ngày</span>
+              <h1 class="hero-slide__title">Tươi ngon trong từng lựa chọn</h1>
+              <p class="hero-slide__desc">Khám phá những tô Salad đầy màu sắc và thức uống được chuẩn bị từ các nguyên liệu đa dạng, phù hợp với nhịp sống năng động.</p>
+              <div class="hero-slide__actions">
+                <a href="products.html" class="btn btn--accent">Khám phá thực đơn</a>
+                <a href="salad-builder.html" class="btn btn--primary">Tự trộn Salad ngay</a>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Slide 2 -->
+        <div class="hero-slide">
+          <img class="hero-slide__img" src="../../public/assets/images/banners/hero-02-tu-tron-salad.jpg" alt="Khách hàng tự chọn nền rau, protein, topping và Sauce tại Verde Sana" width="1600" height="720" loading="lazy">
+          <div class="hero-slide__overlay" aria-hidden="true"></div>
+          <div class="container">
+            <div class="hero-slide__content">
+              <span class="hero-slide__badge">Build-Your-Own Salad</span>
+              <h2 class="hero-slide__title">Tạo nên tô Salad của riêng bạn</h2>
+              <p class="hero-slide__desc">Tự chọn nền rau, protein, topping và Sauce để kết hợp thành món ăn theo sở thích.</p>
+              <div class="hero-slide__actions">
+                <a href="salad-builder.html" class="btn btn--accent">Tự trộn Salad ngay</a>
+                <a href="products.html" class="btn btn--primary">Xem thực đơn mẫu</a>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Slide 3 -->
+        <div class="hero-slide">
+          <img class="hero-slide__img" src="../../public/assets/images/banners/hero-03-lua-chon-xanh.jpg" alt="Nước ép lạnh Cold-Pressed Juice, Smoothie và combo Detox Verde Sana" width="1600" height="720" loading="lazy">
+          <div class="hero-slide__overlay" aria-hidden="true"></div>
+          <div class="container">
+            <div class="hero-slide__content">
+              <span class="hero-slide__badge">Cold-Pressed & Detox</span>
+              <h2 class="hero-slide__title">Thêm lựa chọn xanh cho mỗi ngày</h2>
+              <p class="hero-slide__desc">Salad, nước ép lạnh và Smoothie – nhiều lựa chọn để bạn làm mới thực đơn hàng ngày.</p>
+              <div class="hero-slide__actions">
+                <a href="products.html" class="btn btn--accent">Xem sản phẩm</a>
+                <a href="about.html" class="btn btn--primary">Về Verde Sana</a>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <button id="heroPrev" class="hero-carousel__btn hero-carousel__btn--prev" type="button" aria-label="Slide trước">❮</button>
+      <button id="heroNext" class="hero-carousel__btn hero-carousel__btn--next" type="button" aria-label="Slide tiếp theo">❯</button>
+
+      <div class="hero-carousel__dots" role="tablist" aria-label="Chọn slide banner">
+        <button class="hero-carousel__dot is-active" type="button" data-slide="0" aria-label="Xem banner 1" aria-pressed="true"></button>
+        <button class="hero-carousel__dot" type="button" data-slide="1" aria-label="Xem banner 2" aria-pressed="false"></button>
+        <button class="hero-carousel__dot" type="button" data-slide="2" aria-label="Xem banner 3" aria-pressed="false"></button>
+      </div>
     </div>
+
+    <!-- 2. GIỚI THIỆU NGẮN & 4 GIÁ TRỊ THƯƠNG HIỆU -->
+    <section class="r1-section">
+      <div class="container">
+        <div class="r1-section-head r1-section-head--center r1-reveal">
+          <span class="r1-eyebrow">Về thương hiệu Verde Sana</span>
+          <h2 class="r1-section-title">Tươi xanh mỗi ngày – Trọn vị lành mạnh</h2>
+          <p class="r1-section-desc">Verde Sana kết hợp nguyên liệu tươi, công thức đa dạng và trải nghiệm tự chọn thành phần để mang đến những món Salad cùng thức uống dinh dưỡng. Từ một tô Salad hoàn chỉnh đến lựa chọn Build-Your-Own Salad, bạn có thể khám phá thực đơn theo khẩu vị riêng.</p>
+        </div>
+
+        <div class="values-grid">
+          <article class="value-card r1-reveal">
+            <span class="value-card__num">01</span>
+            <h3 class="value-card__title">Tươi mới</h3>
+            <p class="value-card__desc">Ưu tiên nguyên liệu tươi sạch mỗi ngày và cách chế biến phù hợp để giữ trọn hương vị tự nhiên.</p>
+          </article>
+
+          <article class="value-card r1-reveal">
+            <span class="value-card__num">02</span>
+            <h3 class="value-card__title">Linh hoạt</h3>
+            <p class="value-card__desc">Khách hàng tự do chọn nền rau, đạm, topping và Sauce theo đúng sở thích cũng như mục tiêu dinh dưỡng.</p>
+          </article>
+
+          <article class="value-card r1-reveal">
+            <span class="value-card__num">03</span>
+            <h3 class="value-card__title">Minh bạch</h3>
+            <p class="value-card__desc">Thông tin thành phần, định lượng, năng lượng ước tính và giá bán luôn được trình bày rõ ràng.</p>
+          </article>
+
+          <article class="value-card r1-reveal">
+            <span class="value-card__num">04</span>
+            <h3 class="value-card__title">Thuận tiện</h3>
+            <p class="value-card__desc">Thực đơn khoa học và quy trình đặt hàng trực tuyến hướng đến trải nghiệm nhanh gọn, dễ sử dụng.</p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- 3. BỐN DANH MỤC NỔI BẬT -->
+    <section class="r1-section r1-section--soft">
+      <div class="container">
+        <div class="r1-section-head r1-reveal">
+          <div>
+            <span class="r1-eyebrow">Danh mục thực đơn</span>
+            <h2 class="r1-section-title">Bốn nhóm sản phẩm nổi bật</h2>
+            <p class="r1-section-desc">Đa dạng lựa chọn Salad và thức uống rau củ trái cây tươi mới cho từng khung giờ trong ngày.</p>
+          </div>
+          <a href="products.html" class="btn btn--outline">Xem toàn bộ thực đơn</a>
+        </div>
+
+        <div class="category-grid">
+          <article class="category-card r1-reveal">
+            <div class="category-card__thumb">
+              <img src="../../public/assets/images/categories/cat_salad.jpg" alt="Danh mục Salad tươi kèm Sauce theo công thức Verde Sana" width="600" height="450" loading="lazy">
+            </div>
+            <div class="category-card__body">
+              <span class="category-card__tag category-card__tag--salad">Salad</span>
+              <h3 class="category-card__title">Salad</h3>
+              <p class="category-card__desc">Những món Salad kết hợp rau, nguyên liệu bổ sung và Sauce theo công thức.</p>
+              <a class="category-card__link" href="products.html">Khám phá nhóm Salad →</a>
+            </div>
+          </article>
+
+          <article class="category-card r1-reveal">
+            <div class="category-card__thumb">
+              <img src="../../public/assets/images/categories/cat_juice.jpg" alt="Danh mục nước ép lạnh Cold-Pressed Juice từ rau củ và trái cây" width="600" height="450" loading="lazy">
+            </div>
+            <div class="category-card__body">
+              <span class="category-card__tag category-card__tag--juice">Cold-Pressed Juice</span>
+              <h3 class="category-card__title">Cold-Pressed Juice</h3>
+              <p class="category-card__desc">Nước ép từ các loại trái cây và rau củ, được giới thiệu theo thành phần của từng chai.</p>
+              <a class="category-card__link" href="products.html">Xem nước ép lạnh →</a>
+            </div>
+          </article>
+
+          <article class="category-card r1-reveal">
+            <div class="category-card__thumb">
+              <img src="../../public/assets/images/categories/cat_smoothie.jpg" alt="Danh mục sinh tố dinh dưỡng Smoothie đa dạng hương vị" width="600" height="450" loading="lazy">
+            </div>
+            <div class="category-card__body">
+              <span class="category-card__tag category-card__tag--smoothie">Smoothie</span>
+              <h3 class="category-card__title">Smoothie</h3>
+              <p class="category-card__desc">Thức uống kết hợp trái cây và các nguyên liệu phù hợp tạo nên hương vị đa dạng.</p>
+              <a class="category-card__link" href="products.html">Xem nhóm Smoothie →</a>
+            </div>
+          </article>
+
+          <article class="category-card r1-reveal">
+            <div class="category-card__thumb">
+              <img src="../../public/assets/images/categories/cat_detox.jpg" alt="Danh mục nước uống và combo Detox thanh lọc Verde Sana" width="600" height="450" loading="lazy">
+            </div>
+            <div class="category-card__body">
+              <span class="category-card__tag category-card__tag--detox">Detox</span>
+              <h3 class="category-card__title">Detox</h3>
+              <p class="category-card__desc">Các lựa chọn thức uống hoặc combo được phân loại theo thực đơn Detox của cửa hàng.</p>
+              <a class="category-card__link" href="products.html">Xem gói Detox →</a>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- 4. LỐI TẮT BUILD-YOUR-OWN SALAD -->
+    <section class="r1-section">
+      <div class="container">
+        <div class="builder-banner r1-reveal">
+          <div class="builder-banner__body">
+            <span class="hero-slide__badge">Trải nghiệm nổi bật</span>
+            <h2 class="builder-banner__title">Tô Salad theo cách của bạn</h2>
+            <p class="builder-banner__desc">Chọn nền rau, đạm, topping và Sauce yêu thích. Hệ thống sẽ tổng hợp thành phần, giá và thông tin năng lượng ước tính cho lựa chọn của bạn.</p>
+            <ul class="builder-steps">
+              <li>1. Chọn nền rau (Base)</li>
+              <li>2. Chọn đạm (Protein)</li>
+              <li>3. Chọn Topping</li>
+              <li>4. Chọn Sauce</li>
+            </ul>
+            <div>
+              <a href="salad-builder.html" class="btn btn--accent">Bắt đầu tự trộn</a>
+            </div>
+          </div>
+          <div class="builder-banner__media">
+            <img src="../../public/assets/images/banners/home-salad-builder.jpg" alt="Các nhóm nguyên liệu tươi để tự trộn tô Salad theo sở thích tại Verde Sana" width="800" height="560" loading="lazy">
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 5. SẢN PHẨM BÁN CHẠY MẪU -->
+    <section class="r1-section r1-section--soft">
+      <div class="container">
+        <div class="r1-section-head r1-reveal">
+          <div>
+            <span class="r1-eyebrow">Được yêu thích nhất</span>
+            <h2 class="r1-section-title">Sản phẩm bán chạy tại Verde Sana</h2>
+            <p class="r1-section-desc">Những món Salad và thức uống được khách hàng lựa chọn nhiều nhất trong tuần.</p>
+          </div>
+          <a href="products.html" class="btn btn--outline">Xem thêm sản phẩm</a>
+        </div>
+
+        <div class="r1-grid-3">
+          <article class="product-card r1-reveal">
+            <div class="product-card__thumb">
+              <img src="../../public/assets/images/products/salad-garden-fresh.jpg" alt="Garden Fresh Salad với xà lách tươi, cà chua bi, dưa leo, bắp ngọt và hạt dinh dưỡng" width="600" height="375" loading="lazy">
+            </div>
+            <div class="product-card__body">
+              <div class="product-card__meta">
+                <span class="category-card__tag category-card__tag--salad">Salad</span>
+                <span>Bán chạy #1</span>
+              </div>
+              <h3 class="product-card__title"><a href="product-detail.html">Garden Fresh Salad</a></h3>
+              <p class="product-card__desc">Xà lách tươi, cà chua bi, dưa leo, bắp ngọt và hạt dinh dưỡng kết hợp cùng Sauce mè rang.</p>
+              <div class="product-card__footer">
+                <span class="product-card__price">89.000đ</span>
+                <button type="button" class="btn btn--primary" data-quick-add="Garden Fresh Salad">Thêm vào giỏ</button>
+              </div>
+            </div>
+          </article>
+
+          <article class="product-card r1-reveal">
+            <div class="product-card__thumb">
+              <img src="../../public/assets/images/products/salad-chicken-balance.jpg" alt="Chicken Balance Salad với rau xanh, ức gà áp chảo, cà chua bi và bắp ngọt" width="600" height="375" loading="lazy">
+            </div>
+            <div class="product-card__body">
+              <div class="product-card__meta">
+                <span class="category-card__tag category-card__tag--salad">Salad</span>
+                <span>420 kcal</span>
+              </div>
+              <h3 class="product-card__title"><a href="product-detail.html">Chicken Balance Salad</a></h3>
+              <p class="product-card__desc">Rau xanh, ức gà, cà chua bi, bắp ngọt và Sauce tùy chọn, phù hợp cho bữa ăn nhanh gọn.</p>
+              <div class="product-card__footer">
+                <span class="product-card__price">109.000đ</span>
+                <button type="button" class="btn btn--primary" data-quick-add="Chicken Balance Salad">Thêm vào giỏ</button>
+              </div>
+            </div>
+          </article>
+
+          <article class="product-card r1-reveal">
+            <div class="product-card__thumb">
+              <img src="../../public/assets/images/products/juice-green-detox.jpg" alt="Green Detox Juice kết hợp táo, dưa leo và rau xanh thanh nhẹ" width="600" height="375" loading="lazy">
+            </div>
+            <div class="product-card__body">
+              <div class="product-card__meta">
+                <span class="category-card__tag category-card__tag--juice">Cold-Pressed Juice</span>
+                <span>300ml / 500ml</span>
+              </div>
+              <h3 class="product-card__title"><a href="product-detail.html">Green Detox Juice</a></h3>
+              <p class="product-card__desc">Thức uống kết hợp táo, dưa leo và rau xanh, có hương vị thanh nhẹ.</p>
+              <div class="product-card__footer">
+                <span class="product-card__price">49.000đ</span>
+                <button type="button" class="btn btn--primary" data-quick-add="Green Detox Juice">Thêm vào giỏ</button>
+              </div>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- 6. BA BÀI VIẾT MỚI NHẤT -->
+    <section class="r1-section">
+      <div class="container">
+        <div class="r1-section-head r1-reveal">
+          <div>
+            <span class="r1-eyebrow">Kiến thức dinh dưỡng</span>
+            <h2 class="r1-section-title">Bài viết mới nhất</h2>
+            <p class="r1-section-desc">Cập nhật mẹo phối hợp nguyên liệu, công thức Detox và gợi ý làm mới thực đơn hàng ngày.</p>
+          </div>
+          <a href="news.html" class="btn btn--outline">Đọc tất cả bài viết</a>
+        </div>
+
+        <div class="r1-grid-3">
+          <article class="news-card r1-reveal">
+            <div class="news-card__thumb">
+              <img src="../../public/assets/images/news/news-01-lam-moi-bua-an-salad.jpg" alt="5 gợi ý phối hợp rau, topping và Sauce để làm mới bữa ăn với Salad" width="600" height="375" loading="lazy">
+            </div>
+            <div class="news-card__body">
+              <div class="news-card__meta">
+                <span>Eat Clean</span>
+                <span>20/11/2026</span>
+              </div>
+              <h3 class="news-card__title"><a href="news-detail.html">5 gợi ý để làm mới bữa ăn với Salad</a></h3>
+              <p class="news-card__desc">Khám phá cách phối hợp rau, topping và Sauce để tạo nên nhiều lựa chọn khác nhau.</p>
+              <a class="category-card__link" href="news-detail.html">Đọc tiếp →</a>
+            </div>
+          </article>
+
+          <article class="news-card r1-reveal">
+            <div class="news-card__thumb">
+              <img src="../../public/assets/images/news/news-02-cold-pressed-juice.jpg" alt="So sánh công nghệ ép lạnh Cold-Pressed Juice với các loại nước ép khác" width="600" height="375" loading="lazy">
+            </div>
+            <div class="news-card__body">
+              <div class="news-card__meta">
+                <span>Công thức Detox</span>
+                <span>22/11/2026</span>
+              </div>
+              <h3 class="news-card__title"><a href="news-detail.html">Cold-Pressed Juice khác gì các loại nước ép khác?</a></h3>
+              <p class="news-card__desc">Tìm hiểu cách thức chế biến và những điểm cần lưu ý khi lựa chọn nước ép.</p>
+              <a class="category-card__link" href="news-detail.html">Đọc tiếp →</a>
+            </div>
+          </article>
+
+          <article class="news-card r1-reveal">
+            <div class="news-card__thumb">
+              <img src="../../public/assets/images/news/news-03-chon-nguyen-lieu-salad.jpg" alt="Cách chọn nguyên liệu nền rau, đạm và topping cho tô Salad đa dạng" width="600" height="375" loading="lazy">
+            </div>
+            <div class="news-card__body">
+              <div class="news-card__meta">
+                <span>Eat Clean</span>
+                <span>24/11/2026</span>
+              </div>
+              <h3 class="news-card__title"><a href="news-detail.html">Chọn nguyên liệu cho một tô Salad đa dạng</a></h3>
+              <p class="news-card__desc">Gợi ý phối hợp các nhóm thành phần để bữa ăn đa dạng hơn.</p>
+              <a class="category-card__link" href="news-detail.html">Đọc tiếp →</a>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
   </main>
+
+  <div id="homeToast" class="r1-toast" role="status" aria-live="polite" hidden></div>
 
   <!-- ==================== FOOTER DÙNG CHUNG ==================== -->
   <footer class="site-footer">
@@ -106,7 +422,7 @@
           <h2 class="footer-title">Liên hệ nhanh</h2>
           <p class="footer-text">Email: lienhe@verdesana.vn</p>
           <p class="footer-text">Hotline: 028 3868 9999</p>
-          <p class="footer-text">Thời gian phục vụ: 07:00 – 21:00 (Thứ 2 – Chủ nhật)</p>
+          <p class="footer-text">Giờ mở cửa: 08:00 – 20:00 (Thứ Hai – Chủ Nhật)</p>
         </div>
       </div>
 
@@ -119,9 +435,119 @@
     </div>
   </footer>
 
-  <!-- JS dùng chung từ public/assets/ -->
+  <!-- JS dùng chung & JS điều khiển Carousel + Hiệu ứng cuộn Trang chủ -->
   <script src="../../public/assets/js/main.js"></script>
   <script src="../../public/assets/js/validator.js"></script>
-  <!-- Thêm JS riêng của từng trang (vd: salad-builder.js, cart.js, upload-preview.js) bên dưới -->
+  <script>
+    (function () {
+      'use strict';
+
+      document.addEventListener('DOMContentLoaded', function () {
+        // 1. Banner Carousel (JS thuần: tự chạy, nút điều hướng, chấm tròn, vuốt cảm ứng)
+        const carousel = document.getElementById('heroCarousel');
+        const track = document.getElementById('heroTrack');
+        const prevBtn = document.getElementById('heroPrev');
+        const nextBtn = document.getElementById('heroNext');
+        const dots = carousel ? carousel.querySelectorAll('.hero-carousel__dot') : [];
+        const totalSlides = dots.length;
+        let currentIndex = 0;
+        let timerId = null;
+        let touchStartX = 0;
+
+        function goToSlide(index) {
+          if (!track || totalSlides === 0) return;
+          currentIndex = (index + totalSlides) % totalSlides;
+          track.style.transform = 'translateX(-' + (currentIndex * 100) + '%)';
+          dots.forEach(function (dot, idx) {
+            const active = idx === currentIndex;
+            dot.classList.toggle('is-active', active);
+            dot.setAttribute('aria-pressed', String(active));
+          });
+        }
+
+        function startAutoPlay() {
+          stopAutoPlay();
+          timerId = window.setInterval(function () {
+            goToSlide(currentIndex + 1);
+          }, 5000);
+        }
+
+        function stopAutoPlay() {
+          if (timerId !== null) {
+            window.clearInterval(timerId);
+            timerId = null;
+          }
+        }
+
+        if (carousel && totalSlides > 0) {
+          if (prevBtn) prevBtn.addEventListener('click', function () { goToSlide(currentIndex - 1); startAutoPlay(); });
+          if (nextBtn) nextBtn.addEventListener('click', function () { goToSlide(currentIndex + 1); startAutoPlay(); });
+
+          dots.forEach(function (dot) {
+            dot.addEventListener('click', function () {
+              const target = parseInt(dot.getAttribute('data-slide') || '0', 10);
+              goToSlide(target);
+              startAutoPlay();
+            });
+          });
+
+          carousel.addEventListener('mouseenter', stopAutoPlay);
+          carousel.addEventListener('mouseleave', startAutoPlay);
+
+          carousel.addEventListener('touchstart', function (event) {
+            touchStartX = event.changedTouches[0].screenX;
+          }, { passive: true });
+
+          carousel.addEventListener('touchend', function (event) {
+            const diff = touchStartX - event.changedTouches[0].screenX;
+            if (Math.abs(diff) > 40) {
+              goToSlide(diff > 0 ? currentIndex + 1 : currentIndex - 1);
+              startAutoPlay();
+            }
+          }, { passive: true });
+
+          startAutoPlay();
+        }
+
+        // 2. Hiệu ứng xuất hiện mượt khi cuộn trang (IntersectionObserver)
+        const revealItems = document.querySelectorAll('.r1-reveal');
+        if ('IntersectionObserver' in window) {
+          const observer = new IntersectionObserver(function (entries) {
+            entries.forEach(function (entry) {
+              if (entry.isIntersecting) {
+                entry.target.classList.add('is-visible');
+                observer.unobserve(entry.target);
+              }
+            });
+          }, { threshold: 0.12 });
+
+          revealItems.forEach(function (item) { observer.observe(item); });
+        } else {
+          revealItems.forEach(function (item) { item.classList.add('is-visible'); });
+        }
+
+        // 3. Giả lập thêm nhanh vào giỏ trên Trang chủ (GĐ1)
+        const badge = document.getElementById('headerCartBadge');
+        const toast = document.getElementById('homeToast');
+        let toastTimer = null;
+
+        document.querySelectorAll('[data-quick-add]').forEach(function (btn) {
+          btn.addEventListener('click', function () {
+            const productName = btn.getAttribute('data-quick-add') || 'Sản phẩm';
+            if (badge) {
+              const current = parseInt(badge.textContent || '0', 10);
+              badge.textContent = String(current + 1);
+            }
+            if (toast) {
+              toast.textContent = 'Đã thêm "' + productName + '" vào giỏ hàng.';
+              toast.hidden = false;
+              if (toastTimer) window.clearTimeout(toastTimer);
+              toastTimer = window.setTimeout(function () { toast.hidden = true; }, 2600);
+            }
+          });
+        });
+      });
+    })();
+  </script>
 </body>
 </html>
