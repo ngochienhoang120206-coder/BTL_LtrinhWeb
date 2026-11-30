@@ -17,12 +17,18 @@ cp .env.example .env
 ```bash
 docker compose up --build -d
 ```
-*(Lưu ý: Trong lần khởi chạy đầu tiên, container MySQL sẽ tự động nạp cấu trúc bảng từ `database/01_schema.sql` và dữ liệu mẫu từ `database/02_seed.sql`.)*
+*(Lưu ý: Trong lần khởi chạy đầu tiên với volume MySQL mới, container tự động nạp các tệp SQL theo thứ tự tên: `01_schema.sql`, `02_seed.sql`, `03_c5_r4_schema.sql`, `04_c5_r4_seed.sql`. Hai tệp `03` và `04` là phần mở rộng C5/R4, không thay thế schema/seed gốc.)*
 
 4. **Kiểm tra lại trạng thái nạp dữ liệu mẫu (chỉ chạy khi cần khởi tạo lại CSDL từ đầu):**
 ```bash
 docker exec -i verde_sana_mysql mysql -u root -p"${DB_ROOT_PASS}" "${DB_NAME}" < database/01_schema.sql
 docker exec -i verde_sana_mysql mysql -u root -p"${DB_ROOT_PASS}" "${DB_NAME}" < database/02_seed.sql
+```
+
+**Nếu MySQL volume đã tồn tại từ trước:** MySQL không tự chạy lại các tệp trong `docker-entrypoint-initdb.d`. Sau khi cập nhật source C5/R4, chạy migration và seed bổ sung theo thứ tự:
+```bash
+docker compose exec -T db sh -c 'mysql -uroot -p"$MYSQL_ROOT_PASSWORD" verde_sana' < database/03_c5_r4_schema.sql
+docker compose exec -T db sh -c 'mysql -uroot -p"$MYSQL_ROOT_PASSWORD" verde_sana' < database/04_c5_r4_seed.sql
 ```
 
 5. **Truy cập ứng dụng và công cụ quản trị CSDL:**
@@ -43,14 +49,14 @@ docker compose down
 - Sao chép thư mục dự án `BTL_LtrinhWeb` vào thư mục gốc của web server (ví dụ: `C:\xampp\htdocs\BTL_LtrinhWeb`).
 
 #### 1. Khởi tạo Cơ sở dữ liệu MySQL:
-- Mở `http://localhost/phpmyadmin`, tạo cơ sở dữ liệu mới tên `verde_sana_db` (mã hóa `utf8mb4_unicode_ci`).
-- Lần lượt Import tệp `database/01_schema.sql` và `database/02_seed.sql`.
+- Mở `http://localhost/phpmyadmin`, tạo cơ sở dữ liệu mới tên `verde_sana` (mã hóa `utf8mb4_unicode_ci`).
+- Lần lượt Import tệp `database/01_schema.sql`, `database/02_seed.sql`, `database/03_c5_r4_schema.sql` và `database/04_c5_r4_seed.sql`.
 
 #### 2. Cấu hình kết nối môi trường cục bộ:
 ```bash
 cp .env.example .env
 ```
-- Mở tệp `.env` và cập nhật thông số cục bộ (`DB_HOST=127.0.0.1`, `DB_NAME=verde_sana_db`, `DB_USER=root`, `DB_PASS=`, `BASE_URL=http://localhost/BTL_LtrinhWeb/public`).
+- Mở tệp `.env` và cập nhật thông số cục bộ (`DB_HOST=127.0.0.1`, `DB_NAME=verde_sana`, `DB_USER=root`, `DB_PASS=`, `BASE_URL=http://localhost/BTL_LtrinhWeb/public`).
 
 #### 3. Khởi chạy và kiểm thử:
 - Khởi động **Apache** và **MySQL** trong XAMPP Control Panel.
@@ -188,3 +194,42 @@ git pull origin main
 git merge --no-ff dev -m "release: hoàn thiện phiên bản báo cáo cuối kỳ Verde Sana"
 git push origin main
 ```
+
+---
+
+## 3. Phần bổ sung C5/R4 (TV4)
+
+Phần C5/R4 được triển khai theo hướng **mở rộng, không thay thế cấu trúc chung**:
+- C5 dùng lại bảng `users` để đọc/cập nhật tên, avatar và mật khẩu; số điện thoại/địa chỉ lưu ở bảng mở rộng `member_profiles`.
+- R4 dùng lại bảng `posts` cho nội dung và các trường SEO; danh mục, mô tả ngắn, ảnh bìa và ngày xuất bản lưu ở bảng mở rộng `post_details`.
+- R4 tận dụng bảng `comments` hiện có cho bình luận bài viết và đánh giá sản phẩm; dữ liệu gửi mới ở trạng thái `pending` để Admin duyệt.
+- Không xóa hoặc viết lại các trang, controller, model, layout hay bảng dữ liệu do thành viên khác phụ trách. Các route mới được đăng ký bổ sung trong `public/index.php`.
+
+### Các route bổ sung
+
+| Chức năng | Route | Method |
+|---|---|---|
+| Hồ sơ thành viên | `/tai-khoan/ho-so` | GET, POST |
+| Upload avatar | `/tai-khoan/ho-so/avatar` | POST |
+| Đổi mật khẩu | `/tai-khoan/doi-mat-khau` | GET, POST |
+| Danh sách tin tức | `/tin-tuc` | GET |
+| Đọc bài viết | `/tin-tuc/{slug}` | GET |
+| Gửi bình luận bài viết | `/tin-tuc/{slug}/binh-luan` | POST |
+| Gửi đánh giá sản phẩm | `/san-pham/{slug}/danh-gia` | POST |
+| Quản trị tin tức | `/admin/tin-tuc` | GET |
+| Tạo/sửa/xóa bài viết | `/admin/tin-tuc/...` | GET, POST |
+| Kiểm duyệt bình luận | `/admin/binh-luan` | GET, POST |
+| Sitemap | `/sitemap.xml` | GET |
+
+### Ghép với các phần việc dùng chung
+
+- C5/R4 dùng `Controller::view()`, `Database`, `Csrf`, `Uploader` và các hằng số hiện có; không thay thế các lớp này.
+- `C5R4Access` là adapter tạm thời, ưu tiên gọi `AuthMiddleware::requireRole()`/`requireMember()`/`requireAdmin()` khi C4 bổ sung các phương thức đó. Fallback hiện hỗ trợ session có `user_id` (hoặc `user.id`/`auth.user_id`) và role là `member` hoặc `admin` (hoặc `user.role`/`auth.role`). Khi merge C4, cần thống nhất đúng tên khóa session với TV3.
+- Các view PHP truyền dữ liệu `$content` qua `client_layout.php` hoặc `admin_layout.php`. Layout hiện tại ở nhánh `dev` vẫn là placeholder; khi ghép C3 cần để layout render `$content`, đồng thời xuất `$title`, `$metaDescription`, `$metaKeywords` vào `<title>`/meta tags. C5/R4 không tự ghi đè hai layout chung này.
+- Partial đánh giá sản phẩm ở `app/views/client/products/_reviews.php` được thiết kế để TV3 nhúng vào view chi tiết sản phẩm R3. Partial tự lấy đánh giá qua `CommentModel`, tính điểm trung bình và kiểm tra trạng thái thành viên. View chi tiết sản phẩm chỉ cần có biến `$product` dạng mảng với tối thiểu `id` và `slug` trước khi include partial.
+
+### Ghi chú cấu hình database
+
+Schema gốc tạo database `verde_sana`, trong khi giá trị mặc định cũ của `.env.example` là `verde_sana_db`. C5/R4 đồng bộ giá trị mặc định về `verde_sana` để PDO kết nối đúng nơi chứa bảng. Nếu máy đã có tệp `.env`, kiểm tra và đặt `DB_NAME=verde_sana`; không commit tệp `.env`.
+
+Chi tiết file và giới hạn kiểm thử được liệt kê trong `C5_R4_IMPLEMENTATION.md`.
