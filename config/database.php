@@ -1,11 +1,26 @@
 <?php
+
 declare(strict_types=1);
 
+$getEnvValue = static function (string $key, string $default): string {
+    if (function_exists('env')) {
+        $value = env($key, $default);
+        return $value === null ? $default : (string) $value;
+    }
+
+    if (array_key_exists($key, $_ENV)) {
+        return (string) $_ENV[$key];
+    }
+
+    $value = getenv($key);
+    return $value === false ? $default : (string) $value;
+};
+
 return [
-    'host' => getenv('DB_HOST') ?: '127.0.0.1',
-    'port' => getenv('DB_PORT') ?: '3306',
-    'name' => getenv('DB_NAME') ?: 'verde_sana',
-    'user' => getenv('DB_USER') ?: 'verde_sana',
-    'password' => getenv('DB_PASSWORD') ?: 'verde_sana',
-    'charset' => 'utf8mb4',
+    'host'     => $getEnvValue('DB_HOST', 'db'),
+    'port'     => $getEnvValue('DB_PORT', '3306'),
+    'name'     => $getEnvValue('DB_NAME', 'verde_sana'),
+    'user'     => $getEnvValue('DB_USER', 'root'),
+    'password' => $getEnvValue('DB_PASS', ''),
+    'charset'  => 'utf8mb4',
 ];

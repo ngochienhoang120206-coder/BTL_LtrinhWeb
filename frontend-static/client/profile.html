@@ -4,9 +4,9 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <meta name="description" content="Công ty TNHH Verde Sana — Build-Your-Own Salad kết hợp Sauce tự chọn, Cold-Pressed Juice, Smoothie và Detox nguyên chất.">
+  <meta name="description" content="Cập nhật hồ sơ, số điện thoại, địa chỉ giao hàng và ảnh đại diện thành viên Verde Sana.">
   <meta name="keywords" content="Verde Sana, salad tự trộn, nước ép lạnh, cold-pressed juice, smoothie, detox">
-  <title>Tên trang — Công ty TNHH Verde Sana</title>
+  <title>Hồ sơ cá nhân — Công ty TNHH Verde Sana</title>
 
   <!-- Google Fonts chuẩn Tiếng Việt: Lora (Tiêu đề) & Be Vietnam Pro (Nội dung) -->
   <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -17,6 +17,8 @@
   <link rel="stylesheet" href="../../public/assets/css/variables.css">
   <link rel="stylesheet" href="../../public/assets/css/client.css">
   <!-- Thêm CSS riêng của từng trang bên dưới dòng này nếu cần -->
+  <link rel="stylesheet" href="../../public/assets/css/c5-r4.css">
+  <script src="../../public/assets/js/upload-preview.js" defer></script>
 </head>
 <body>
   <!-- ==================== THANH THÔNG TIN NHANH ==================== -->
@@ -31,7 +33,7 @@
   <header id="siteHeader" class="site-header">
     <div class="container header-inner">
       <a href="index.html" class="brand">
-        <img src="../../public/assets/images/logo-verdesana.svg" alt="Logo Công ty TNHH Verde Sana" width="42" height="42">
+        <img src="../../public/assets/images/brand/logo-verdesana.svg" alt="Logo Công ty TNHH Verde Sana" width="42" height="42">
         <span class="brand__text">
           <span class="brand__name">Verde Sana</span>
           <span class="brand__tagline">FRESH SALAD & COLD-PRESSED</span>
@@ -40,7 +42,7 @@
 
       <nav id="mainNav" class="main-nav" aria-label="Điều hướng chính">
         <ul class="main-nav__list">
-          <li><a class="main-nav__link is-active" href="index.html">Trang chủ</a></li>
+          <li><a class="main-nav__link" href="index.html">Trang chủ</a></li>
           <li><a class="main-nav__link" href="about.html">Giới thiệu</a></li>
           <li><a class="main-nav__link" href="products.html">Thực đơn</a></li>
           <li><a class="main-nav__link main-nav__link--accent" href="salad-builder.html">Tự trộn Salad & Bảng giá</a></li>
@@ -63,13 +65,43 @@
   </header>
 
   <!-- ==================== NỘI DUNG RIÊNG CỦA TỪNG TRANG ==================== -->
-  <main class="site-main">
-    <div class="container" style="padding-top: 40px; padding-bottom: 40px;">
-      <!-- Thành viên viết toàn bộ nội dung trang của mình tại đây -->
-      <h1>Tiêu đề trang mẫu</h1>
-      <p>Thay thế vùng này bằng nội dung HTML5 chuẩn W3C của trang tương ứng.</p>
+  <main class="site-main c5r4-page">
+  <div class="c5r4-container">
+    <header class="c5r4-page__heading">
+      <p class="c5r4-eyebrow">Tài khoản thành viên</p>
+      <h1>Hồ sơ cá nhân</h1>
+      <p>Cập nhật thông tin cá nhân và địa chỉ giao hàng mặc định để Verde Sana phục vụ bạn thuận tiện hơn.</p>
+    </header>
+    <div class="c5r4-profile-grid">
+      <section class="c5r4-card c5r4-profile-card" aria-labelledby="avatar-title">
+        <h2 id="avatar-title">Ảnh đại diện</h2>
+        <img class="c5r4-avatar" src="../../public/assets/images/avatars/avatar-default.png" alt="Ảnh đại diện mặc định" width="144" height="144" data-upload-preview>
+        <form action="#" method="post" enctype="multipart/form-data" data-validate="true">
+          <div class="c5r4-upload" data-upload-zone data-max-kb="2048" data-upload-allowed="image/jpeg,image/png,image/webp">
+            <label for="member-avatar">Chọn ảnh mới (JPG, PNG hoặc WebP)</label>
+            <input id="member-avatar" name="avatar" type="file" accept="image/jpeg,image/png,image/webp" required>
+            <p class="c5r4-upload__meta" data-upload-meta>Ảnh tối đa 2 MB.</p>
+            <p class="c5r4-field-error" data-upload-error aria-live="polite"></p>
+          </div>
+          <button class="c5r4-button c5r4-button--primary" type="submit">Cập nhật ảnh đại diện</button>
+        </form>
+      </section>
+      <section class="c5r4-card" aria-labelledby="profile-title">
+        <div class="c5r4-card__heading">
+          <div><h2 id="profile-title">Thông tin thành viên</h2><p>Các trường có dấu * là bắt buộc.</p></div>
+          <a class="c5r4-text-link" href="change-password.html">Đổi mật khẩu</a>
+        </div>
+        <form action="#" method="post" data-validate="true" class="c5r4-form">
+          <div class="c5r4-field"><label for="member-name">Họ và tên *</label><input id="member-name" name="name" type="text" minlength="2" maxlength="100" value="Nguyễn Minh Anh" autocomplete="name" required></div>
+          <div class="c5r4-field"><label for="member-email">Email</label><input id="member-email" type="email" value="minhanh@example.com" readonly><small>Email đăng nhập hiện không thể thay đổi tại đây.</small></div>
+          <div class="c5r4-field"><label for="member-phone">Số điện thoại *</label><input id="member-phone" name="phone" type="tel" value="0901234567" data-rule="phone" maxlength="13" autocomplete="tel" required></div>
+          <div class="c5r4-field c5r4-field--full"><label for="member-address">Địa chỉ giao hàng mặc định</label><textarea id="member-address" name="address" rows="3" maxlength="500" autocomplete="street-address">45 Trần Hưng Đạo, Phường Cầu Ông Lãnh, Quận 1, TP. Hồ Chí Minh</textarea></div>
+          <div class="c5r4-form__actions"><button class="c5r4-button c5r4-button--primary" type="submit">Lưu thay đổi</button><a class="c5r4-button c5r4-button--ghost" href="index.html">Quay lại trang chủ</a></div>
+        </form>
+      </section>
     </div>
-  </main>
+  </div>
+</main>
 
   <!-- ==================== FOOTER DÙNG CHUNG ==================== -->
   <footer class="site-footer">

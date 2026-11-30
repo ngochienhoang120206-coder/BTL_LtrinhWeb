@@ -55,12 +55,29 @@ $router->get('/health', function (): void {
     }
 });
 
-/*
- * Nơi đăng ký các route chính của 4 thành viên sau khi có Controller:
- * $router->get('/', [HomeController::class, 'index']);
- * $router->get('/san-pham', [ProductController::class, 'index']);
- * $router->get('/san-pham/{slug}', [ProductController::class, 'detail']);
- * $router->get('/tu-tron-salad', [SaladBuilderController::class, 'index']);
- */
+/* Route C5 — Hồ sơ thành viên. */
+$router->get('/tai-khoan/ho-so', [ProfileController::class, 'index']);
+$router->post('/tai-khoan/ho-so', [ProfileController::class, 'update']);
+$router->post('/tai-khoan/ho-so/avatar', [ProfileController::class, 'uploadAvatar']);
+$router->get('/tai-khoan/doi-mat-khau', [ProfileController::class, 'changePassword']);
+$router->post('/tai-khoan/doi-mat-khau', [ProfileController::class, 'updatePassword']);
+
+/* Route R4 — Tin tức, SEO, bình luận và đánh giá. */
+$router->get('/tin-tuc', [NewsController::class, 'index']);
+$router->get('/tin-tuc/{slug}', [NewsController::class, 'detail']);
+$router->post('/tin-tuc/{slug}/binh-luan', [CommentController::class, 'storePost']);
+$router->post('/san-pham/{slug}/danh-gia', [CommentController::class, 'storeProduct']);
+$router->get('/sitemap.xml', [SeoController::class, 'sitemap']);
+
+/* Route R4 — Khu vực quản trị; quyền Admin được xác minh trong từng action. */
+$router->get('/admin/tin-tuc', [NewsAdminController::class, 'index']);
+$router->get('/admin/tin-tuc/them', [NewsAdminController::class, 'create']);
+$router->post('/admin/tin-tuc/tao', [NewsAdminController::class, 'store']);
+$router->get('/admin/tin-tuc/{id}/sua', [NewsAdminController::class, 'edit']);
+$router->post('/admin/tin-tuc/{id}/cap-nhat', [NewsAdminController::class, 'update']);
+$router->post('/admin/tin-tuc/{id}/xoa', [NewsAdminController::class, 'delete']);
+$router->get('/admin/binh-luan', [CommentAdminController::class, 'index']);
+$router->post('/admin/binh-luan/{id}/trang-thai', [CommentAdminController::class, 'updateStatus']);
+$router->post('/admin/binh-luan/{id}/xoa', [CommentAdminController::class, 'delete']);
 
 $router->dispatch($_SERVER['REQUEST_METHOD'], $_SERVER['REQUEST_URI']);
