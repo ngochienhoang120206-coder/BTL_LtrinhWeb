@@ -9,15 +9,17 @@ class Database
     public static function getConnection(): PDO
     {
         if (self::$instance === null) {
-            $host = env('DB_HOST', 'db');
-            $port = env('DB_PORT', '3306');
-            $dbname = env('DB_NAME', 'verde_sana_db');
-            $user = env('DB_USER', 'root');
-            $pass = env('DB_PASS', '');
+            $config = require dirname(__DIR__, 2) . '/config/database.php';
 
-            $dsn = "mysql:host={$host};port={$port};dbname={$dbname};charset=utf8mb4";
+            $dsn = sprintf(
+                'mysql:host=%s;port=%s;dbname=%s;charset=%s',
+                $config['host'],
+                $config['port'],
+                $config['name'],
+                $config['charset']
+            );
 
-            self::$instance = new PDO($dsn, $user, $pass, [
+            self::$instance = new PDO($dsn, $config['user'], $config['password'], [
                 PDO::ATTR_ERRMODE            => PDO::ERRMODE_EXCEPTION,
                 PDO::ATTR_DEFAULT_FETCH_MODE => PDO::FETCH_ASSOC,
                 PDO::ATTR_EMULATE_PREPARES   => false,
