@@ -44,6 +44,7 @@
         const msg = btn.getAttribute('data-confirm') || 'Bạn có chắc chắn muốn thực hiện thao tác này?';
         if (!window.confirm(msg)) {
           event.preventDefault();
+          event.stopImmediatePropagation();
         }
       });
     });
