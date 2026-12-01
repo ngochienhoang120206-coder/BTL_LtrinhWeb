@@ -1,0 +1,115 @@
+<!--giữ nguyên phần Sidebar + Topbar, chỉ thay đổi tiêu đề và ruột bên trong <main>-->
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Thêm bài viết — Quản trị Verde Sana</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <!-- 1. Tailadmin Free HTML CSS (đã build tĩnh) -->
+  <link rel="stylesheet" href="../../public/assets/vendor/tailadmin/css/style.css">
+  <!-- 2. Biến màu & tùy biến thương hiệu Verde Sana -->
+  <link rel="stylesheet" href="../../public/assets/css/variables.css">
+  <link rel="stylesheet" href="../../public/assets/css/admin-custom.css">
+  <link rel="stylesheet" href="../../public/assets/css/c5-r4.css">
+</head>
+<body class="admin-body">
+  <div id="adminOverlay" class="admin-overlay" aria-hidden="true"></div>
+
+  <div class="admin-wrapper">
+    <!-- ==================== SIDEBAR DÙNG CHUNG ==================== -->
+    <aside id="adminSidebar" class="admin-sidebar" aria-label="Menu quản trị">
+      <div class="admin-sidebar__brand">
+        <a href="dashboard.html" class="admin-sidebar__logo">
+          <img src="../../public/assets/images/brand/logo-verdesana.svg" alt="Logo Verde Sana" width="32" height="32">
+          <span>Verde Sana Admin</span>
+        </a>
+        <button id="adminSidebarClose" class="admin-sidebar__close" type="button" aria-label="Đóng menu">×</button>
+      </div>
+
+      <nav class="admin-nav">
+        <p class="admin-nav__group">Tổng quan</p>
+        <ul class="admin-nav__list">
+          <li><a class="admin-nav__link" href="dashboard.html"><span>Bảng điều khiển</span><span class="admin-nav__tag">C3</span></a></li>
+        </ul>
+
+        <p class="admin-nav__group">Hệ thống & Liên hệ (TV1)</p>
+        <ul class="admin-nav__list">
+          <li><a class="admin-nav__link" href="settings.html"><span>Cấu hình & Trang chủ</span><span class="admin-nav__tag">R1</span></a></li>
+          <li><a class="admin-nav__link" href="contacts.html"><span>Liên hệ khách hàng</span><span class="admin-nav__tag">R1</span></a></li>
+        </ul>
+
+        <p class="admin-nav__group">Người dùng & Nội dung (TV2)</p>
+        <ul class="admin-nav__list">
+          <li><a class="admin-nav__link" href="users.html"><span>Quản lý người dùng</span><span class="admin-nav__tag">C6</span></a></li>
+          <li><a class="admin-nav__link" href="about.html"><span>Trang Giới thiệu</span><span class="admin-nav__tag">R2</span></a></li>
+          <li><a class="admin-nav__link" href="faqs.html"><span>Câu hỏi Hỏi/đáp (FAQ)</span><span class="admin-nav__tag">R2</span></a></li>
+        </ul>
+
+        <p class="admin-nav__group">Kinh doanh & Salad (TV3)</p>
+        <ul class="admin-nav__list">
+          <li><a class="admin-nav__link" href="products.html"><span>Sản phẩm & Bảng giá</span><span class="admin-nav__tag">R3</span></a></li>
+          <li><a class="admin-nav__link" href="orders.html"><span>Giỏ hàng & Đơn hàng</span><span class="admin-nav__tag">R3</span></a></li>
+        </ul>
+
+        <p class="admin-nav__group">Tin tức & Cộng đồng (TV4)</p>
+        <ul class="admin-nav__list">
+          <li><a class="admin-nav__link is-active" href="news.html"><span>Tin tức & SEO</span><span class="admin-nav__tag">R4</span></a></li>
+          <li><a class="admin-nav__link" href="comments.html"><span>Bình luận & Đánh giá</span><span class="admin-nav__tag">R4</span></a></li>
+        </ul>
+      </nav>
+    </aside>
+
+    <!-- ==================== VÙNG NỘI DUNG CHÍNH ==================== -->
+    <div class="admin-main">
+      <!-- TOPBAR DÙNG CHUNG -->
+      <header class="admin-topbar">
+        <div class="admin-topbar__left">
+          <button id="adminMenuToggle" class="admin-menu-toggle" type="button" aria-label="Mở menu quản trị" aria-expanded="false">☰</button>
+          <p class="admin-breadcrumb">Quản trị / <strong>Tên phân hệ hiện tại</strong></p>
+        </div>
+
+        <div class="admin-topbar__right">
+          <a href="../client/index.html" class="admin-btn admin-btn--info admin-btn--sm">Xem trang khách</a>
+          <div class="admin-user-menu">
+            <button id="adminUserTrigger" class="admin-user-trigger" type="button" aria-expanded="false">
+              <span class="admin-user-avatar">AD</span>
+              <span>Quản trị viên</span>
+            </button>
+            <div id="adminUserDropdown" class="admin-user-dropdown">
+              <a href="../client/profile.html">Hồ sơ cá nhân</a>
+              <a href="../client/login.html">Đăng xuất</a>
+            </div>
+          </div>
+        </div>
+      </header>
+
+      <!-- NỘI DUNG TỪNG TRANG ADMIN (BẢNG MẪU CÓ PHÂN TRANG) -->
+      <main class="admin-content">
+  <div class="admin-page-head"><div><p class="c5r4-admin-eyebrow">R4 · Nội dung & SEO</p><h1 class="admin-page-title">Thêm / Chỉnh sửa bài viết</h1></div><a class="admin-btn admin-btn--info" href="news.html">← Quay lại danh sách</a></div>
+  <form class="c5r4-admin-form" action="#" method="post" enctype="multipart/form-data" data-validate="true">
+    <div class="c5r4-admin-form__layout">
+      <section class="admin-card c5r4-admin-form__main"><h2 class="c5r4-admin-section-title">Nội dung bài viết</h2>
+        <div class="c5r4-field"><label for="post-title-static">Tiêu đề bài viết *</label><input class="admin-input" id="post-title-static" name="title" type="text" minlength="5" maxlength="255" required></div>
+        <div class="c5r4-field"><label for="post-slug-static">Slug URL</label><input class="admin-input" id="post-slug-static" name="slug" type="text" maxlength="280" placeholder="tu-dong-tao-tu-tieu-de"></div>
+        <div class="c5r4-field"><label for="post-excerpt-static">Mô tả ngắn</label><textarea class="admin-input" id="post-excerpt-static" name="excerpt" rows="3" maxlength="500"></textarea></div>
+        <div class="c5r4-field"><label for="post-content-static">Nội dung bài viết *</label><div class="c5r4-editor" data-r4-editor><div class="c5r4-editor__toolbar" role="toolbar" aria-label="Định dạng nội dung"><button type="button" data-r4-command="bold"><strong>B</strong></button><button type="button" data-r4-command="italic"><em>I</em></button><button type="button" data-r4-command="underline"><u>U</u></button><button type="button" data-r4-command="insertUnorderedList">• Danh sách</button><button type="button" data-r4-command="insertOrderedList">1. Danh sách</button><button type="button" data-r4-block="h2">Tiêu đề</button><button type="button" data-r4-command="formatBlock" data-r4-value="blockquote">Trích dẫn</button></div><div class="c5r4-editor__surface" contenteditable="true" role="textbox" aria-multiline="true" aria-label="Nội dung bài viết" data-r4-editor-surface></div><textarea id="post-content-static" name="content" class="c5r4-editor__source" data-r4-editor-source aria-hidden="true" tabindex="-1"></textarea></div><small>Nội dung HTML sẽ được lọc an toàn ở phía máy chủ.</small></div>
+      </section>
+      <aside class="c5r4-admin-form__side">
+        <section class="admin-card"><h2 class="c5r4-admin-section-title">Xuất bản</h2><label class="c5r4-checkbox-row" for="post-published-static"><input id="post-published-static" type="checkbox" name="is_published" value="1"><span>Đăng bài viết công khai</span></label><div class="c5r4-field"><label for="post-category-static">Danh mục *</label><select class="admin-select" id="post-category-static" name="category" required><option value="Eat Clean">Eat Clean</option><option value="Công thức Detox">Công thức Detox</option><option value="Tin khuyến mãi">Tin khuyến mãi</option></select></div><div class="c5r4-field"><label for="post-cover-static">Ảnh bìa</label><div class="c5r4-upload" data-upload-zone data-max-kb="5120"><img class="c5r4-upload__preview c5r4-upload__preview--wide" src="../../public/assets/images/news/news-01-lam-moi-bua-an-salad.jpg" alt="Xem trước ảnh bìa" data-upload-preview><input class="admin-input" id="post-cover-static" name="cover_image" type="file" accept="image/jpeg,image/png,image/webp"><small data-upload-meta>JPG, PNG hoặc WebP · tối đa 5 MB.</small><p class="c5r4-field-error" data-upload-error aria-live="polite"></p></div></div><button class="admin-btn admin-btn--primary c5r4-admin-submit" type="submit">Lưu bài viết</button></section>
+        <section class="admin-card c5r4-seo-card"><h2 class="c5r4-admin-section-title">Tối ưu SEO</h2><div class="c5r4-field"><label for="meta-title-static">Meta Title</label><input class="admin-input" id="meta-title-static" name="meta_title" type="text" maxlength="255"></div><div class="c5r4-field"><label for="meta-description-static">Meta Description</label><textarea class="admin-input" id="meta-description-static" name="meta_description" rows="3" maxlength="500"></textarea></div><div class="c5r4-field"><label for="meta-keywords-static">Meta Keywords</label><input class="admin-input" id="meta-keywords-static" name="meta_keywords" type="text" maxlength="255"></div></section>
+      </aside>
+    </div>
+  </form>
+</main>
+    </div>
+  </div>
+
+  <script src="../../public/assets/js/admin.js"></script>
+  <script src="../../public/assets/js/validator.js"></script>
+  <script src="../../public/assets/js/upload-preview.js"></script>
+  <script src="../../public/assets/js/r4-editor.js"></script>
+</body>
+</html>

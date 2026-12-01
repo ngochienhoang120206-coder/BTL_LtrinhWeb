@@ -4,9 +4,9 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <meta name="description" content="Công ty TNHH Verde Sana — Build-Your-Own Salad kết hợp Sauce tự chọn, Cold-Pressed Juice, Smoothie và Detox nguyên chất.">
+  <meta name="description" content="Tin tức Verde Sana về Salad, nguyên liệu tươi, Cold-Pressed Juice, Smoothie và Detox.">
   <meta name="keywords" content="Verde Sana, salad tự trộn, nước ép lạnh, cold-pressed juice, smoothie, detox">
-  <title>Tên trang — Công ty TNHH Verde Sana</title>
+  <title>Tin tức & Kiến thức dinh dưỡng — Công ty TNHH Verde Sana</title>
 
   <!-- Google Fonts chuẩn Tiếng Việt: Lora (Tiêu đề) & Be Vietnam Pro (Nội dung) -->
   <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -17,6 +17,8 @@
   <link rel="stylesheet" href="../../public/assets/css/variables.css">
   <link rel="stylesheet" href="../../public/assets/css/client.css">
   <!-- Thêm CSS riêng của từng trang bên dưới dòng này nếu cần -->
+  <link rel="stylesheet" href="../../public/assets/css/c5-r4.css">
+  <script src="../../public/assets/js/c5-r4-static.js" defer></script>
 </head>
 <body>
   <!-- ==================== THANH THÔNG TIN NHANH ==================== -->
@@ -31,7 +33,7 @@
   <header id="siteHeader" class="site-header">
     <div class="container header-inner">
       <a href="index.html" class="brand">
-        <img src="../../public/assets/images/logo-verdesana.svg" alt="Logo Công ty TNHH Verde Sana" width="42" height="42">
+        <img src="../../public/assets/images/brand/logo-verdesana.svg" alt="Logo Công ty TNHH Verde Sana" width="42" height="42">
         <span class="brand__text">
           <span class="brand__name">Verde Sana</span>
           <span class="brand__tagline">FRESH SALAD & COLD-PRESSED</span>
@@ -40,11 +42,11 @@
 
       <nav id="mainNav" class="main-nav" aria-label="Điều hướng chính">
         <ul class="main-nav__list">
-          <li><a class="main-nav__link is-active" href="index.html">Trang chủ</a></li>
+          <li><a class="main-nav__link" href="index.html">Trang chủ</a></li>
           <li><a class="main-nav__link" href="about.html">Giới thiệu</a></li>
           <li><a class="main-nav__link" href="products.html">Thực đơn</a></li>
           <li><a class="main-nav__link main-nav__link--accent" href="salad-builder.html">Tự trộn Salad & Bảng giá</a></li>
-          <li><a class="main-nav__link" href="news.html">Tin tức</a></li>
+          <li><a class="main-nav__link is-active" href="news.html">Tin tức</a></li>
           <li><a class="main-nav__link" href="faq.html">Hỏi/đáp</a></li>
           <li><a class="main-nav__link" href="contact.html">Liên hệ</a></li>
         </ul>
@@ -63,13 +65,40 @@
   </header>
 
   <!-- ==================== NỘI DUNG RIÊNG CỦA TỪNG TRANG ==================== -->
-  <main class="site-main">
-    <div class="container" style="padding-top: 40px; padding-bottom: 40px;">
-      <!-- Thành viên viết toàn bộ nội dung trang của mình tại đây -->
-      <h1>Tiêu đề trang mẫu</h1>
-      <p>Thay thế vùng này bằng nội dung HTML5 chuẩn W3C của trang tương ứng.</p>
+  <main class="site-main c5r4-page c5r4-news-page">
+  <div class="c5r4-container">
+    <header class="c5r4-page__heading c5r4-page__heading--center"><p class="c5r4-eyebrow">Verde Sana Journal</p><h1>Tin tức & Kiến thức dinh dưỡng</h1><p>Khám phá các bài viết về nguyên liệu, cách kết hợp Salad, thức uống và những thông tin hữu ích để làm mới thực đơn hàng ngày.</p></header>
+    <form class="c5r4-news-filter" action="#" method="get" data-validate="true" id="staticNewsFilter">
+      <label class="c5r4-visually-hidden" for="staticNewsKeyword">Tìm bài viết</label><input id="staticNewsKeyword" name="q" type="search" placeholder="Tìm bài viết theo từ khóa...">
+      <label class="c5r4-visually-hidden" for="staticNewsCategory">Chọn danh mục</label><select id="staticNewsCategory" name="category"><option value="">Tất cả danh mục</option><option value="Eat Clean">Eat Clean</option><option value="Công thức Detox">Công thức Detox</option><option value="Tin khuyến mãi">Tin khuyến mãi</option></select>
+      <button class="c5r4-button c5r4-button--primary" type="submit">Tìm kiếm</button><button class="c5r4-button c5r4-button--ghost" type="reset">Đặt lại</button>
+    </form>
+    <p class="c5r4-muted" id="staticNewsResult" aria-live="polite">Đang hiển thị các bài viết mới nhất.</p>
+    <div class="c5r4-news-grid" id="staticNewsGrid">
+      <article class="c5r4-news-card" data-news-card data-category="Eat Clean" data-search="5 gợi ý để làm mới bữa ăn với Salad rau topping sauce">
+        <a class="c5r4-news-card__image" href="news-detail.html"><img src="../../public/assets/images/news/news-01-lam-moi-bua-an-salad.jpg" alt="Tô Salad nhiều màu sắc" loading="lazy" width="640" height="420"></a>
+        <div class="c5r4-news-card__body"><div class="c5r4-news-card__meta"><span class="c5r4-chip">Eat Clean</span><time datetime="2026-11-20">20/11/2026</time></div><h2><a href="news-detail.html">5 gợi ý để làm mới bữa ăn với Salad</a></h2><p>Từ việc chọn nền rau đến kết hợp topping, hãy khám phá một số cách tạo nên tô Salad đa dạng.</p><a class="c5r4-text-link" href="news-detail.html">Đọc bài viết →</a></div>
+      </article>
+      <article class="c5r4-news-card" data-news-card data-category="Công thức Detox" data-search="Cold-Pressed Juice nước ép lạnh khác gì">
+        <a class="c5r4-news-card__image" href="news-detail.html"><img src="../../public/assets/images/news/news-02-cold-pressed-juice.jpg" alt="Chai nước ép Cold-Pressed Juice" loading="lazy" width="640" height="420"></a>
+        <div class="c5r4-news-card__body"><div class="c5r4-news-card__meta"><span class="c5r4-chip">Công thức Detox</span><time datetime="2026-11-22">22/11/2026</time></div><h2><a href="news-detail.html">Cold-Pressed Juice khác gì các loại nước ép khác?</a></h2><p>Tìm hiểu khái niệm Cold-Pressed và những thông tin nên xem khi lựa chọn nước ép.</p><a class="c5r4-text-link" href="news-detail.html">Đọc bài viết →</a></div>
+      </article>
+      <article class="c5r4-news-card" data-news-card data-category="Eat Clean" data-search="Chọn nguyên liệu cho một tô Salad đa dạng">
+        <a class="c5r4-news-card__image" href="news-detail.html"><img src="../../public/assets/images/news/news-03-chon-nguyen-lieu-salad.jpg" alt="Nguyên liệu tươi cho món Salad" loading="lazy" width="640" height="420"></a>
+        <div class="c5r4-news-card__body"><div class="c5r4-news-card__meta"><span class="c5r4-chip">Eat Clean</span><time datetime="2026-11-23">23/11/2026</time></div><h2><a href="news-detail.html">Chọn nguyên liệu cho một tô Salad đa dạng</a></h2><p>Gợi ý kết hợp các nhóm thành phần để tạo ra nhiều lựa chọn Salad.</p><a class="c5r4-text-link" href="news-detail.html">Đọc bài viết →</a></div>
+      </article>
+      <article class="c5r4-news-card" data-news-card data-category="Eat Clean" data-search="Gợi ý lựa chọn Sauce cho Salad mè rang Balsamic Caesar">
+        <a class="c5r4-news-card__image" href="news-detail.html"><img src="../../public/assets/images/news/news-04-chon-sauce-cho-salad.jpg" alt="Các loại Sauce ăn kèm Salad" loading="lazy" width="640" height="420"></a>
+        <div class="c5r4-news-card__body"><div class="c5r4-news-card__meta"><span class="c5r4-chip">Eat Clean</span><time datetime="2026-11-24">24/11/2026</time></div><h2><a href="news-detail.html">Gợi ý lựa chọn Sauce cho Salad</a></h2><p>Tìm hiểu một số Sauce phổ biến và cách chọn theo khẩu vị.</p><a class="c5r4-text-link" href="news-detail.html">Đọc bài viết →</a></div>
+      </article>
+      <article class="c5r4-news-card" data-news-card data-category="Tin khuyến mãi" data-search="Khám phá thực đơn Verde Sana Salad Juice Smoothie Detox">
+        <a class="c5r4-news-card__image" href="news-detail.html"><img src="../../public/assets/images/news/news-05-kham-pha-thuc-don.jpg" alt="Thực đơn Salad và thức uống Verde Sana" loading="lazy" width="640" height="420"></a>
+        <div class="c5r4-news-card__body"><div class="c5r4-news-card__meta"><span class="c5r4-chip">Tin khuyến mãi</span><time datetime="2026-11-25">25/11/2026</time></div><h2><a href="news-detail.html">Khám phá thực đơn Verde Sana</a></h2><p>Giới thiệu các nhóm Salad, Cold-Pressed Juice, Smoothie và Detox.</p><a class="c5r4-text-link" href="news-detail.html">Đọc bài viết →</a></div>
+      </article>
     </div>
-  </main>
+    <nav class="c5r4-pagination" id="staticNewsPagination" aria-label="Phân trang tin tức"><button type="button" class="is-active" data-news-page="1" aria-current="page">1</button><button type="button" data-news-page="2">2</button></nav>
+  </div>
+</main>
 
   <!-- ==================== FOOTER DÙNG CHUNG ==================== -->
   <footer class="site-footer">
