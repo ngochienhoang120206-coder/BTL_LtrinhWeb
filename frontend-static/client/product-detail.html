@@ -3,278 +3,214 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <meta name="description" content="Quản lý danh sách sản phẩm, chỉ số dinh dưỡng, thẻ SEO và bảng giá nguyên liệu Tự trộn Salad tại Công ty TNHH Verde Sana.">
-  <meta name="keywords" content="quản trị Verde Sana, quản lý sản phẩm, quản lý nguyên liệu salad">
-  <title>Sản phẩm & Bảng giá — Verde Sana Admin</title>
+  <meta name="description" content="Xem chi tiết sản phẩm Verde Sana, danh sách thành phần, thông số dinh dưỡng Kcal/Protein/Carb/Fat và lựa chọn dung tích phù hợp.">
+  <meta name="keywords" content="chi tiết sản phẩm Verde Sana, salad tươi, nước ép lạnh, cold-pressed juice, smoothie, detox">
+  <title>Chi tiết sản phẩm — Công ty TNHH Verde Sana</title>
   <link rel="icon" type="image/png" href="../../public/assets/images/brand/favicon.png">
+
+  <!-- Google Fonts chuẩn Tiếng Việt: Lora (Tiêu đề) & Be Vietnam Pro (Nội dung) -->
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;600;700&display=swap" rel="stylesheet">
-  <!-- 1. Tailadmin Free HTML CSS -->
-  <link rel="stylesheet" href="../../public/assets/vendor/tailadmin/css/style.css">
-  <!-- 2. Biến màu, Admin chung & CSS riêng phân hệ [R3] -->
+  <link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;600;700&family=Lora:wght@600;700&display=swap" rel="stylesheet">
+
+  <!-- CSS dùng chung & CSS riêng phân hệ [R3] -->
   <link rel="stylesheet" href="../../public/assets/css/variables.css">
-  <link rel="stylesheet" href="../../public/assets/css/admin-custom.css">
+  <link rel="stylesheet" href="../../public/assets/css/client.css">
   <link rel="stylesheet" href="../../public/assets/css/products.css">
 </head>
-<body class="admin-body">
-  <div id="adminOverlay" class="admin-overlay" aria-hidden="true"></div>
-
-  <div class="admin-wrapper">
-    <!-- ==================== SIDEBAR DÙNG CHUNG ==================== -->
-    <aside id="adminSidebar" class="admin-sidebar" aria-label="Menu quản trị">
-      <div class="admin-sidebar__brand">
-        <a href="dashboard.html" class="admin-sidebar__logo">
-          <img src="../../public/assets/images/brand/logo-verdesana.svg" alt="Logo Verde Sana" width="32" height="32">
-          <span>Verde Sana Admin</span>
-        </a>
-        <button id="adminSidebarClose" class="admin-sidebar__close" type="button" aria-label="Đóng menu">×</button>
-      </div>
-
-      <nav class="admin-nav" aria-label="Điều hướng quản trị">
-        <p class="admin-nav__group">Tổng quan</p>
-        <ul class="admin-nav__list">
-          <li><a class="admin-nav__link" href="dashboard.html"><span>Bảng điều khiển</span><span class="admin-nav__tag">C3</span></a></li>
-        </ul>
-
-        <p class="admin-nav__group">Hệ thống & Liên hệ (TV1)</p>
-        <ul class="admin-nav__list">
-          <li><a class="admin-nav__link" href="settings.html"><span>Cấu hình & Trang chủ</span><span class="admin-nav__tag">R1</span></a></li>
-          <li><a class="admin-nav__link" href="contacts.html"><span>Liên hệ khách hàng</span><span class="admin-nav__tag">R1</span></a></li>
-        </ul>
-
-        <p class="admin-nav__group">Người dùng & Nội dung (TV2)</p>
-        <ul class="admin-nav__list">
-          <li><a class="admin-nav__link" href="users.html"><span>Quản lý người dùng</span><span class="admin-nav__tag">C6</span></a></li>
-          <li><a class="admin-nav__link" href="about.html"><span>Trang Giới thiệu</span><span class="admin-nav__tag">R2</span></a></li>
-          <li><a class="admin-nav__link" href="faqs.html"><span>Câu hỏi Hỏi/đáp (FAQ)</span><span class="admin-nav__tag">R2</span></a></li>
-        </ul>
-
-        <p class="admin-nav__group">Kinh doanh & Salad (TV3)</p>
-        <ul class="admin-nav__list">
-          <li><a class="admin-nav__link is-active" href="products.html" aria-current="page"><span>Sản phẩm & Bảng giá</span><span class="admin-nav__tag">R3</span></a></li>
-          <li><a class="admin-nav__link" href="orders.html"><span>Giỏ hàng & Đơn hàng</span><span class="admin-nav__tag">R3</span></a></li>
-        </ul>
-
-        <p class="admin-nav__group">Tin tức & Cộng đồng (TV4)</p>
-        <ul class="admin-nav__list">
-          <li><a class="admin-nav__link" href="news.html"><span>Tin tức & SEO</span><span class="admin-nav__tag">R4</span></a></li>
-          <li><a class="admin-nav__link" href="comments.html"><span>Bình luận & Đánh giá</span><span class="admin-nav__tag">R4</span></a></li>
-        </ul>
-      </nav>
-    </aside>
-
-    <!-- ==================== VÙNG NỘI DUNG CHÍNH ==================== -->
-    <div class="admin-main">
-      <!-- TOPBAR DÙNG CHUNG -->
-      <header class="admin-topbar">
-        <div class="admin-topbar__left">
-          <button id="adminMenuToggle" class="admin-menu-toggle" type="button" aria-label="Mở menu quản trị" aria-expanded="false">☰</button>
-          <p class="admin-breadcrumb">Quản trị / <strong>Sản phẩm & Bảng giá</strong></p>
-        </div>
-
-        <div class="admin-topbar__right">
-          <a href="../client/index.html" class="admin-btn admin-btn--info admin-btn--sm">Xem trang khách</a>
-          <div class="admin-user-menu">
-            <button id="adminUserTrigger" class="admin-user-trigger" type="button" aria-expanded="false">
-              <span class="admin-user-avatar">AD</span>
-              <span>Quản trị viên</span>
-            </button>
-            <div id="adminUserDropdown" class="admin-user-dropdown">
-              <a href="../client/profile.html">Hồ sơ cá nhân</a>
-              <a href="../client/login.html">Đăng xuất</a>
-            </div>
-          </div>
-        </div>
-      </header>
-
-      <!-- NỘI DUNG QUẢN LÝ SẢN PHẨM & NGUYÊN LIỆU -->
-      <main class="admin-content">
-        <div class="admin-page-head">
-          <div>
-            <h1 class="admin-page-title">Sản phẩm & Bảng giá</h1>
-            <p class="products-admin-intro">Quản lý danh mục kinh doanh, thông tin dinh dưỡng và nguyên liệu Salad.</p>
-          </div>
-          <button id="newProductButton" class="admin-btn admin-btn--primary" type="button">+ Thêm sản phẩm</button>
-        </div>
-
-        <p id="productsAdminNotice" class="products-admin-notice" role="status" aria-live="polite"></p>
-
-        <div class="products-admin-tabs" role="tablist" aria-label="Quản lý danh mục kinh doanh">
-          <button id="productsTab" class="products-admin-tab is-active" type="button" role="tab" aria-selected="true" aria-controls="productsPanel" data-products-tab="products">Sản phẩm</button>
-          <button id="ingredientsTab" class="products-admin-tab" type="button" role="tab" aria-selected="false" aria-controls="ingredientsPanel" data-products-tab="ingredients" tabindex="-1">Nguyên liệu Salad & Sauce</button>
-        </div>
-
-        <div id="productsPanel" class="products-admin-panel" role="tabpanel" aria-labelledby="productsTab">
-          <section class="admin-card" aria-labelledby="adminProductsListTitle">
-            <h2 id="adminProductsListTitle" class="visually-hidden">Danh sách sản phẩm</h2>
-            <div class="admin-toolbar">
-              <form id="adminProductFilter" class="admin-filter-form">
-                <label class="admin-filter-label" for="adminProductSearch">Tìm kiếm sản phẩm</label>
-                <input id="adminProductSearch" class="admin-input" type="search" placeholder="Tên, mô tả hoặc thẻ SEO">
-                <select id="adminProductCategory" class="admin-select" aria-label="Lọc danh mục">
-                  <option value="">Tất cả danh mục</option>
-                  <option value="salad">Salad</option>
-                  <option value="juice">Cold-Pressed Juice</option>
-                  <option value="smoothie">Smoothie</option>
-                  <option value="detox">Detox</option>
-                </select>
-                <button class="admin-btn admin-btn--primary" type="submit">Tìm kiếm</button>
-              </form>
-            </div>
-
-            <div class="admin-table-wrap">
-              <table class="admin-table">
-                <caption class="visually-hidden">Danh sách sản phẩm Verde Sana</caption>
-                <thead>
-                  <tr>
-                    <th scope="col">Sản phẩm</th>
-                    <th scope="col">Danh mục</th>
-                    <th scope="col">Giá</th>
-                    <th scope="col">Kcal</th>
-                    <th scope="col">Trạng thái</th>
-                    <th scope="col">Thao tác</th>
-                  </tr>
-                </thead>
-                <tbody id="adminProductsBody"></tbody>
-              </table>
-            </div>
-
-            <div class="admin-pagination-bar">
-              <p id="adminProductsPageInfo" class="admin-pagination-info" aria-live="polite"></p>
-              <nav id="adminProductsPagination" aria-label="Phân trang sản phẩm"></nav>
-            </div>
-          </section>
-
-          <section id="productEditor" class="admin-card product-editor-card" aria-labelledby="productEditorTitle">
-            <div class="product-editor-heading">
-              <div>
-                <p class="products-eyebrow">Thông tin danh mục</p>
-                <h2 id="productEditorTitle">Thêm sản phẩm</h2>
-              </div>
-              <button id="cancelProductEdit" class="admin-btn admin-btn--info" type="button" hidden>Hủy chỉnh sửa</button>
-            </div>
-
-            <form id="adminProductForm" class="product-admin-form" data-validate="true" novalidate>
-              <input id="adminProductId" type="hidden" name="id">
-              <div class="product-form-grid">
-                <label class="product-form-field"><span>Tên sản phẩm</span><input id="adminProductName" name="name" class="admin-input" type="text" minlength="2" maxlength="100" required></label>
-                <label class="product-form-field">
-                  <span>Danh mục</span>
-                  <select id="adminProductFormCategory" name="category" class="admin-select" required>
-                    <option value="">Chọn danh mục</option>
-                    <option value="salad">Salad</option>
-                    <option value="juice">Cold-Pressed Juice</option>
-                    <option value="smoothie">Smoothie</option>
-                    <option value="detox">Detox</option>
-                  </select>
-                </label>
-                <label class="product-form-field"><span>Giá bán (₫)</span><input id="adminProductPrice" name="price" class="admin-input" type="number" min="1000" step="1000" required></label>
-                <label class="product-form-field"><span>Năng lượng (kcal)</span><input id="adminProductKcal" name="kcal" class="admin-input" type="number" min="0" step="1"></label>
-                <label class="product-form-field"><span>Protein (g)</span><input id="adminProductProtein" name="protein" class="admin-input" type="number" min="0" step="0.1"></label>
-                <label class="product-form-field"><span>Carb (g)</span><input id="adminProductCarbs" name="carbs" class="admin-input" type="number" min="0" step="0.1"></label>
-                <label class="product-form-field"><span>Fat (g)</span><input id="adminProductFat" name="fat" class="admin-input" type="number" min="0" step="0.1"></label>
-                <label class="product-form-field product-form-field--wide"><span>Mô tả sản phẩm</span><textarea id="adminProductDescription" name="description" rows="3" maxlength="240" required></textarea></label>
-                <label class="product-form-field product-form-field--wide"><span>Thẻ SEO (phân cách bằng dấu phẩy)</span><input id="adminProductSeo" name="seo" class="admin-input" type="text" placeholder="salad tươi, bữa trưa lành mạnh" required></label>
-                <label class="product-form-field">
-                  <span>Trạng thái</span>
-                  <select id="adminProductStatus" name="status" class="admin-select">
-                    <option value="active">Đang hiển thị</option>
-                    <option value="hidden">Tạm ẩn</option>
-                  </select>
-                </label>
-                <div class="product-form-field product-form-field--wide">
-                  <span>Ảnh sản phẩm</span>
-                  <label id="productDropzone" class="product-dropzone">
-                    <input id="adminProductImage" name="image" type="file" accept="image/*">
-                    <span>Kéo thả ảnh vào đây hoặc <strong>chọn tệp</strong></span>
-                    <small>Định dạng ảnh, tối đa 1.5 MB</small>
-                  </label>
-                  <img id="adminProductImagePreview" class="product-image-preview" src="../../public/assets/images/products/salad-garden-fresh.jpg" alt="Ảnh xem trước sản phẩm" hidden>
-                </div>
-              </div>
-              <div class="product-form-actions">
-                <button class="admin-btn admin-btn--primary" type="submit">Lưu sản phẩm</button>
-                <button id="resetProductForm" class="admin-btn admin-btn--info" type="reset">Xóa nội dung</button>
-              </div>
-            </form>
-          </section>
-        </div>
-
-        <div id="ingredientsPanel" class="products-admin-panel" role="tabpanel" aria-labelledby="ingredientsTab" hidden>
-          <section class="admin-card" aria-labelledby="adminIngredientsListTitle">
-            <h2 id="adminIngredientsListTitle" class="visually-hidden">Danh sách nguyên liệu</h2>
-            <div class="admin-toolbar">
-              <form id="adminIngredientFilter" class="admin-filter-form">
-                <label class="admin-filter-label" for="adminIngredientSearch">Tìm nguyên liệu</label>
-                <input id="adminIngredientSearch" class="admin-input" type="search" placeholder="Tên nguyên liệu...">
-                <button class="admin-btn admin-btn--primary" type="submit">Tìm kiếm</button>
-              </form>
-            </div>
-
-            <div class="admin-table-wrap">
-              <table class="admin-table">
-                <caption class="visually-hidden">Danh sách nguyên liệu dùng cho Salad tự trộn</caption>
-                <thead>
-                  <tr>
-                    <th scope="col">Nguyên liệu</th>
-                    <th scope="col">Nhóm</th>
-                    <th scope="col">Định lượng</th>
-                    <th scope="col">Giá</th>
-                    <th scope="col">Kcal</th>
-                    <th scope="col">Thao tác</th>
-                  </tr>
-                </thead>
-                <tbody id="adminIngredientsBody"></tbody>
-              </table>
-            </div>
-
-            <div class="admin-pagination-bar">
-              <p id="adminIngredientsPageInfo" class="admin-pagination-info" aria-live="polite"></p>
-              <nav id="adminIngredientsPagination" aria-label="Phân trang nguyên liệu"></nav>
-            </div>
-          </section>
-
-          <section id="ingredientEditor" class="admin-card product-editor-card" aria-labelledby="ingredientEditorTitle">
-            <div class="product-editor-heading">
-              <div>
-                <p class="products-eyebrow">Công thức Salad</p>
-                <h2 id="ingredientEditorTitle">Thêm nguyên liệu</h2>
-              </div>
-              <button id="cancelIngredientEdit" class="admin-btn admin-btn--info" type="button" hidden>Hủy chỉnh sửa</button>
-            </div>
-
-            <form id="adminIngredientForm" class="product-admin-form" data-validate="true" novalidate>
-              <input id="adminIngredientId" type="hidden" name="id">
-              <div class="product-form-grid">
-                <label class="product-form-field"><span>Tên nguyên liệu</span><input id="adminIngredientName" name="name" class="admin-input" type="text" minlength="2" maxlength="80" required></label>
-                <label class="product-form-field">
-                  <span>Nhóm thành phần</span>
-                  <select id="adminIngredientGroup" name="group" class="admin-select" required>
-                    <option value="">Chọn nhóm</option>
-                    <option value="base">Base</option>
-                    <option value="protein">Protein</option>
-                    <option value="topping">Topping</option>
-                    <option value="sauce">Sauce</option>
-                  </select>
-                </label>
-                <label class="product-form-field"><span>Định lượng (g/ml)</span><input id="adminIngredientAmount" name="amount" class="admin-input" type="number" min="1" step="1" required></label>
-                <label class="product-form-field"><span>Giá thêm (₫)</span><input id="adminIngredientPrice" name="price" class="admin-input" type="number" min="0" step="1000" required></label>
-                <label class="product-form-field"><span>Năng lượng (kcal)</span><input id="adminIngredientKcal" name="kcal" class="admin-input" type="number" min="0" step="1" required></label>
-              </div>
-              <div class="product-form-actions">
-                <button class="admin-btn admin-btn--primary" type="submit">Lưu nguyên liệu</button>
-                <button id="resetIngredientForm" class="admin-btn admin-btn--info" type="reset">Xóa nội dung</button>
-              </div>
-            </form>
-          </section>
-        </div>
-      </main>
+<body>
+  <!-- ==================== THANH THÔNG TIN NHANH ==================== -->
+  <div class="top-bar">
+    <div class="container top-bar__inner">
+      <span>Tươi xanh mỗi ngày – Trọn vị lành mạnh</span>
+      <span>Hotline: <a href="tel:02838689999">028 3868 9999</a> | Giờ mở cửa: 08:00 – 20:00 (Thứ Hai – Chủ Nhật)</span>
     </div>
   </div>
 
-  <script src="../../public/assets/js/admin.js"></script>
+  <!-- ==================== HEADER & MENU RESPONSIVE ==================== -->
+  <header id="siteHeader" class="site-header">
+    <div class="container header-inner">
+      <a href="index.html" class="brand">
+        <img src="../../public/assets/images/brand/logo-verdesana.png" alt="Logo Công ty TNHH Verde Sana" width="42" height="42">
+        <span class="brand__text">
+          <span class="brand__name">Verde Sana</span>
+          <span class="brand__tagline">FRESH SALAD & COLD-PRESSED</span>
+        </span>
+      </a>
+
+      <nav id="mainNav" class="main-nav" aria-label="Điều hướng chính">
+        <ul class="main-nav__list">
+          <li><a class="main-nav__link" href="index.html">Trang chủ</a></li>
+          <li><a class="main-nav__link" href="about.html">Giới thiệu</a></li>
+          <li><a class="main-nav__link is-active" href="products.html" aria-current="page">Thực đơn</a></li>
+          <li><a class="main-nav__link main-nav__link--accent" href="salad-builder.html">Tự trộn Salad & Bảng giá</a></li>
+          <li><a class="main-nav__link" href="news.html">Tin tức</a></li>
+          <li><a class="main-nav__link" href="faq.html">Hỏi/đáp</a></li>
+          <li><a class="main-nav__link" href="contact.html">Liên hệ</a></li>
+        </ul>
+      </nav>
+
+      <div class="header-actions">
+        <a href="cart.html" class="cart-btn" aria-label="Giỏ hàng của bạn">
+          <span>Giỏ hàng</span>
+          <span class="cart-btn__badge">0</span>
+        </a>
+        <a href="login.html" class="btn btn--outline">Đăng nhập</a>
+        <a href="register.html" class="btn btn--primary">Đăng ký</a>
+        <button id="mobileMenuToggle" class="mobile-toggle" type="button" aria-label="Mở menu điều hướng" aria-expanded="false">☰</button>
+      </div>
+    </div>
+  </header>
+
+  <!-- ==================== NỘI DUNG TRANG CHI TIẾT SẢN PHẨM ==================== -->
+  <main class="site-main">
+    <div class="container products-container product-detail-page">
+      <nav class="products-breadcrumb" aria-label="Đường dẫn">
+        <a href="index.html">Trang chủ</a><span aria-hidden="true">/</span><a href="products.html">Thực đơn</a><span aria-hidden="true">/</span><span aria-current="page">Chi tiết sản phẩm</span>
+      </nav>
+
+      <p id="detailFeedback" class="detail-feedback" role="status" aria-live="polite"></p>
+
+      <div class="product-detail-layout">
+        <div class="product-gallery">
+          <div class="product-gallery__main">
+            <img id="detailMainImage" src="../../public/assets/images/products/juice-green-detox.jpg" alt="Green Detox Juice" width="720" height="560">
+          </div>
+          <div id="detailThumbnails" class="product-gallery__thumbs" role="group" aria-label="Ảnh sản phẩm">
+            <button type="button" class="product-thumb is-active" data-gallery-image="../../public/assets/images/products/juice-green-detox.jpg" data-gallery-zoom="false" aria-label="Xem ảnh sản phẩm">
+              <img src="../../public/assets/images/products/juice-green-detox.jpg" alt="" width="90" height="72">
+            </button>
+            <button type="button" class="product-thumb product-thumb--zoom" data-gallery-image="../../public/assets/images/products/juice-green-detox.jpg" data-gallery-zoom="true" aria-label="Xem ảnh cận cảnh">
+              <img src="../../public/assets/images/products/juice-green-detox.jpg" alt="" width="90" height="72">
+            </button>
+          </div>
+        </div>
+
+        <div class="product-detail-copy">
+          <span id="detailCategory" class="product-category product-category--juice">Cold-Pressed Juice</span>
+          <p class="products-eyebrow">Tươi mới mỗi ngày</p>
+          <h1 id="detailName">Green Detox Juice</h1>
+          <p id="detailDescription" class="product-detail-description">Thức uống phối hợp táo, dưa leo và rau xanh, có hương vị thanh nhẹ.</p>
+          <p id="detailLongDescription" class="product-detail-description" hidden></p>
+
+          <div id="detailIngredientsBlock" class="detail-product-facts" hidden>
+            <h2>Thành phần</h2>
+            <ul id="detailIngredients"></ul>
+          </div>
+
+          <div id="detailSauceBlock" class="detail-product-facts" hidden>
+            <h2>Tùy chọn Sauce</h2>
+            <ul id="detailSauceOptions"></ul>
+          </div>
+
+          <div class="detail-price-row">
+            <strong id="detailPrice">49.000₫</strong>
+            <span>Giá trong thực đơn mẫu</span>
+          </div>
+
+          <p id="detailServing" class="detail-serving" hidden></p>
+
+          <div class="detail-variant-row">
+            <label for="productVariant">Dung tích</label>
+            <select id="productVariant">
+              <option value="0">300 ml — 49.000₫</option>
+              <option value="1">500 ml — 69.000₫</option>
+            </select>
+          </div>
+          <p id="detailVariantNote" class="detail-variant-note" role="status" aria-live="polite"></p>
+
+          <div class="detail-nutrition" role="group" aria-labelledby="nutrition-title">
+            <h2 id="nutrition-title">Thông tin dinh dưỡng</h2>
+            <p class="detail-nutrition-note">Số liệu dinh dưỡng là thông tin ước tính tham khảo theo định lượng chuẩn.</p>
+            <dl>
+              <div><dt>Năng lượng</dt><dd><span id="detailKcal">110</span><span id="detailKcalUnit" class="nutrition-unit"> kcal</span></dd></div>
+              <div><dt>Protein</dt><dd><span id="detailProtein">2</span><span id="detailProteinUnit" class="nutrition-unit"> g</span></dd></div>
+              <div><dt>Carb</dt><dd><span id="detailCarbs">24</span><span id="detailCarbsUnit" class="nutrition-unit"> g</span></dd></div>
+              <div><dt>Fat</dt><dd><span id="detailFat">0.5</span><span id="detailFatUnit" class="nutrition-unit"> g</span></dd></div>
+            </dl>
+          </div>
+
+          <button id="detailAddToCart" class="products-filter-button detail-add-button" type="button">Thêm vào giỏ hàng</button>
+          <p class="detail-delivery-note">Chuẩn bị tươi trong ngày • Miễn phí giao hàng cho đơn từ 250.000₫</p>
+        </div>
+      </div>
+
+      <section class="detail-reviews" aria-labelledby="reviews-title">
+        <div>
+          <p class="products-eyebrow">Chia sẻ trải nghiệm</p>
+          <h2 id="reviews-title">Đánh giá từ thành viên</h2>
+          <p>Phần đánh giá sao sẽ được mở khi tài khoản thành viên được kết nối.</p>
+        </div>
+        <div class="review-placeholder" role="group" aria-label="Chưa có đánh giá">
+          <span class="review-stars" aria-hidden="true">★★★★★</span>
+          <strong>Đánh giá thành viên</strong>
+          <span>Chưa có đánh giá cho sản phẩm này</span>
+        </div>
+      </section>
+
+      <section class="related-products" aria-labelledby="related-title">
+        <div class="section-heading">
+          <div>
+            <p class="products-eyebrow">Thử thêm vị mới</p>
+            <h2 id="related-title">Sản phẩm liên quan</h2>
+          </div>
+        </div>
+        <div id="relatedProductGrid" class="product-grid product-grid--related"></div>
+      </section>
+    </div>
+  </main>
+
+  <!-- ==================== FOOTER DÙNG CHUNG ==================== -->
+  <footer class="site-footer">
+    <div class="container">
+      <div class="footer-grid">
+        <div>
+          <h2 class="footer-title">Công ty TNHH Verde Sana</h2>
+          <p class="footer-text">Verde Sana mang đến các lựa chọn Salad và thức uống từ nguyên liệu tươi, với thực đơn đa dạng và khả năng tùy chọn thành phần để phù hợp sở thích của mỗi khách hàng.</p>
+          <p class="footer-text">Địa chỉ: 268 Lý Thường Kiệt, Quận 10, TP. Hồ Chí Minh</p>
+        </div>
+
+        <div>
+          <h2 class="footer-title">Khám phá</h2>
+          <ul class="footer-links">
+            <li><a href="about.html">Về Verde Sana</a></li>
+            <li><a href="products.html">Thực đơn Sản phẩm</a></li>
+            <li><a href="salad-builder.html">Tự trộn Salad & Bảng giá</a></li>
+            <li><a href="news.html">Kiến thức dinh dưỡng</a></li>
+          </ul>
+        </div>
+
+        <div>
+          <h2 class="footer-title">Hỗ trợ khách hàng</h2>
+          <ul class="footer-links">
+            <li><a href="faq.html">Câu hỏi thường gặp (FAQ)</a></li>
+            <li><a href="contact.html">Liên hệ & Đặt tiệc doanh nghiệp</a></li>
+            <li><a href="profile.html">Tài khoản thành viên</a></li>
+            <li><a href="my-orders.html">Tra cứu lịch sử đơn hàng</a></li>
+          </ul>
+        </div>
+
+        <div>
+          <h2 class="footer-title">Liên hệ nhanh</h2>
+          <p class="footer-text">Email: lienhe@verdesana.vn</p>
+          <p class="footer-text">Hotline: 028 3868 9999</p>
+          <p class="footer-text">Giờ mở cửa: 08:00 – 20:00 (Thứ Hai – Chủ Nhật)</p>
+        </div>
+      </div>
+
+      <div class="footer-bottom">
+        <div class="footer-bottom__inner">
+          <span>© 2026 Công ty TNHH Verde Sana. Bảo lưu mọi quyền.</span>
+          <span>Tươi xanh mỗi ngày – Trọn vị lành mạnh</span>
+        </div>
+      </div>
+    </div>
+  </footer>
+
+  <!-- JS dùng chung & JS phân hệ [R3] -->
+  <script src="../../public/assets/js/main.js"></script>
   <script src="../../public/assets/js/validator.js"></script>
+  <script src="../../public/assets/js/cart.js"></script>
   <script src="../../public/assets/js/salad-builder.js"></script>
 </body>
 </html>
