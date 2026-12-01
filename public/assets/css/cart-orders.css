@@ -1,10 +1,14 @@
+/* cart-orders.css — [R3] TV3: Giỏ hàng, Thanh toán, Lịch sử đơn & Admin Đơn hàng */
+
 .visually-hidden {
   position: absolute;
   left: 0;
   width: 1px;
   height: 1px;
+  padding: 0;
+  margin: -1px;
   overflow: hidden;
-  clip: rect(0, 0, 0, 0);
+  border: 0;
   white-space: nowrap;
   clip-path: inset(50%);
 }
@@ -114,6 +118,7 @@ html {
   font-size: 12px;
 }
 
+/* --- Trang Giỏ hàng (cart.html) --- */
 .cart-layout {
   display: grid;
   grid-template-columns: minmax(0, 1fr) 330px;
@@ -271,7 +276,7 @@ html {
 
 .cart-empty-cell strong {
   display: block;
-  margin-bottom: 5px;
+  margin-bottom: 6px;
   color: var(--text-heading);
   font-family: var(--font-heading);
   font-size: 18px;
@@ -388,98 +393,7 @@ html {
   background: #fef2f2;
 }
 
-.cart-recommendations {
-  margin-top: 36px;
-}
-
-.cart-recommendations > .commerce-card__heading {
-  padding: 0 0 16px;
-}
-
-.cart-recommendations .commerce-card__heading h2 {
-  margin: 0;
-  color: var(--text-heading);
-  font-family: var(--font-heading);
-  font-size: 22px;
-}
-
-.recommendation-grid {
-  display: grid;
-  grid-template-columns: repeat(4, minmax(0, 1fr));
-  gap: 14px;
-}
-
-.recommendation-card {
-  display: flex;
-  min-width: 0;
-  flex-direction: column;
-  overflow: hidden;
-  border: 1px solid var(--border-client);
-  border-radius: 12px;
-  background: #fff;
-}
-
-.recommendation-card > img {
-  width: 100%;
-  height: 128px;
-  object-fit: cover;
-}
-
-.recommendation-card > div:not(.recommendation-custom-icon) {
-  flex: 1;
-  padding: 13px 14px 6px;
-}
-
-.recommendation-card h3 {
-  margin: 0 0 5px;
-  color: var(--text-heading);
-  font-size: 13px;
-}
-
-.recommendation-card p {
-  min-height: 34px;
-  margin: 0 0 8px;
-  color: var(--text-muted);
-  font-size: 11px;
-  line-height: 1.5;
-}
-
-.recommendation-card strong {
-  color: var(--color-primary);
-  font-size: 13px;
-}
-
-.commerce-add-button {
-  min-height: 36px;
-  margin: 8px 13px 13px;
-  border: 1px solid var(--color-primary);
-  border-radius: 8px;
-  color: var(--color-primary);
-  background: #fff;
-  font-family: var(--font-body);
-  font-size: 12px;
-  font-weight: 700;
-  cursor: pointer;
-}
-
-.commerce-add-button:hover {
-  color: #fff;
-  background: var(--color-primary);
-}
-
-.recommendation-card--custom {
-  background: linear-gradient(145deg, #f3faf5, #fff);
-}
-
-.recommendation-custom-icon {
-  display: grid;
-  height: 128px;
-  place-items: center;
-  color: var(--color-primary);
-  background: var(--color-primary-soft);
-  font-size: 56px;
-}
-
+/* --- Trang Thanh toán (checkout.html) --- */
 .checkout-layout {
   display: grid;
   grid-template-columns: minmax(0, 1fr) 360px;
@@ -568,7 +482,7 @@ html {
   background-color: #fef2f2;
 }
 
-.form-error {
+.commerce-form .form-error {
   display: block;
   margin-top: 5px;
   color: #dc2626;
@@ -680,6 +594,7 @@ html {
   color: var(--color-primary);
 }
 
+/* --- Trang Lịch sử đơn hàng (my-orders.html) --- */
 .member-layout {
   display: grid;
   grid-template-columns: 248px minmax(0, 1fr);
@@ -930,7 +845,7 @@ html {
   flex-shrink: 0;
 }
 
-/* R3 Admin orders and carts */
+/* --- Admin Quản lý Giỏ hàng & Đơn hàng (admin/orders.html) --- */
 .orders-admin-eyebrow {
   margin: 0 0 4px;
   color: var(--color-primary);
@@ -1000,10 +915,6 @@ html {
   background: var(--color-primary-soft);
 }
 
-.orders-admin-panel[hidden] {
-  display: none;
-}
-
 .orders-admin-panel .admin-toolbar {
   padding: 14px 18px;
 }
@@ -1021,8 +932,17 @@ html {
   font-size: 12px;
 }
 
-.orders-admin-table .admin-filter-form {
-  width: 100%;
+.admin-order-date {
+  display: block;
+  margin-top: 3px;
+  color: var(--text-muted);
+  font-size: 11px;
+  line-height: 1.4;
+}
+
+.admin-order-items-summary {
+  max-width: 260px;
+  line-height: 1.5;
 }
 
 .orders-admin-row-detail td {
@@ -1066,14 +986,11 @@ html {
   border-top: 1px solid var(--border-admin);
 }
 
+/* --- Responsive Tablet & Mobile --- */
 @media (max-width: 1050px) {
   .cart-layout,
   .checkout-layout {
     grid-template-columns: minmax(0, 1fr) 300px;
-  }
-
-  .recommendation-grid {
-    grid-template-columns: repeat(2, minmax(0, 1fr));
   }
 
   .member-layout {
@@ -1107,37 +1024,6 @@ html {
 }
 
 @media (max-width: 640px) {
-  body:not(.admin-body) .header-inner {
-    gap: 6px;
-  }
-
-  body:not(.admin-body) .brand {
-    gap: 6px;
-  }
-
-  body:not(.admin-body) .brand__tagline {
-    display: none;
-  }
-
-  body:not(.admin-body) .header-actions {
-    gap: 6px;
-  }
-
-  body:not(.admin-body) .header-actions .btn--primary {
-    padding: 8px 10px;
-    font-size: 12px;
-  }
-
-  body:not(.admin-body) .cart-btn {
-    gap: 4px;
-    padding: 7px 9px;
-    font-size: 12px;
-  }
-
-  body:not(.admin-body) .mobile-toggle {
-    padding: 7px 9px;
-  }
-
   .cart-orders-container {
     padding-top: 25px;
     padding-bottom: 38px;
@@ -1161,16 +1047,6 @@ html {
   .commerce-table th,
   .commerce-table td {
     padding: 12px;
-  }
-
-  .recommendation-grid {
-    grid-template-columns: 1fr 1fr;
-    gap: 10px;
-  }
-
-  .recommendation-card > img,
-  .recommendation-custom-icon {
-    height: 105px;
   }
 
   .checkout-form-card {
@@ -1217,38 +1093,5 @@ html {
     flex-shrink: 0;
     padding-right: 11px;
     padding-left: 11px;
-  }
-}
-
-@media (max-width: 390px) {
-  body:not(.admin-body) .header-actions .btn--primary,
-  body:not(.admin-body) .cart-btn > span:first-child {
-    display: none;
-  }
-
-  .recommendation-grid {
-    grid-template-columns: 1fr;
-  }
-
-  .recommendation-card {
-    display: grid;
-    grid-template-columns: 92px minmax(0, 1fr);
-    align-items: center;
-  }
-
-  .recommendation-card > img,
-  .recommendation-custom-icon {
-    width: 92px;
-    height: 100%;
-    min-height: 112px;
-    grid-row: span 2;
-  }
-
-  .recommendation-card > div:not(.recommendation-custom-icon) {
-    padding: 11px 12px 4px;
-  }
-
-  .commerce-add-button {
-    margin-top: 4px;
   }
 }

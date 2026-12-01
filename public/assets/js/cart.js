@@ -1,3 +1,4 @@
+// cart.js — Quản lý Giỏ hàng, Thanh toán, Lịch sử đơn & Admin Đơn hàng/Giỏ hàng (GĐ1)
 (function () {
   'use strict';
 
@@ -29,6 +30,10 @@
     return value;
   }
 
+  function slugify(value) {
+    return value.toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '') || 'item';
+  }
+
   function normalizeItem(item) {
     if (!item || typeof item !== 'object') {
       throw new TypeError('Mỗi món trong giỏ hàng phải là một đối tượng.');
@@ -53,10 +58,6 @@
       image: String(item.image || ''),
       details: item.details || ''
     };
-  }
-
-  function slugify(value) {
-    return value.toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '') || 'item';
   }
 
   function getCart() {
@@ -154,6 +155,11 @@
     return CURRENCY.format(value);
   }
 
+  function setText(id, text) {
+    const element = document.getElementById(id);
+    if (element) element.textContent = text;
+  }
+
   function showFeedback(element, message, isError) {
     if (!element) return;
     element.textContent = message;
@@ -175,8 +181,7 @@
 
     const totals = getTotals(items);
     body.replaceChildren();
-    const count = document.getElementById('cartItemsCount');
-    if (count) count.textContent = totals.quantity + ' món';
+    setText('cartItemsCount', totals.quantity + ' món');
 
     if (items.length === 0) {
       const row = makeElement('tr');
@@ -184,7 +189,7 @@
       cell.colSpan = 5;
       cell.append(
         makeElement('strong', '', 'Giỏ hàng của bạn đang trống'),
-        makeElement('span', '', 'Thêm món yêu thích bên dưới để bắt đầu đơn hàng.')
+        makeElement('span', '', 'Hãy chọn món từ Thực đơn hoặc Tự trộn Salad để bắt đầu đơn hàng.')
       );
       row.appendChild(cell);
       body.appendChild(row);
@@ -212,18 +217,22 @@
         const priceCell = makeElement('td', 'cart-price', formatMoney(item.price));
         const quantityCell = makeElement('td');
         const quantity = makeElement('div', 'quantity-control');
+
         const decrease = makeElement('button', '', '−');
         decrease.type = 'button';
         decrease.setAttribute('aria-label', 'Giảm số lượng ' + item.name);
         decrease.dataset.cartAction = 'decrease';
         decrease.dataset.itemId = item.id;
+
         const output = makeElement('output', '', String(item.quantity));
         output.setAttribute('aria-label', 'Số lượng');
+
         const increase = makeElement('button', '', '+');
         increase.type = 'button';
         increase.setAttribute('aria-label', 'Tăng số lượng ' + item.name);
         increase.dataset.cartAction = 'increase';
         increase.dataset.itemId = item.id;
+
         quantity.append(decrease, output, increase);
         quantityCell.appendChild(quantity);
 
@@ -235,6 +244,7 @@
         remove.dataset.itemId = item.id;
         remove.setAttribute('aria-label', 'Xóa ' + item.name + ' khỏi giỏ hàng');
         removeCell.appendChild(remove);
+
         row.append(productCell, priceCell, quantityCell, lineTotal, removeCell);
         body.appendChild(row);
       });
@@ -249,11 +259,6 @@
         ? 'Đơn hàng đã đạt mức miễn phí giao hàng.'
         : 'Miễn phí giao hàng cho đơn từ ' + formatMoney(DELIVERY_THRESHOLD) + '.';
     }
-  }
-
-  function setText(id, text) {
-    const element = document.getElementById(id);
-    if (element) element.textContent = text;
   }
 
   function renderCheckout(items) {
@@ -324,28 +329,38 @@
         date: '18/11/2026',
         status: 'Hoàn thành',
         total: 648000,
-        items: [{ name: '7-Day Detox Pack', quantity: 1, price: 490000, details: 'Gói dùng trong 7 ngày' }, { name: 'Berry Power Smoothie', quantity: 2, price: 79000, details: 'Chai 350ml' }]
+        items: [
+          { name: '7-Day Detox Pack', quantity: 1, price: 490000, details: 'Gói dùng trong 7 ngày' },
+          { name: 'Berry Power Smoothie', quantity: 2, price: 79000, details: 'Chai 350ml' }
+        ]
       },
       {
         id: 'VS-20261112-0831',
         date: '12/11/2026',
         status: 'Đã hủy',
         total: 145000,
-        items: [{ name: 'Salad tự trộn', quantity: 1, price: 120000, details: 'Đế rau mix · Avocado · Trứng gà · Sốt mật ong lime' }]
+        items: [
+          { name: 'Salad tự trộn', quantity: 1, price: 120000, details: 'Đế rau mix · Avocado · Trứng gà · Sốt mật ong lime' }
+        ]
       },
       {
         id: 'VS-20261106-0714',
         date: '06/11/2026',
         status: 'Hoàn thành',
         total: 165000,
-        items: [{ name: 'Green Garden Salad', quantity: 1, price: 65000 }, { name: 'Green Detox Juice', quantity: 1, price: 75000 }]
+        items: [
+          { name: 'Green Garden Salad', quantity: 1, price: 65000 },
+          { name: 'Green Detox Juice', quantity: 1, price: 75000 }
+        ]
       },
       {
         id: 'VS-20261029-0592',
         date: '29/10/2026',
         status: 'Hoàn thành',
         total: 183000,
-        items: [{ name: 'Berry Power Smoothie', quantity: 2, price: 79000 }]
+        items: [
+          { name: 'Berry Power Smoothie', quantity: 2, price: 79000 }
+        ]
       }
     ];
   }
@@ -391,6 +406,7 @@
       const statusCell = makeElement('td');
       statusCell.appendChild(makeStatusBadge(order.status));
       row.appendChild(statusCell);
+
       const actionCell = makeElement('td');
       const toggle = makeElement('button', 'order-detail-button', 'Xem');
       toggle.type = 'button';
@@ -430,6 +446,7 @@
     if (!nav) return;
     nav.replaceChildren();
     const list = makeElement('ul', 'page-list');
+
     const previous = makeElement('button', '', '‹');
     previous.type = 'button';
     previous.disabled = currentPage <= 1;
@@ -469,6 +486,7 @@
   let adminOrderStatus = '';
   let adminCartQuery = '';
   let adminCartStatus = '';
+
   const adminOrders = [
     { id: 'VS-20261127-1188', date: '27/11/2026 · 10:42', customer: 'Nguyễn Minh Anh', phone: '0901 234 567', items: [{ name: 'Salad tự trộn', quantity: 1, price: 120000, details: 'Rau mix · Ức gà · Bơ · Sốt mật ong lime' }, { name: 'Green Detox Juice', quantity: 2, price: 75000 }], total: 270000, status: 'Chờ xác nhận' },
     { id: 'VS-20261127-1187', date: '27/11/2026 · 10:18', customer: 'Trần Gia Hân', phone: '0912 345 678', items: [{ name: 'Green Garden Salad', quantity: 2, price: 65000 }, { name: 'Berry Power Smoothie', quantity: 1, price: 79000 }], total: 234000, status: 'Đang pha chế' },
@@ -477,6 +495,7 @@
     { id: 'VS-20261125-1184', date: '25/11/2026 · 14:36', customer: 'Võ Quốc Bảo', phone: '0908 111 222', items: [{ name: 'Green Garden Salad', quantity: 1, price: 65000 }], total: 90000, status: 'Đã hủy' },
     { id: 'VS-20261125-1183', date: '25/11/2026 · 11:10', customer: 'Đặng Thu Hà', phone: '0902 222 333', items: [{ name: 'Berry Power Smoothie', quantity: 2, price: 79000 }], total: 183000, status: 'Đang giao' }
   ];
+
   const adminCarts = [
     { id: 'C-2048', customer: 'Nguyễn Minh Anh', email: 'minhanh@example.com', items: 'Salad tự trộn × 1, Green Detox Juice × 2', total: 270000, updated: '27/11/2026 · 10:42', status: 'Đang mua' },
     { id: 'C-2047', customer: 'Trần Gia Hân', email: 'giahan@example.com', items: 'Green Garden Salad × 2, Berry Power Smoothie × 1', total: 209000, updated: '27/11/2026 · 10:18', status: 'Đã đặt hàng' },
@@ -523,8 +542,8 @@
       return {
         id: order.id,
         date: order.date,
-        customer: order.customer && order.customer.name || 'Khách hàng trực tuyến',
-        phone: order.customer && order.customer.phone || '',
+        customer: (order.customer && order.customer.name) || 'Khách hàng trực tuyến',
+        phone: (order.customer && order.customer.phone) || '',
         items: order.items || [],
         total: Number(order.total) || 0,
         status: order.status || 'Chờ xác nhận'
@@ -546,6 +565,7 @@
     const start = (adminOrderPage - 1) * ADMIN_PAGE_SIZE;
     const visible = filtered.slice(start, start + ADMIN_PAGE_SIZE);
     body.replaceChildren();
+
     visible.forEach(function (order) {
       const row = makeElement('tr');
       const ref = makeElement('td');
@@ -556,6 +576,7 @@
         return item.name + ' × ' + item.quantity;
       }).join(', ');
       row.append(ref, customer, makeElement('td', 'admin-order-items-summary', itemNames), makeElement('td', '', formatMoney(order.total)));
+
       const statusCell = makeElement('td');
       statusCell.appendChild(makeAdminStatusSelect(order.status, ORDER_STATUSES, 'admin-select', function (status) {
         order.status = status;
@@ -570,6 +591,7 @@
         renderAdminOrders();
       }));
       row.appendChild(statusCell);
+
       const actions = makeElement('td');
       const detailButton = makeElement('button', 'admin-inline-action', 'Xem món');
       detailButton.type = 'button';
@@ -588,6 +610,7 @@
       row.appendChild(cell);
       body.appendChild(row);
     }
+
     setText('adminOrderCount', String(filtered.length));
     setText('adminOrdersPageInfo', filtered.length
       ? 'Hiển thị ' + (start + 1) + '–' + Math.min(start + ADMIN_PAGE_SIZE, filtered.length) + ' trên ' + filtered.length + ' đơn hàng'
@@ -611,6 +634,7 @@
     const start = (adminCartPage - 1) * ADMIN_PAGE_SIZE;
     const visible = filtered.slice(start, start + ADMIN_PAGE_SIZE);
     body.replaceChildren();
+
     visible.forEach(function (cart) {
       const row = makeElement('tr');
       const customer = makeElement('td');
@@ -629,6 +653,7 @@
       row.appendChild(status);
       body.appendChild(row);
     });
+
     if (visible.length === 0) {
       const row = makeElement('tr');
       const cell = makeElement('td', 'orders-admin-empty', 'Không tìm thấy giỏ hàng phù hợp.');
@@ -636,6 +661,7 @@
       row.appendChild(cell);
       body.appendChild(row);
     }
+
     setText('adminCartCount', String(filtered.length));
     setText('adminCartsPageInfo', filtered.length
       ? 'Hiển thị ' + (start + 1) + '–' + Math.min(start + ADMIN_PAGE_SIZE, filtered.length) + ' trên ' + filtered.length + ' giỏ hàng'
@@ -646,23 +672,30 @@
     });
   }
 
+  function initGlobalAddListeners() {
+    document.addEventListener('click', function (event) {
+      const addButton = event.target.closest('[data-cart-add]');
+      if (!addButton) return;
+      addItem({
+        id: addButton.dataset.cartId,
+        name: addButton.dataset.cartName,
+        price: addButton.dataset.cartPrice,
+        type: addButton.dataset.cartType,
+        image: addButton.dataset.cartImage,
+        details: addButton.dataset.cartDetails
+      });
+      showFeedback(document.getElementById('cartFeedback'), addButton.dataset.cartName + ' đã được thêm vào giỏ hàng.', false);
+    });
+
+    document.addEventListener('verde-sana:add-to-cart', function (event) {
+      if (event.detail) addItem(event.detail);
+    });
+  }
+
   function initCartPage() {
     const body = document.getElementById('cartTableBody');
     if (!body) return;
-    document.addEventListener('click', function (event) {
-      const addButton = event.target.closest('[data-cart-add]');
-      if (addButton) {
-        addItem({
-          id: addButton.dataset.cartId,
-          name: addButton.dataset.cartName,
-          price: addButton.dataset.cartPrice,
-          type: addButton.dataset.cartType,
-          image: addButton.dataset.cartImage,
-          details: addButton.dataset.cartDetails
-        });
-        showFeedback(document.getElementById('cartFeedback'), addButton.dataset.cartName + ' đã được thêm vào giỏ hàng.', false);
-        return;
-      }
+    body.addEventListener('click', function (event) {
       const action = event.target.closest('[data-cart-action]');
       if (!action) return;
       const item = getCart().find(function (entry) {
@@ -672,9 +705,6 @@
       if (action.dataset.cartAction === 'increase') updateQuantity(item.id, item.quantity + 1);
       if (action.dataset.cartAction === 'decrease' && item.quantity > 1) updateQuantity(item.id, item.quantity - 1);
       if (action.dataset.cartAction === 'remove') removeItem(item.id);
-    });
-    document.addEventListener('verde-sana:add-to-cart', function (event) {
-      addItem(event.detail);
     });
   }
 
@@ -745,6 +775,7 @@
         renderMemberOrders();
       });
     }
+
     const body = document.getElementById('memberOrdersBody');
     if (body) {
       body.addEventListener('click', function (event) {
@@ -781,29 +812,47 @@
       });
     });
 
+    const orderSearch = document.getElementById('adminOrderSearch');
+    const orderStatusFilter = document.getElementById('adminOrderStatusFilter');
+    const cartSearch = document.getElementById('adminCartSearch');
+    const cartStatusFilter = document.getElementById('adminCartStatusFilter');
+
     ordersForm.addEventListener('submit', function (event) {
       event.preventDefault();
-      adminOrderQuery = document.getElementById('adminOrderSearch').value.trim();
-      adminOrderStatus = document.getElementById('adminOrderStatusFilter').value;
+      adminOrderQuery = orderSearch.value.trim();
+      adminOrderStatus = orderStatusFilter.value;
       adminOrderPage = 1;
       renderAdminOrders();
     });
+
     cartsForm.addEventListener('submit', function (event) {
       event.preventDefault();
-      adminCartQuery = document.getElementById('adminCartSearch').value.trim();
-      adminCartStatus = document.getElementById('adminCartStatusFilter').value;
+      adminCartQuery = cartSearch.value.trim();
+      adminCartStatus = cartStatusFilter.value;
       adminCartPage = 1;
       renderAdminCarts();
     });
-    const orderSearch = document.getElementById('adminOrderSearch');
-    const cartSearch = document.getElementById('adminCartSearch');
+
     orderSearch.addEventListener('input', function () {
       adminOrderQuery = orderSearch.value.trim();
       adminOrderPage = 1;
       renderAdminOrders();
     });
+
+    orderStatusFilter.addEventListener('change', function () {
+      adminOrderStatus = orderStatusFilter.value;
+      adminOrderPage = 1;
+      renderAdminOrders();
+    });
+
     cartSearch.addEventListener('input', function () {
       adminCartQuery = cartSearch.value.trim();
+      adminCartPage = 1;
+      renderAdminCarts();
+    });
+
+    cartStatusFilter.addEventListener('change', function () {
+      adminCartStatus = cartStatusFilter.value;
       adminCartPage = 1;
       renderAdminCarts();
     });
@@ -818,6 +867,7 @@
         button.textContent = row.hidden ? 'Xem món' : 'Ẩn món';
       }
     });
+
     renderAdminOrders();
     renderAdminCarts();
   }
@@ -833,6 +883,7 @@
       getOrders: getOrders
     };
     refreshCartViews();
+    initGlobalAddListeners();
     initCartPage();
     initCheckoutPage();
     initMemberOrders();

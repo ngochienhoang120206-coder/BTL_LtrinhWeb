@@ -1,16 +1,18 @@
-<!--giữ nguyên phần Sidebar + Topbar, chỉ thay đổi tiêu đề và ruột bên trong <main>-->
 <!DOCTYPE html>
 <html lang="vi">
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Quản lý danh sách đơn hàng và giỏ hàng khách hàng tại Công ty TNHH Verde Sana.">
+  <meta name="keywords" content="quản trị Verde Sana, quản lý đơn hàng, quản lý giỏ hàng">
   <title>Giỏ hàng & Đơn hàng — Verde Sana Admin</title>
+  <link rel="icon" type="image/png" href="../../public/assets/images/brand/favicon.png">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;600;700&display=swap" rel="stylesheet">
-  <!-- 1. Tailadmin Free HTML CSS (đã build tĩnh) -->
+  <!-- 1. Tailadmin Free HTML CSS -->
   <link rel="stylesheet" href="../../public/assets/vendor/tailadmin/css/style.css">
-  <!-- 2. Biến màu & tùy biến thương hiệu Verde Sana -->
+  <!-- 2. Biến màu, Admin chung & CSS riêng phân hệ [R3] -->
   <link rel="stylesheet" href="../../public/assets/css/variables.css">
   <link rel="stylesheet" href="../../public/assets/css/admin-custom.css">
   <link rel="stylesheet" href="../../public/assets/css/cart-orders.css">
@@ -106,6 +108,7 @@
         </div>
 
         <section class="admin-card orders-admin-panel" id="ordersPanel" role="tabpanel" aria-labelledby="ordersTab" data-admin-panel="orders">
+          <h2 class="visually-hidden">Danh sách đơn hàng</h2>
           <div class="admin-toolbar">
             <form class="admin-filter-form" id="adminOrdersFilter" action="#" method="get">
               <label class="visually-hidden" for="adminOrderSearch">Tìm kiếm đơn hàng</label>
@@ -113,15 +116,16 @@
               <label class="visually-hidden" for="adminOrderStatusFilter">Lọc đơn hàng theo trạng thái</label>
               <select class="admin-select" id="adminOrderStatusFilter">
                 <option value="">Tất cả trạng thái</option>
-                <option>Chờ xác nhận</option>
-                <option>Đang pha chế</option>
-                <option>Đang giao</option>
-                <option>Hoàn thành</option>
-                <option>Đã hủy</option>
+                <option value="Chờ xác nhận">Chờ xác nhận</option>
+                <option value="Đang pha chế">Đang pha chế</option>
+                <option value="Đang giao">Đang giao</option>
+                <option value="Hoàn thành">Hoàn thành</option>
+                <option value="Đã hủy">Đã hủy</option>
               </select>
               <button class="admin-btn admin-btn--primary" type="submit">Lọc đơn hàng</button>
             </form>
           </div>
+
           <div class="admin-table-wrap">
             <table class="admin-table orders-admin-table">
               <caption class="visually-hidden">Danh sách đơn hàng khách hàng</caption>
@@ -138,6 +142,7 @@
               <tbody id="adminOrdersBody"></tbody>
             </table>
           </div>
+
           <div class="admin-pagination-bar">
             <p class="admin-pagination-info" id="adminOrdersPageInfo"></p>
             <nav id="adminOrdersPagination" aria-label="Phân trang danh sách đơn hàng"></nav>
@@ -145,6 +150,7 @@
         </section>
 
         <section class="admin-card orders-admin-panel" id="cartsPanel" role="tabpanel" aria-labelledby="cartsTab" data-admin-panel="carts" hidden>
+          <h2 class="visually-hidden">Danh sách giỏ hàng</h2>
           <div class="admin-toolbar">
             <form class="admin-filter-form" id="adminCartsFilter" action="#" method="get">
               <label class="visually-hidden" for="adminCartSearch">Tìm kiếm giỏ hàng</label>
@@ -152,13 +158,14 @@
               <label class="visually-hidden" for="adminCartStatusFilter">Lọc giỏ hàng theo trạng thái</label>
               <select class="admin-select" id="adminCartStatusFilter">
                 <option value="">Tất cả trạng thái</option>
-                <option>Đang mua</option>
-                <option>Đã đặt hàng</option>
-                <option>Bỏ quên</option>
+                <option value="Đang mua">Đang mua</option>
+                <option value="Đã đặt hàng">Đã đặt hàng</option>
+                <option value="Bỏ quên">Bỏ quên</option>
               </select>
               <button class="admin-btn admin-btn--primary" type="submit">Lọc giỏ hàng</button>
             </form>
           </div>
+
           <div class="admin-table-wrap">
             <table class="admin-table orders-admin-table">
               <caption class="visually-hidden">Danh sách giỏ hàng khách hàng</caption>
@@ -174,6 +181,7 @@
               <tbody id="adminCartsBody"></tbody>
             </table>
           </div>
+
           <div class="admin-pagination-bar">
             <p class="admin-pagination-info" id="adminCartsPageInfo"></p>
             <nav id="adminCartsPagination" aria-label="Phân trang danh sách giỏ hàng"></nav>
