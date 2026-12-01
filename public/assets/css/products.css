@@ -1,3 +1,5 @@
+/* products.css — [R3] TV3: Thực đơn, Tự trộn Salad & Bảng giá, Chi tiết SP & Admin Sản phẩm */
+
 html {
   overflow-x: clip;
 }
@@ -370,6 +372,7 @@ body {
   font-weight: 600;
 }
 
+/* --- Trang Tự trộn Salad & Bảng giá (salad-builder.html) --- */
 .builder-hero {
   margin-bottom: 28px;
 }
@@ -593,6 +596,7 @@ body {
   font-size: 11px;
 }
 
+/* --- Trang Chi tiết sản phẩm (product-detail.html) --- */
 .product-detail-layout {
   display: grid;
   grid-template-columns: minmax(0, 1.05fr) minmax(320px, 0.95fr);
@@ -616,6 +620,12 @@ body {
   width: 100%;
   height: 100%;
   object-fit: cover;
+  transition: transform 250ms ease;
+}
+
+.product-gallery__main img.is-zoomed {
+  transform: scale(1.38);
+  transform-origin: 70% 50%;
 }
 
 .product-gallery__thumbs {
@@ -842,12 +852,15 @@ body {
   position: absolute;
   width: 1px;
   height: 1px;
+  padding: 0;
+  margin: -1px;
   overflow: hidden;
-  clip: rect(0, 0, 0, 0);
+  border: 0;
   white-space: nowrap;
   clip-path: inset(50%);
 }
 
+/* --- Trang Admin Sản phẩm & Nguyên liệu (admin/products.html) --- */
 .products-admin-intro {
   margin: 5px 0 0;
   color: var(--text-muted);
@@ -998,6 +1011,7 @@ body {
 }
 
 .product-dropzone {
+  position: relative;
   display: grid;
   min-height: 110px;
   place-content: center;
@@ -1020,8 +1034,11 @@ body {
   position: absolute;
   width: 1px;
   height: 1px;
+  padding: 0;
+  margin: -1px;
   overflow: hidden;
-  clip: rect(0, 0, 0, 0);
+  border: 0;
+  clip-path: inset(50%);
 }
 
 .product-dropzone small {
@@ -1055,6 +1072,7 @@ body {
   border-color: var(--color-error);
 }
 
+/* --- Responsive Tablet & Mobile --- */
 @media (max-width: 1100px) {
   .catalog-filters {
     grid-template-columns: repeat(3, minmax(0, 1fr));

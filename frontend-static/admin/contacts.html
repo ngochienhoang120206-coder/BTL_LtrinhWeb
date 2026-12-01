@@ -1,18 +1,21 @@
-<!--giữ nguyên phần Sidebar + Topbar, chỉ thay đổi tiêu đề và ruột bên trong <main>-->
 <!DOCTYPE html>
 <html lang="vi">
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Quản trị — Công ty TNHH Verde Sana</title>
+  <meta name="description" content="Quản lý danh sách liên hệ khách hàng, lọc trạng thái, xem chi tiết và cập nhật ghi chú phản hồi tại Công ty TNHH Verde Sana.">
+  <meta name="keywords" content="quản trị Verde Sana, quản lý liên hệ khách hàng, phản hồi khách hàng">
+  <title>Liên hệ khách hàng — Quản trị Công ty TNHH Verde Sana</title>
+  <link rel="icon" type="image/png" href="../../public/assets/images/brand/favicon.png">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;600;700&display=swap" rel="stylesheet">
-  <!-- 1. Tailadmin Free HTML CSS (đã build tĩnh) -->
+  <!-- 1. Tailadmin Free HTML CSS -->
   <link rel="stylesheet" href="../../public/assets/vendor/tailadmin/css/style.css">
-  <!-- 2. Biến màu & tùy biến thương hiệu Verde Sana -->
+  <!-- 2. Biến màu, Admin chung & CSS riêng phân hệ [R1] -->
   <link rel="stylesheet" href="../../public/assets/css/variables.css">
   <link rel="stylesheet" href="../../public/assets/css/admin-custom.css">
+  <link rel="stylesheet" href="../../public/assets/css/home-contact.css">
 </head>
 <body class="admin-body">
   <div id="adminOverlay" class="admin-overlay" aria-hidden="true"></div>
@@ -22,7 +25,7 @@
     <aside id="adminSidebar" class="admin-sidebar" aria-label="Menu quản trị">
       <div class="admin-sidebar__brand">
         <a href="dashboard.html" class="admin-sidebar__logo">
-          <img src="../../public/assets/images/logo-verdesana.svg" alt="Logo Verde Sana" width="32" height="32">
+          <img src="../../public/assets/images/brand/logo-verdesana.svg" alt="Logo Verde Sana" width="32" height="32">
           <span>Verde Sana Admin</span>
         </a>
         <button id="adminSidebarClose" class="admin-sidebar__close" type="button" aria-label="Đóng menu">×</button>
@@ -31,13 +34,13 @@
       <nav class="admin-nav">
         <p class="admin-nav__group">Tổng quan</p>
         <ul class="admin-nav__list">
-          <li><a class="admin-nav__link is-active" href="dashboard.html"><span>Bảng điều khiển</span><span class="admin-nav__tag">C3</span></a></li>
+          <li><a class="admin-nav__link" href="dashboard.html"><span>Bảng điều khiển</span><span class="admin-nav__tag">C3</span></a></li>
         </ul>
 
         <p class="admin-nav__group">Hệ thống & Liên hệ (TV1)</p>
         <ul class="admin-nav__list">
           <li><a class="admin-nav__link" href="settings.html"><span>Cấu hình & Trang chủ</span><span class="admin-nav__tag">R1</span></a></li>
-          <li><a class="admin-nav__link" href="contacts.html"><span>Liên hệ khách hàng</span><span class="admin-nav__tag">R1</span></a></li>
+          <li><a class="admin-nav__link is-active" href="contacts.html"><span>Liên hệ khách hàng</span><span class="admin-nav__tag">R1</span></a></li>
         </ul>
 
         <p class="admin-nav__group">Người dùng & Nội dung (TV2)</p>
@@ -67,7 +70,7 @@
       <header class="admin-topbar">
         <div class="admin-topbar__left">
           <button id="adminMenuToggle" class="admin-menu-toggle" type="button" aria-label="Mở menu quản trị" aria-expanded="false">☰</button>
-          <p class="admin-breadcrumb">Quản trị / <strong>Tên phân hệ hiện tại</strong></p>
+          <p class="admin-breadcrumb">Quản trị / <strong>Liên hệ khách hàng</strong></p>
         </div>
 
         <div class="admin-topbar__right">
@@ -85,66 +88,112 @@
         </div>
       </header>
 
-      <!-- NỘI DUNG TỪNG TRANG ADMIN (BẢNG MẪU CÓ PHÂN TRANG) -->
+      <!-- NỘI DUNG QUẢN LÝ LIÊN HỆ -->
       <main class="admin-content">
         <div class="admin-page-head">
-          <h1 class="admin-page-title">Danh sách quản lý mẫu</h1>
-          <a href="#them-moi" class="admin-btn admin-btn--primary">+ Thêm mới</a>
+          <h1 class="admin-page-title">Quản lý liên hệ khách hàng</h1>
+          <a href="../client/contact.html" class="admin-btn admin-btn--info">Mở trang Liên hệ khách</a>
         </div>
 
-        <section class="admin-card" aria-label="Bảng dữ liệu quản trị">
-          <!-- Thanh tìm kiếm & lọc -->
+        <div id="contactsFeedback" class="r1-status-box r1-status-box--success" role="status" aria-live="polite" hidden style="margin-top: 0; margin-bottom: 16px;"></div>
+
+        <section class="admin-card" aria-label="Danh sách liên hệ khách hàng">
+          <div class="admin-card-head">
+            <h2 class="admin-card-head__title">Danh sách yêu cầu liên hệ</h2>
+          </div>
+
+          <!-- Thanh tìm kiếm & bộ lọc trạng thái -->
           <div class="admin-toolbar">
-            <form class="admin-filter-form" action="#" method="get" data-validate="true">
-              <input class="admin-input" type="search" name="keyword" placeholder="Tìm kiếm theo từ khóa..." aria-label="Tìm kiếm theo từ khóa">
-              <select class="admin-select" name="status" aria-label="Lọc theo trạng thái">
+            <form id="contactFilterForm" class="admin-filter-form" action="#" method="get">
+              <input id="contactSearchInput" class="admin-input" type="search" name="keyword" placeholder="Tìm họ tên, email, chủ đề..." aria-label="Tìm kiếm liên hệ theo họ tên, email hoặc chủ đề">
+              <select id="contactStatusFilter" class="admin-select" name="status" aria-label="Lọc theo trạng thái liên hệ">
                 <option value="">Tất cả trạng thái</option>
-                <option value="active">Đang hoạt động</option>
-                <option value="hidden">Tạm ẩn</option>
+                <option value="unread">Chưa đọc</option>
+                <option value="read">Đã đọc</option>
+                <option value="replied">Đã phản hồi</option>
               </select>
-              <button class="admin-btn admin-btn--primary" type="submit">Tìm kiếm</button>
+              <button class="admin-btn admin-btn--primary" type="submit">Lọc liên hệ</button>
+              <button id="contactFilterReset" class="admin-btn admin-btn--info" type="button">Đặt lại</button>
             </form>
           </div>
 
-          <!-- Bảng dữ liệu mẫu -->
+          <!-- Bảng dữ liệu liên hệ -->
           <div class="admin-table-wrap">
             <table class="admin-table">
               <thead>
                 <tr>
-                  <th>ID</th>
-                  <th>Tên mục / Tiêu đề</th>
-                  <th>Phân loại</th>
-                  <th>Ngày cập nhật</th>
+                  <th>Mã</th>
+                  <th>Họ tên</th>
+                  <th>Email</th>
+                  <th>Chủ đề</th>
+                  <th>Ngày gửi</th>
                   <th>Trạng thái</th>
                   <th>Thao tác</th>
                 </tr>
               </thead>
-              <tbody>
-                <tr>
-                  <td>#001</td>
-                  <td><strong>Salad Cá Hồi Sốt Mè Rang</strong></td>
-                  <td>Salad</td>
-                  <td>25/11/2026</td>
-                  <td><span class="admin-badge admin-badge--success">Đang hiển thị</span></td>
+              <tbody id="contactsTableBody">
+                <tr data-contact-row="true" data-id="LH001" data-name="Trần Minh" data-email="minh@example.com" data-phone="0903 456 789" data-subject="Hỏi về thực đơn" data-date="28/11/2026 09:15" data-status="unread" data-message="Cho mình hỏi cửa hàng có gói Salad giao theo tuần cho nhân viên văn phòng ở Quận 10 không?" data-note="">
+                  <td><strong>LH001</strong></td>
+                  <td>Trần Minh</td>
+                  <td>minh@example.com</td>
+                  <td>Hỏi về thực đơn</td>
+                  <td>28/11/2026</td>
+                  <td><span class="admin-badge admin-badge--warning" data-status-badge="true">Chưa đọc</span></td>
                   <td>
                     <div class="admin-actions">
-                      <a href="#sua-1" class="admin-btn admin-btn--info admin-btn--sm">Sửa</a>
-                      <button type="button" class="admin-btn admin-btn--danger admin-btn--sm" data-confirm="Bạn có chắc chắn muốn xóa mục #001?">Xóa</button>
+                      <button type="button" class="admin-btn admin-btn--info admin-btn--sm" data-open-contact="true">Chi tiết</button>
+                      <button type="button" class="admin-btn admin-btn--danger admin-btn--sm" data-delete-contact="true" data-confirm="Bạn có chắc chắn muốn xóa liên hệ của Trần Minh (LH001)?">Xóa</button>
                     </div>
                   </td>
                 </tr>
-                <tr>
-                  <td>#002</td>
-                  <td><strong>Cold-Pressed Cần Tây Táo Xanh 500ml</strong></td>
-                  <td>Cold-Pressed Juice</td>
-                  <td>25/11/2026</td>
-                  <td><span class="admin-badge admin-badge--warning">Chờ duyệt</span></td>
+
+                <tr data-contact-row="true" data-id="LH002" data-name="Lê Anh" data-email="anh@example.com" data-phone="0912 345 678" data-subject="Đặt tiệc nhóm" data-date="27/11/2026 14:40" data-status="read" data-message="Công ty mình cần đặt 30 phần Chicken Balance Salad và 30 chai Green Detox Juice cho buổi họp sáng thứ Sáu." data-note="Đã tiếp nhận yêu cầu, đang kiểm tra lịch bếp chuẩn bị báo giá.">
+                  <td><strong>LH002</strong></td>
+                  <td>Lê Anh</td>
+                  <td>anh@example.com</td>
+                  <td>Đặt tiệc nhóm</td>
+                  <td>27/11/2026</td>
+                  <td><span class="admin-badge admin-badge--info" data-status-badge="true">Đã đọc</span></td>
                   <td>
                     <div class="admin-actions">
-                      <a href="#sua-2" class="admin-btn admin-btn--info admin-btn--sm">Sửa</a>
-                      <button type="button" class="admin-btn admin-btn--danger admin-btn--sm" data-confirm="Bạn có chắc chắn muốn xóa mục #002?">Xóa</button>
+                      <button type="button" class="admin-btn admin-btn--info admin-btn--sm" data-open-contact="true">Chi tiết</button>
+                      <button type="button" class="admin-btn admin-btn--danger admin-btn--sm" data-delete-contact="true" data-confirm="Bạn có chắc chắn muốn xóa liên hệ của Lê Anh (LH002)?">Xóa</button>
                     </div>
                   </td>
+                </tr>
+
+                <tr data-contact-row="true" data-id="LH003" data-name="Nguyễn Hà" data-email="ha@example.com" data-phone="0988 112 233" data-subject="Góp ý sản phẩm" data-date="26/11/2026 17:05" data-status="replied" data-message="Mình rất thích Sauce mè rang của quán, mong Verde Sana có thêm tùy chọn mua chai Sauce riêng 250ml." data-note="Đã gửi email cảm ơn khách hàng và ghi nhận đề xuất cho bộ phận sản phẩm.">
+                  <td><strong>LH003</strong></td>
+                  <td>Nguyễn Hà</td>
+                  <td>ha@example.com</td>
+                  <td>Góp ý sản phẩm</td>
+                  <td>26/11/2026</td>
+                  <td><span class="admin-badge admin-badge--success" data-status-badge="true">Đã phản hồi</span></td>
+                  <td>
+                    <div class="admin-actions">
+                      <button type="button" class="admin-btn admin-btn--info admin-btn--sm" data-open-contact="true">Chi tiết</button>
+                      <button type="button" class="admin-btn admin-btn--danger admin-btn--sm" data-delete-contact="true" data-confirm="Bạn có chắc chắn muốn xóa liên hệ của Nguyễn Hà (LH003)?">Xóa</button>
+                    </div>
+                  </td>
+                </tr>
+
+                <tr data-contact-row="true" data-id="LH004" data-name="Phạm Quốc Bảo" data-email="bao.pham@example.com" data-phone="0934 778 899" data-subject="Hỏi về dị ứng thành phần Sauce" data-date="25/11/2026 11:20" data-status="unread" data-message="Mình bị dị ứng đậu nành và mè, nhờ cửa hàng tư vấn loại Sauce phù hợp khi tự trộn Salad." data-note="">
+                  <td><strong>LH004</strong></td>
+                  <td>Phạm Quốc Bảo</td>
+                  <td>bao.pham@example.com</td>
+                  <td>Hỏi về dị ứng thành phần Sauce</td>
+                  <td>25/11/2026</td>
+                  <td><span class="admin-badge admin-badge--warning" data-status-badge="true">Chưa đọc</span></td>
+                  <td>
+                    <div class="admin-actions">
+                      <button type="button" class="admin-btn admin-btn--info admin-btn--sm" data-open-contact="true">Chi tiết</button>
+                      <button type="button" class="admin-btn admin-btn--danger admin-btn--sm" data-delete-contact="true" data-confirm="Bạn có chắc chắn muốn xóa liên hệ của Phạm Quốc Bảo (LH004)?">Xóa</button>
+                    </div>
+                  </td>
+                </tr>
+
+                <tr id="contactsEmptyRow" hidden>
+                  <td colspan="7" class="r1-empty-row">Không tìm thấy liên hệ phù hợp với điều kiện lọc.</td>
                 </tr>
               </tbody>
             </table>
@@ -152,8 +201,8 @@
 
           <!-- Thanh phân trang chuẩn (Pagination) -->
           <div class="admin-pagination-bar">
-            <p class="admin-pagination-info">Hiển thị 1–10 trên tổng số 42 bản ghi</p>
-            <nav aria-label="Phân trang dữ liệu">
+            <p id="contactsPaginationInfo" class="admin-pagination-info">Hiển thị 1–4 trên tổng số 15 liên hệ</p>
+            <nav aria-label="Phân trang danh sách liên hệ">
               <ul class="admin-pagination">
                 <li><a class="admin-pagination__link is-disabled" href="#">« Trước</a></li>
                 <li><a class="admin-pagination__link is-active" href="?page=1" aria-current="page">1</a></li>
@@ -168,7 +217,213 @@
     </div>
   </div>
 
+  <!-- ==================== MODAL XEM CHI TIẾT & GHI CHÚ PHẢN HỒI ==================== -->
+  <div id="contactDetailModal" class="r1-modal" role="dialog" aria-modal="true" aria-labelledby="contactModalTitle" hidden>
+    <div class="r1-modal__dialog">
+      <div class="r1-modal__head">
+        <h2 id="contactModalTitle" class="r1-modal__title">Chi tiết liên hệ</h2>
+        <button id="closeContactModal" class="r1-modal__close" type="button" aria-label="Đóng cửa sổ">×</button>
+      </div>
+
+      <div class="r1-modal__body">
+        <div class="r1-detail-box">
+          <p><strong>Người gửi:</strong> <span id="modalSenderName"></span> (<span id="modalSenderEmail"></span>)</p>
+          <p><strong>Số điện thoại:</strong> <span id="modalSenderPhone"></span> • <strong>Ngày gửi:</strong> <span id="modalSentDate"></span></p>
+          <p><strong>Chủ đề:</strong> <span id="modalSubject"></span></p>
+          <p><strong>Nội dung khách gửi:</strong></p>
+          <p id="modalMessage"></p>
+        </div>
+
+        <form id="contactReplyForm" action="#" method="post" data-validate="true">
+          <div class="r1-admin-field">
+            <label class="r1-admin-label" for="modalStatusSelect">Trạng thái xử lý <span class="form-required">*</span></label>
+            <select id="modalStatusSelect" class="r1-admin-select" name="status" required>
+              <option value="">-- Chọn trạng thái xử lý --</option>
+              <option value="unread">Chưa đọc</option>
+              <option value="read">Đã đọc</option>
+              <option value="replied">Đã phản hồi</option>
+            </select>
+          </div>
+
+          <div class="r1-admin-field">
+            <label class="r1-admin-label" for="modalReplyNote">Ghi chú / Nội dung phản hồi <span class="form-required">*</span></label>
+            <textarea id="modalReplyNote" class="r1-admin-textarea" name="reply_note" rows="4" placeholder="Nhập ghi chú xử lý hoặc nội dung đã phản hồi cho khách hàng..." required data-msg-required="Vui lòng nhập ghi chú xử lý trước khi lưu."></textarea>
+          </div>
+
+          <div class="r1-admin-form-actions">
+            <button type="submit" class="admin-btn admin-btn--primary">Lưu cập nhật</button>
+            <button id="cancelContactModal" type="button" class="admin-btn admin-btn--info">Đóng</button>
+          </div>
+        </form>
+      </div>
+    </div>
+  </div>
+
+  <!-- JS dùng chung & JS lọc bảng + Modal Liên hệ -->
   <script src="../../public/assets/js/admin.js"></script>
   <script src="../../public/assets/js/validator.js"></script>
+  <script>
+    (function () {
+      'use strict';
+
+      const STATUS_MAP = {
+        unread:  { label: 'Chưa đọc',    cls: 'admin-badge admin-badge--warning' },
+        read:    { label: 'Đã đọc',      cls: 'admin-badge admin-badge--info' },
+        replied: { label: 'Đã phản hồi', cls: 'admin-badge admin-badge--success' }
+      };
+
+      document.addEventListener('DOMContentLoaded', function () {
+        const filterForm = document.getElementById('contactFilterForm');
+        const searchInput = document.getElementById('contactSearchInput');
+        const statusFilter = document.getElementById('contactStatusFilter');
+        const resetFilterBtn = document.getElementById('contactFilterReset');
+        const emptyRow = document.getElementById('contactsEmptyRow');
+        const paginationInfo = document.getElementById('contactsPaginationInfo');
+        const feedbackBox = document.getElementById('contactsFeedback');
+
+        const modal = document.getElementById('contactDetailModal');
+        const closeBtn = document.getElementById('closeContactModal');
+        const cancelBtn = document.getElementById('cancelContactModal');
+        const replyForm = document.getElementById('contactReplyForm');
+        const modalStatusSelect = document.getElementById('modalStatusSelect');
+        const modalReplyNote = document.getElementById('modalReplyNote');
+
+        let activeRow = null;
+
+        function showFeedback(message) {
+          if (!feedbackBox) return;
+          feedbackBox.textContent = message;
+          feedbackBox.hidden = false;
+        }
+
+        function applyFilters() {
+          const keyword = (searchInput ? searchInput.value : '').trim().toLowerCase();
+          const status = statusFilter ? statusFilter.value : '';
+          const rows = document.querySelectorAll('tr[data-contact-row]');
+          let visibleCount = 0;
+
+          rows.forEach(function (row) {
+            const haystack = (
+              (row.getAttribute('data-id') || '') + ' ' +
+              (row.getAttribute('data-name') || '') + ' ' +
+              (row.getAttribute('data-email') || '') + ' ' +
+              (row.getAttribute('data-subject') || '')
+            ).toLowerCase();
+            const rowStatus = row.getAttribute('data-status') || '';
+
+            const matchKeyword = keyword === '' || haystack.indexOf(keyword) !== -1;
+            const matchStatus = status === '' || rowStatus === status;
+            const show = matchKeyword && matchStatus;
+
+            row.hidden = !show;
+            if (show) visibleCount += 1;
+          });
+
+          if (emptyRow) emptyRow.hidden = visibleCount > 0;
+          if (paginationInfo) {
+            paginationInfo.textContent = 'Hiển thị ' + visibleCount + ' trên tổng số ' + rows.length + ' liên hệ trong trang';
+          }
+        }
+
+        if (filterForm) {
+          filterForm.addEventListener('submit', function (event) {
+            event.preventDefault();
+            applyFilters();
+          });
+        }
+
+        if (statusFilter) statusFilter.addEventListener('change', applyFilters);
+        if (searchInput) searchInput.addEventListener('input', applyFilters);
+
+        if (resetFilterBtn) {
+          resetFilterBtn.addEventListener('click', function () {
+            if (searchInput) searchInput.value = '';
+            if (statusFilter) statusFilter.value = '';
+            applyFilters();
+          });
+        }
+
+        function openModal(row) {
+          activeRow = row;
+          const id = row.getAttribute('data-id') || '';
+          document.getElementById('contactModalTitle').textContent = 'Chi tiết liên hệ #' + id;
+          document.getElementById('modalSenderName').textContent = row.getAttribute('data-name') || '';
+          document.getElementById('modalSenderEmail').textContent = row.getAttribute('data-email') || '';
+          document.getElementById('modalSenderPhone').textContent = row.getAttribute('data-phone') || '';
+          document.getElementById('modalSentDate').textContent = row.getAttribute('data-date') || '';
+          document.getElementById('modalSubject').textContent = row.getAttribute('data-subject') || '';
+          document.getElementById('modalMessage').textContent = row.getAttribute('data-message') || '';
+
+          const currentStatus = row.getAttribute('data-status') || 'unread';
+          modalStatusSelect.value = currentStatus === 'unread' ? 'read' : currentStatus;
+          modalReplyNote.value = row.getAttribute('data-note') || '';
+          modalReplyNote.classList.remove('is-invalid');
+          const oldErr = modalReplyNote.nextElementSibling;
+          if (oldErr && oldErr.classList.contains('form-error')) oldErr.remove();
+
+          modal.hidden = false;
+          modalReplyNote.focus();
+        }
+
+        function closeModal() {
+          modal.hidden = true;
+          activeRow = null;
+        }
+
+        document.querySelectorAll('[data-open-contact]').forEach(function (btn) {
+          btn.addEventListener('click', function () {
+            const row = btn.closest('tr[data-contact-row]');
+            if (row) openModal(row);
+          });
+        });
+
+        if (closeBtn) closeBtn.addEventListener('click', closeModal);
+        if (cancelBtn) cancelBtn.addEventListener('click', closeModal);
+        if (modal) {
+          modal.addEventListener('click', function (event) {
+            if (event.target === modal) closeModal();
+          });
+        }
+
+        if (replyForm) {
+          replyForm.addEventListener('submit', function (event) {
+            if (event.defaultPrevented) return;
+            event.preventDefault();
+            if (!activeRow) return;
+
+            const newStatus = modalStatusSelect.value;
+            const info = STATUS_MAP[newStatus] || STATUS_MAP.read;
+
+            activeRow.setAttribute('data-status', newStatus);
+            activeRow.setAttribute('data-note', modalReplyNote.value.trim());
+
+            const badge = activeRow.querySelector('[data-status-badge]');
+            if (badge) {
+              badge.className = info.cls;
+              badge.textContent = info.label;
+            }
+
+            const contactId = activeRow.getAttribute('data-id') || '';
+            closeModal();
+            applyFilters();
+            showFeedback('Phản hồi đã được cập nhật cho liên hệ ' + contactId + ' (' + info.label + ').');
+          });
+        }
+
+        // Xóa dòng liên hệ sau khi admin.js xác nhận (GĐ1)
+        document.querySelectorAll('[data-delete-contact]').forEach(function (btn) {
+          btn.addEventListener('click', function (event) {
+            if (event.defaultPrevented) return;
+            const row = btn.closest('tr[data-contact-row]');
+            if (row) {
+              row.remove();
+              applyFilters();
+              showFeedback('Liên hệ đã được xóa.');
+            }
+          });
+        });
+      });
+    })();
+  </script>
 </body>
 </html>

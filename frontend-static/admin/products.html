@@ -1,16 +1,18 @@
-<!--giữ nguyên phần Sidebar + Topbar, chỉ thay đổi tiêu đề và ruột bên trong <main>-->
 <!DOCTYPE html>
 <html lang="vi">
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Quản lý sản phẩm — Verde Sana Admin</title>
+  <meta name="description" content="Quản lý danh sách sản phẩm, chỉ số dinh dưỡng, thẻ SEO và bảng giá nguyên liệu Tự trộn Salad tại Công ty TNHH Verde Sana.">
+  <meta name="keywords" content="quản trị Verde Sana, quản lý sản phẩm, quản lý nguyên liệu salad">
+  <title>Sản phẩm & Bảng giá — Verde Sana Admin</title>
+  <link rel="icon" type="image/png" href="../../public/assets/images/brand/favicon.png">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;600;700&display=swap" rel="stylesheet">
-  <!-- 1. Tailadmin Free HTML CSS (đã build tĩnh) -->
+  <!-- 1. Tailadmin Free HTML CSS -->
   <link rel="stylesheet" href="../../public/assets/vendor/tailadmin/css/style.css">
-  <!-- 2. Biến màu & tùy biến thương hiệu Verde Sana -->
+  <!-- 2. Biến màu, Admin chung & CSS riêng phân hệ [R3] -->
   <link rel="stylesheet" href="../../public/assets/css/variables.css">
   <link rel="stylesheet" href="../../public/assets/css/admin-custom.css">
   <link rel="stylesheet" href="../../public/assets/css/products.css">
@@ -86,7 +88,7 @@
         </div>
       </header>
 
-      <!-- NỘI DUNG TỪNG TRANG ADMIN (BẢNG MẪU CÓ PHÂN TRANG) -->
+      <!-- NỘI DUNG QUẢN LÝ SẢN PHẨM & NGUYÊN LIỆU -->
       <main class="admin-content">
         <div class="admin-page-head">
           <div>
@@ -97,13 +99,15 @@
         </div>
 
         <p id="productsAdminNotice" class="products-admin-notice" role="status" aria-live="polite"></p>
+
         <div class="products-admin-tabs" role="tablist" aria-label="Quản lý danh mục kinh doanh">
           <button id="productsTab" class="products-admin-tab is-active" type="button" role="tab" aria-selected="true" aria-controls="productsPanel" data-products-tab="products">Sản phẩm</button>
           <button id="ingredientsTab" class="products-admin-tab" type="button" role="tab" aria-selected="false" aria-controls="ingredientsPanel" data-products-tab="ingredients" tabindex="-1">Nguyên liệu Salad & Sauce</button>
         </div>
 
-        <section id="productsPanel" class="products-admin-panel" role="tabpanel" aria-labelledby="productsTab">
-          <section class="admin-card" aria-label="Danh sách sản phẩm">
+        <div id="productsPanel" class="products-admin-panel" role="tabpanel" aria-labelledby="productsTab">
+          <section class="admin-card" aria-labelledby="adminProductsListTitle">
+            <h2 id="adminProductsListTitle" class="visually-hidden">Danh sách sản phẩm</h2>
             <div class="admin-toolbar">
               <form id="adminProductFilter" class="admin-filter-form">
                 <label class="admin-filter-label" for="adminProductSearch">Tìm kiếm sản phẩm</label>
@@ -118,13 +122,24 @@
                 <button class="admin-btn admin-btn--primary" type="submit">Tìm kiếm</button>
               </form>
             </div>
+
             <div class="admin-table-wrap">
               <table class="admin-table">
                 <caption class="visually-hidden">Danh sách sản phẩm Verde Sana</caption>
-                <thead><tr><th scope="col">Sản phẩm</th><th scope="col">Danh mục</th><th scope="col">Giá</th><th scope="col">Kcal</th><th scope="col">Trạng thái</th><th scope="col">Thao tác</th></tr></thead>
+                <thead>
+                  <tr>
+                    <th scope="col">Sản phẩm</th>
+                    <th scope="col">Danh mục</th>
+                    <th scope="col">Giá</th>
+                    <th scope="col">Kcal</th>
+                    <th scope="col">Trạng thái</th>
+                    <th scope="col">Thao tác</th>
+                  </tr>
+                </thead>
                 <tbody id="adminProductsBody"></tbody>
               </table>
             </div>
+
             <div class="admin-pagination-bar">
               <p id="adminProductsPageInfo" class="admin-pagination-info" aria-live="polite"></p>
               <nav id="adminProductsPagination" aria-label="Phân trang sản phẩm"></nav>
@@ -133,14 +148,27 @@
 
           <section id="productEditor" class="admin-card product-editor-card" aria-labelledby="productEditorTitle">
             <div class="product-editor-heading">
-              <div><p class="products-eyebrow">Thông tin danh mục</p><h2 id="productEditorTitle">Thêm sản phẩm</h2></div>
+              <div>
+                <p class="products-eyebrow">Thông tin danh mục</p>
+                <h2 id="productEditorTitle">Thêm sản phẩm</h2>
+              </div>
               <button id="cancelProductEdit" class="admin-btn admin-btn--info" type="button" hidden>Hủy chỉnh sửa</button>
             </div>
+
             <form id="adminProductForm" class="product-admin-form" data-validate="true" novalidate>
               <input id="adminProductId" type="hidden" name="id">
               <div class="product-form-grid">
                 <label class="product-form-field"><span>Tên sản phẩm</span><input id="adminProductName" name="name" class="admin-input" type="text" minlength="2" maxlength="100" required></label>
-                <label class="product-form-field"><span>Danh mục</span><select id="adminProductFormCategory" name="category" class="admin-select" required><option value="">Chọn danh mục</option><option value="salad">Salad</option><option value="juice">Cold-Pressed Juice</option><option value="smoothie">Smoothie</option><option value="detox">Detox</option></select></label>
+                <label class="product-form-field">
+                  <span>Danh mục</span>
+                  <select id="adminProductFormCategory" name="category" class="admin-select" required>
+                    <option value="">Chọn danh mục</option>
+                    <option value="salad">Salad</option>
+                    <option value="juice">Cold-Pressed Juice</option>
+                    <option value="smoothie">Smoothie</option>
+                    <option value="detox">Detox</option>
+                  </select>
+                </label>
                 <label class="product-form-field"><span>Giá bán (₫)</span><input id="adminProductPrice" name="price" class="admin-input" type="number" min="1000" step="1000" required></label>
                 <label class="product-form-field"><span>Năng lượng (kcal)</span><input id="adminProductKcal" name="kcal" class="admin-input" type="number" min="0" step="1"></label>
                 <label class="product-form-field"><span>Protein (g)</span><input id="adminProductProtein" name="protein" class="admin-input" type="number" min="0" step="0.1"></label>
@@ -148,7 +176,13 @@
                 <label class="product-form-field"><span>Fat (g)</span><input id="adminProductFat" name="fat" class="admin-input" type="number" min="0" step="0.1"></label>
                 <label class="product-form-field product-form-field--wide"><span>Mô tả sản phẩm</span><textarea id="adminProductDescription" name="description" rows="3" maxlength="240" required></textarea></label>
                 <label class="product-form-field product-form-field--wide"><span>Thẻ SEO (phân cách bằng dấu phẩy)</span><input id="adminProductSeo" name="seo" class="admin-input" type="text" placeholder="salad tươi, bữa trưa lành mạnh" required></label>
-                <label class="product-form-field"><span>Trạng thái</span><select id="adminProductStatus" name="status" class="admin-select"><option value="active">Đang hiển thị</option><option value="hidden">Tạm ẩn</option></select></label>
+                <label class="product-form-field">
+                  <span>Trạng thái</span>
+                  <select id="adminProductStatus" name="status" class="admin-select">
+                    <option value="active">Đang hiển thị</option>
+                    <option value="hidden">Tạm ẩn</option>
+                  </select>
+                </label>
                 <div class="product-form-field product-form-field--wide">
                   <span>Ảnh sản phẩm</span>
                   <label id="productDropzone" class="product-dropzone">
@@ -165,10 +199,11 @@
               </div>
             </form>
           </section>
-        </section>
+        </div>
 
-        <section id="ingredientsPanel" class="products-admin-panel" role="tabpanel" aria-labelledby="ingredientsTab" hidden>
-          <section class="admin-card" aria-label="Danh sách nguyên liệu">
+        <div id="ingredientsPanel" class="products-admin-panel" role="tabpanel" aria-labelledby="ingredientsTab" hidden>
+          <section class="admin-card" aria-labelledby="adminIngredientsListTitle">
+            <h2 id="adminIngredientsListTitle" class="visually-hidden">Danh sách nguyên liệu</h2>
             <div class="admin-toolbar">
               <form id="adminIngredientFilter" class="admin-filter-form">
                 <label class="admin-filter-label" for="adminIngredientSearch">Tìm nguyên liệu</label>
@@ -176,30 +211,64 @@
                 <button class="admin-btn admin-btn--primary" type="submit">Tìm kiếm</button>
               </form>
             </div>
+
             <div class="admin-table-wrap">
               <table class="admin-table">
                 <caption class="visually-hidden">Danh sách nguyên liệu dùng cho Salad tự trộn</caption>
-                <thead><tr><th scope="col">Nguyên liệu</th><th scope="col">Nhóm</th><th scope="col">Định lượng</th><th scope="col">Giá</th><th scope="col">Kcal</th><th scope="col">Thao tác</th></tr></thead>
+                <thead>
+                  <tr>
+                    <th scope="col">Nguyên liệu</th>
+                    <th scope="col">Nhóm</th>
+                    <th scope="col">Định lượng</th>
+                    <th scope="col">Giá</th>
+                    <th scope="col">Kcal</th>
+                    <th scope="col">Thao tác</th>
+                  </tr>
+                </thead>
                 <tbody id="adminIngredientsBody"></tbody>
               </table>
             </div>
-            <div class="admin-pagination-bar"><p id="adminIngredientsPageInfo" class="admin-pagination-info" aria-live="polite"></p><nav id="adminIngredientsPagination" aria-label="Phân trang nguyên liệu"></nav></div>
+
+            <div class="admin-pagination-bar">
+              <p id="adminIngredientsPageInfo" class="admin-pagination-info" aria-live="polite"></p>
+              <nav id="adminIngredientsPagination" aria-label="Phân trang nguyên liệu"></nav>
+            </div>
           </section>
-          <section class="admin-card product-editor-card" aria-labelledby="ingredientEditorTitle">
-            <div class="product-editor-heading"><div><p class="products-eyebrow">Công thức Salad</p><h2 id="ingredientEditorTitle">Thêm nguyên liệu</h2></div><button id="cancelIngredientEdit" class="admin-btn admin-btn--info" type="button" hidden>Hủy chỉnh sửa</button></div>
+
+          <section id="ingredientEditor" class="admin-card product-editor-card" aria-labelledby="ingredientEditorTitle">
+            <div class="product-editor-heading">
+              <div>
+                <p class="products-eyebrow">Công thức Salad</p>
+                <h2 id="ingredientEditorTitle">Thêm nguyên liệu</h2>
+              </div>
+              <button id="cancelIngredientEdit" class="admin-btn admin-btn--info" type="button" hidden>Hủy chỉnh sửa</button>
+            </div>
+
             <form id="adminIngredientForm" class="product-admin-form" data-validate="true" novalidate>
               <input id="adminIngredientId" type="hidden" name="id">
               <div class="product-form-grid">
                 <label class="product-form-field"><span>Tên nguyên liệu</span><input id="adminIngredientName" name="name" class="admin-input" type="text" minlength="2" maxlength="80" required></label>
-                <label class="product-form-field"><span>Nhóm thành phần</span><select id="adminIngredientGroup" name="group" class="admin-select" required><option value="">Chọn nhóm</option><option value="base">Base</option><option value="protein">Protein</option><option value="topping">Topping</option><option value="sauce">Sauce</option></select></label>
+                <label class="product-form-field">
+                  <span>Nhóm thành phần</span>
+                  <select id="adminIngredientGroup" name="group" class="admin-select" required>
+                    <option value="">Chọn nhóm</option>
+                    <option value="base">Base</option>
+                    <option value="protein">Protein</option>
+                    <option value="topping">Topping</option>
+                    <option value="sauce">Sauce</option>
+                  </select>
+                </label>
                 <label class="product-form-field"><span>Định lượng (g/ml)</span><input id="adminIngredientAmount" name="amount" class="admin-input" type="number" min="1" step="1" required></label>
                 <label class="product-form-field"><span>Giá thêm (₫)</span><input id="adminIngredientPrice" name="price" class="admin-input" type="number" min="0" step="1000" required></label>
                 <label class="product-form-field"><span>Năng lượng (kcal)</span><input id="adminIngredientKcal" name="kcal" class="admin-input" type="number" min="0" step="1" required></label>
               </div>
-              <div class="product-form-actions"><button class="admin-btn admin-btn--primary" type="submit">Lưu nguyên liệu</button><button id="resetIngredientForm" class="admin-btn admin-btn--info" type="reset">Xóa nội dung</button></div>
+              <div class="product-form-actions">
+                <button class="admin-btn admin-btn--primary" type="submit">Lưu nguyên liệu</button>
+                <button id="resetIngredientForm" class="admin-btn admin-btn--info" type="reset">Xóa nội dung</button>
+              </div>
             </form>
           </section>
-        </section>
+        </div>
       </main>
     </div>
   </div>

@@ -1,8 +1,10 @@
+// salad-builder.js — Thực đơn 12 sản phẩm, Tự trộn Salad & Bảng giá, Chi tiết SP & Admin Sản phẩm (GĐ1)
 (function () {
   'use strict';
 
   const PRODUCT_KEY = 'verdeSana.products.v1';
   const INGREDIENT_KEY = 'verdeSana.saladIngredients.v1';
+  const DEFAULT_IMAGE = '../../public/assets/images/products/salad-garden-fresh.jpg';
   const PAGE_SIZE = 6;
   const ADMIN_PAGE_SIZE = 8;
   const MONEY = new Intl.NumberFormat('vi-VN', { style: 'currency', currency: 'VND', maximumFractionDigits: 0 });
@@ -19,18 +21,18 @@
     sauce: 'Sauce'
   };
   const DEFAULT_PRODUCTS = [
-    { id: 'salad-garden-fresh', name: 'Garden Fresh Salad', category: 'salad', price: 89000, kcal: null, protein: null, carbs: null, fat: null, description: 'Món Salad với nhiều thành phần rau củ và topping, kết hợp Sauce mè rang.', ingredients: ['Xà lách', 'Cà chua bi', 'Dưa leo', 'Bắp ngọt', 'Hạt dinh dưỡng'], image: '../../public/assets/images/products/salad-garden-fresh.jpg', goals: ['light'], seo: ['salad tươi', 'rau xanh'], status: 'active' },
-    { id: 'salad-chickpea-veggie', name: 'Chickpea Veggie Salad', category: 'salad', price: 95000, kcal: null, protein: null, carbs: null, fat: null, description: 'Món Salad kết hợp rau củ với đậu gà và các topping.', ingredients: ['Rau xanh', 'Đậu gà', 'Cà chua', 'Dưa leo', 'Bắp ngọt'], image: '../../public/assets/images/products/salad-chickpea-veggie.jpg', goals: ['protein', 'energy'], seo: ['salad đậu gà', 'rau củ'], status: 'active' },
+    { id: 'salad-garden-fresh', name: 'Garden Fresh Salad', category: 'salad', price: 89000, kcal: 240, protein: 9, carbs: 26, fat: 11, description: 'Món Salad với nhiều thành phần rau củ và topping, kết hợp Sauce mè rang.', ingredients: ['Xà lách', 'Cà chua bi', 'Dưa leo', 'Bắp ngọt', 'Hạt dinh dưỡng'], image: '../../public/assets/images/products/salad-garden-fresh.jpg', goals: ['light'], seo: ['salad tươi', 'rau xanh'], status: 'active' },
+    { id: 'salad-chickpea-veggie', name: 'Chickpea Veggie Salad', category: 'salad', price: 95000, kcal: 310, protein: 14, carbs: 42, fat: 9, description: 'Món Salad kết hợp rau củ với đậu gà và các topping.', ingredients: ['Rau xanh', 'Đậu gà', 'Cà chua', 'Dưa leo', 'Bắp ngọt'], image: '../../public/assets/images/products/salad-chickpea-veggie.jpg', goals: ['protein', 'energy'], seo: ['salad đậu gà', 'rau củ'], status: 'active' },
     { id: 'salad-chicken-balance', name: 'Chicken Balance Salad', category: 'salad', price: 109000, kcal: 420, protein: 32, carbs: 35, fat: 14, description: 'Salad kết hợp rau xanh, ức gà và các topping, có thể lựa chọn Sauce theo sở thích.', longDescription: 'Chicken Balance Salad kết hợp xà lách tươi, ức gà, cà chua bi và bắp ngọt. Các thành phần được chuẩn bị riêng và kết hợp thành một món ăn tiện lợi. Bạn có thể lựa chọn Sauce phù hợp với khẩu vị.', ingredients: ['Xà lách', 'Ức gà', 'Cà chua bi', 'Bắp ngọt'], sauceOptions: ['Sauce mè rang', 'Sauce Balsamic', 'Sauce Caesar', 'Sauce chanh'], image: '../../public/assets/images/products/salad-chicken-balance.jpg', goals: ['protein', 'light'], seo: ['salad ức gà', 'giàu protein'], status: 'active' },
-    { id: 'salad-mediterranean', name: 'Mediterranean Salad', category: 'salad', price: 99000, kcal: null, protein: null, carbs: null, fat: null, description: 'Salad lấy cảm hứng từ các nguyên liệu thường gặp trong phong cách Địa Trung Hải.', ingredients: ['Rau xanh', 'Cà chua', 'Dưa leo', 'Olive', 'Phô mai feta'], image: '../../public/assets/images/products/salad-mediterranean.jpg', goals: ['light', 'energy'], seo: ['salad địa trung hải', 'olive'], status: 'active' },
-    { id: 'juice-green-detox', name: 'Green Detox Juice', category: 'juice', price: 49000, kcal: null, protein: null, carbs: null, fat: null, description: 'Thức uống phối hợp táo, dưa leo và rau xanh, có hương vị thanh nhẹ.', ingredients: ['Táo', 'Dưa leo', 'Rau xanh'], variants: [{ label: '300 ml', price: 49000 }, { label: '500 ml', price: null }], image: '../../public/assets/images/products/juice-green-detox.jpg', goals: ['detox', 'light'], seo: ['nước ép táo', 'detox xanh'], status: 'active' },
-    { id: 'juice-orange-glow', name: 'Orange Glow Juice', category: 'juice', price: 45000, kcal: null, protein: null, carbs: null, fat: null, description: 'Thức uống có hương vị cam và cà rốt.', ingredients: ['Cam', 'Cà rốt'], image: '../../public/assets/images/products/juice-orange-glow.jpg', goals: ['energy', 'light'], seo: ['nước ép cam', 'cà rốt'], status: 'active' },
-    { id: 'juice-pineapple-mint', name: 'Pineapple Mint Juice', category: 'juice', price: 49000, kcal: null, protein: null, carbs: null, fat: null, description: 'Sự kết hợp giữa vị trái cây và hương bạc hà.', ingredients: ['Dứa', 'Bạc hà'], image: '../../public/assets/images/products/juice-pineapple-mint.jpg', goals: ['energy'], seo: ['nước ép dứa', 'bạc hà'], status: 'active' },
-    { id: 'smoothie-berry', name: 'Berry Smoothie', category: 'smoothie', price: 59000, kcal: null, protein: null, carbs: null, fat: null, description: 'Smoothie kết hợp các loại trái cây có hương vị berry.', ingredients: ['Dâu', 'Việt quất', 'Chuối'], serving: '350 ml', image: '../../public/assets/images/products/smoothie-berry.jpg', goals: ['light', 'energy'], seo: ['smoothie berry', 'dâu', 'việt quất'], status: 'active' },
-    { id: 'smoothie-mango', name: 'Mango Smoothie', category: 'smoothie', price: 55000, kcal: null, protein: null, carbs: null, fat: null, description: 'Smoothie với hương vị xoài nhiệt đới.', ingredients: ['Xoài', 'Chuối', 'Sữa chua tùy công thức'], image: '../../public/assets/images/products/smoothie-mango.jpg', goals: ['energy'], seo: ['smoothie xoài', 'chuối'], status: 'active' },
-    { id: 'smoothie-banana-oat', name: 'Banana Oat Smoothie', category: 'smoothie', price: 55000, kcal: null, protein: null, carbs: null, fat: null, description: 'Smoothie kết hợp chuối và yến mạch.', ingredients: ['Chuối', 'Yến mạch', 'Sữa tùy công thức'], image: '../../public/assets/images/products/smoothie-banana-oat.jpg', goals: ['energy', 'protein'], seo: ['smoothie chuối', 'yến mạch'], status: 'active' },
-    { id: 'detox-pure-green', name: 'Pure Green Detox', category: 'detox', price: 65000, kcal: null, protein: null, carbs: null, fat: null, description: 'Thức uống phối hợp các nguyên liệu xanh.', ingredients: ['Táo', 'Dưa leo', 'Cần tây'], image: '../../public/assets/images/products/detox-pure-green.jpg', goals: ['detox', 'light'], seo: ['pure green detox', 'táo', 'dưa leo', 'cần tây'], status: 'active' },
-    { id: 'detox-daily-combo', name: 'Daily Detox Combo', category: 'detox', price: 199000, kcal: null, protein: null, carbs: null, fat: null, description: 'Combo gồm các lựa chọn thức uống được sắp xếp theo thực đơn cửa hàng.', image: '../../public/assets/images/products/detox-combo-1-ngay.jpg', goals: ['detox'], seo: ['daily detox combo', 'combo detox'], status: 'active' }
+    { id: 'salad-mediterranean', name: 'Mediterranean Salad', category: 'salad', price: 99000, kcal: 340, protein: 12, carbs: 28, fat: 19, description: 'Salad lấy cảm hứng từ các nguyên liệu thường gặp trong phong cách Địa Trung Hải.', ingredients: ['Rau xanh', 'Cà chua', 'Dưa leo', 'Olive', 'Phô mai feta'], image: '../../public/assets/images/products/salad-mediterranean.jpg', goals: ['light', 'energy'], seo: ['salad địa trung hải', 'olive'], status: 'active' },
+    { id: 'juice-green-detox', name: 'Green Detox Juice', category: 'juice', price: 49000, kcal: 110, protein: 2, carbs: 24, fat: 0.5, description: 'Thức uống phối hợp táo, dưa leo và rau xanh, có hương vị thanh nhẹ.', ingredients: ['Táo', 'Dưa leo', 'Rau xanh'], variants: [{ label: '300 ml', price: 49000 }, { label: '500 ml', price: 69000 }], image: '../../public/assets/images/products/juice-green-detox.jpg', goals: ['detox', 'light'], seo: ['nước ép táo', 'detox xanh'], status: 'active' },
+    { id: 'juice-orange-glow', name: 'Orange Glow Juice', category: 'juice', price: 45000, kcal: 125, protein: 2, carbs: 29, fat: 0.4, description: 'Thức uống có hương vị cam và cà rốt.', ingredients: ['Cam', 'Cà rốt'], variants: [{ label: '300 ml', price: 45000 }, { label: '500 ml', price: 65000 }], image: '../../public/assets/images/products/juice-orange-glow.jpg', goals: ['energy', 'light'], seo: ['nước ép cam', 'cà rốt'], status: 'active' },
+    { id: 'juice-pineapple-mint', name: 'Pineapple Mint Juice', category: 'juice', price: 49000, kcal: 130, protein: 1.5, carbs: 31, fat: 0.3, description: 'Sự kết hợp giữa vị trái cây và hương bạc hà.', ingredients: ['Dứa', 'Bạc hà'], variants: [{ label: '300 ml', price: 49000 }, { label: '500 ml', price: 69000 }], image: '../../public/assets/images/products/juice-pineapple-mint.jpg', goals: ['energy'], seo: ['nước ép dứa', 'bạc hà'], status: 'active' },
+    { id: 'smoothie-berry', name: 'Berry Smoothie', category: 'smoothie', price: 59000, kcal: 210, protein: 6, carbs: 39, fat: 3.5, description: 'Smoothie kết hợp các loại trái cây có hương vị berry.', ingredients: ['Dâu', 'Việt quất', 'Chuối'], serving: '350 ml', image: '../../public/assets/images/products/smoothie-berry.jpg', goals: ['light', 'energy'], seo: ['smoothie berry', 'dâu', 'việt quất'], status: 'active' },
+    { id: 'smoothie-mango', name: 'Mango Smoothie', category: 'smoothie', price: 55000, kcal: 225, protein: 5.5, carbs: 44, fat: 3, description: 'Smoothie với hương vị xoài nhiệt đới.', ingredients: ['Xoài', 'Chuối', 'Sữa chua tùy công thức'], serving: '350 ml', image: '../../public/assets/images/products/smoothie-mango.jpg', goals: ['energy'], seo: ['smoothie xoài', 'chuối'], status: 'active' },
+    { id: 'smoothie-banana-oat', name: 'Banana Oat Smoothie', category: 'smoothie', price: 55000, kcal: 270, protein: 9, carbs: 48, fat: 4.5, description: 'Smoothie kết hợp chuối và yến mạch.', ingredients: ['Chuối', 'Yến mạch', 'Sữa tùy công thức'], serving: '350 ml', image: '../../public/assets/images/products/smoothie-banana-oat.jpg', goals: ['energy', 'protein'], seo: ['smoothie chuối', 'yến mạch'], status: 'active' },
+    { id: 'detox-pure-green', name: 'Pure Green Detox', category: 'detox', price: 65000, kcal: 95, protein: 2, carbs: 21, fat: 0.4, description: 'Thức uống phối hợp các nguyên liệu xanh.', ingredients: ['Táo', 'Dưa leo', 'Cần tây'], variants: [{ label: '300 ml', price: 65000 }, { label: '500 ml', price: 85000 }], image: '../../public/assets/images/products/detox-pure-green.jpg', goals: ['detox', 'light'], seo: ['pure green detox', 'táo', 'dưa leo', 'cần tây'], status: 'active' },
+    { id: 'detox-daily-combo', name: 'Daily Detox Combo', category: 'detox', price: 199000, kcal: 420, protein: 8, carbs: 92, fat: 2, description: 'Combo gồm các lựa chọn thức uống được sắp xếp theo thực đơn cửa hàng.', image: '../../public/assets/images/products/detox-combo-1-ngay.jpg', goals: ['detox'], seo: ['daily detox combo', 'combo detox'], status: 'active' }
   ];
   const DEFAULT_INGREDIENTS = [
     { id: 'base-romaine', name: 'Xà lách Romaine', group: 'base', amount: 100, unit: 'g', price: 15000, kcal: 15 },
@@ -101,7 +103,7 @@
   }
 
   function productImage(product) {
-    return product.image || '../../public/assets/images/products/salad-garden-fresh.jpg';
+    return product.image || DEFAULT_IMAGE;
   }
 
   function categoryClass(category) {
@@ -154,6 +156,7 @@
     if (!nav) return;
     nav.replaceChildren();
     const list = makeElement('ul', admin ? 'admin-pagination' : 'products-page-list');
+
     function addPage(label, page, disabled, current) {
       const item = makeElement('li');
       const button = makeElement('button', admin ? 'admin-pagination__link' : 'products-page-button', label);
@@ -167,17 +170,38 @@
       item.appendChild(button);
       list.appendChild(item);
     }
+
     addPage(admin ? '« Trước' : '‹', currentPage - 1, currentPage <= 1, false);
-    for (let page = 1; page <= pageCount; page += 1) addPage(String(page), page, false, page === currentPage);
+    for (let page = 1; page <= pageCount; page += 1) {
+      addPage(String(page), page, false, page === currentPage);
+    }
     addPage(admin ? 'Sau »' : '›', currentPage + 1, currentPage >= pageCount, false);
     nav.appendChild(list);
+  }
+
+  function notifyCart(button, message) {
+    let status = document.getElementById('productsCartFeedback');
+    if (!status) {
+      status = makeElement('p', 'products-cart-feedback');
+      status.id = 'productsCartFeedback';
+      status.setAttribute('role', 'status');
+      status.setAttribute('aria-live', 'polite');
+      const anchor = document.querySelector('.product-grid, .builder-layout, .product-detail-layout');
+      if (anchor) anchor.insertAdjacentElement('beforebegin', status);
+    }
+    status.textContent = message;
+    if (button) button.focus({ preventScroll: true });
   }
 
   function initGlobalCartButtons() {
     document.addEventListener('click', function (event) {
       const button = event.target.closest('[data-add-to-cart]');
       if (!button) return;
-      if (!window.VerdeSanaCart) throw new Error('Không tải được cart.js để thêm sản phẩm vào giỏ.');
+      if (!window.VerdeSanaCart) {
+        notifyCart(button, 'Không tải được cart.js để thêm sản phẩm vào giỏ.');
+        return;
+      }
+
       const product = getProducts().find(function (item) { return item.id === button.dataset.addToCart; });
       if (!product) {
         const plan = DETOX_PLANS.find(function (item) { return item.id === button.dataset.addToCart; });
@@ -194,7 +218,7 @@
         }
         return;
       }
-      if (!window.VerdeSanaCart) throw new Error('Không tải được cart.js để thêm sản phẩm vào giỏ.');
+
       window.VerdeSanaCart.addItem({
         id: product.id,
         name: product.name,
@@ -207,20 +231,6 @@
       });
       notifyCart(button, product.name + ' đã được thêm vào giỏ.');
     });
-  }
-
-  function notifyCart(button, message) {
-    let status = document.getElementById('productsCartFeedback');
-    if (!status) {
-      status = makeElement('p', 'products-cart-feedback');
-      status.id = 'productsCartFeedback';
-      status.setAttribute('role', 'status');
-      status.setAttribute('aria-live', 'polite');
-      const anchor = document.querySelector('.product-grid, .builder-layout, .product-detail-layout');
-      if (anchor) anchor.insertAdjacentElement('beforebegin', status);
-    }
-    status.textContent = message;
-    if (button) button.focus({ preventScroll: true });
   }
 
   function initCatalog() {
@@ -256,7 +266,9 @@
       filtered.slice(start, start + PAGE_SIZE).forEach(function (product) {
         grid.appendChild(makeProductCard(product, false));
       });
-      count.textContent = filtered.length ? 'Hiển thị ' + (start + 1) + '–' + Math.min(start + PAGE_SIZE, filtered.length) + ' trên ' + filtered.length + ' sản phẩm' : 'Không tìm thấy sản phẩm phù hợp.';
+      count.textContent = filtered.length
+        ? 'Hiển thị ' + (start + 1) + '–' + Math.min(start + PAGE_SIZE, filtered.length) + ' trên ' + filtered.length + ' sản phẩm'
+        : 'Không tìm thấy sản phẩm phù hợp.';
       renderPagination(pagination, page, pageCount, function (nextPage) {
         page = nextPage;
         render();
@@ -273,6 +285,28 @@
       if (event.key === PRODUCT_KEY) render();
     });
     render();
+  }
+
+  function initDetoxPlans() {
+    const body = document.getElementById('detoxPlanRows');
+    if (!body) return;
+    body.replaceChildren();
+    DETOX_PLANS.forEach(function (plan) {
+      const row = makeElement('tr');
+      const heading = makeElement('th', '', plan.days + ' ngày');
+      heading.scope = 'row';
+      row.appendChild(heading);
+      row.appendChild(makeElement('td', '', plan.description));
+      row.appendChild(makeElement('td', 'detox-plan-price', formatMoney(plan.price)));
+      const action = makeElement('td');
+      const button = makeElement('button', 'products-filter-button detox-add-button', 'Thêm gói');
+      button.type = 'button';
+      button.dataset.addToCart = plan.id;
+      button.setAttribute('aria-label', 'Thêm gói Detox ' + plan.days + ' ngày vào giỏ');
+      action.appendChild(button);
+      row.appendChild(action);
+      body.appendChild(row);
+    });
   }
 
   function initBuilder() {
@@ -300,6 +334,7 @@
         headerRow.appendChild(th);
       });
       head.appendChild(headerRow);
+
       const body = makeElement('tbody');
       entries.forEach(function (ingredient) {
         const row = makeElement('tr');
@@ -327,6 +362,9 @@
       const ingredients = getIngredients();
       Object.keys(containers).forEach(function (group) {
         const rows = ingredients.filter(function (ingredient) { return ingredient.group === group; });
+        if (group === 'protein') {
+          rows.unshift({ id: 'no-protein', name: 'Không chọn Protein', group: 'protein', amount: 0, unit: 'g', price: 0, kcal: 0, none: true });
+        }
         if (group === 'sauce') {
           rows.unshift({ id: 'no-sauce', name: 'Không dùng Sauce', group: 'sauce', amount: 0, unit: 'ml', price: 0, kcal: 0, none: true });
         }
@@ -337,11 +375,11 @@
 
     function selectedIngredients() {
       const ingredients = getIngredients();
-      const selected = Array.from(form.querySelectorAll('input:checked')).map(function (input) {
-        if (input.value === 'no-sauce') return { id: input.value, name: 'Không dùng Sauce', price: 0, kcal: 0, group: 'sauce' };
+      return Array.from(form.querySelectorAll('input:checked')).map(function (input) {
+        if (input.value === 'no-protein') return { id: input.value, name: 'Không chọn Protein', price: 0, kcal: 0, group: 'protein', none: true };
+        if (input.value === 'no-sauce') return { id: input.value, name: 'Không dùng Sauce', price: 0, kcal: 0, group: 'sauce', none: true };
         return ingredients.find(function (ingredient) { return ingredient.id === input.value; });
       }).filter(Boolean);
-      return selected;
     }
 
     function updateSummary() {
@@ -349,7 +387,7 @@
       const totalPrice = selected.reduce(function (sum, item) { return sum + Number(item.price || 0); }, 0);
       const totalKcal = selected.reduce(function (sum, item) { return sum + Number(item.kcal || 0); }, 0);
       const base = selected.filter(function (item) { return item.group === 'base'; });
-      const protein = selected.filter(function (item) { return item.group === 'protein'; });
+      const protein = selected.filter(function (item) { return item.group === 'protein' && !item.none; });
       const toppings = selected.filter(function (item) { return item.group === 'topping'; });
       const sauce = selected.filter(function (item) { return item.group === 'sauce'; });
       const lines = [
@@ -375,9 +413,13 @@
         if (firstBase) firstBase.focus();
         return;
       }
-      if (!window.VerdeSanaCart) throw new Error('Không tải được cart.js để thêm Salad vào giỏ.');
+      if (!window.VerdeSanaCart) {
+        feedback.textContent = 'Không tải được cart.js để thêm Salad vào giỏ.';
+        feedback.classList.add('is-error');
+        return;
+      }
       const toppings = selected.filter(function (item) { return item.group === 'topping'; });
-      const chosenProtein = selected.find(function (item) { return item.group === 'protein'; });
+      const chosenProtein = selected.find(function (item) { return item.group === 'protein' && !item.none; });
       const chosenSauce = selected.find(function (item) { return item.group === 'sauce'; });
       const totalPrice = selected.reduce(function (sum, item) { return sum + Number(item.price || 0); }, 0);
       const totalKcal = selected.reduce(function (sum, item) { return sum + Number(item.kcal || 0); }, 0);
@@ -408,27 +450,6 @@
     initDetoxPlans();
   }
 
-  function initDetoxPlans() {
-    const body = document.getElementById('detoxPlanRows');
-    if (!body) return;
-    body.replaceChildren();
-    DETOX_PLANS.forEach(function (plan) {
-      const row = makeElement('tr');
-      row.appendChild(makeElement('th', '', plan.days + ' ngày'));
-      row.lastElementChild.scope = 'row';
-      row.appendChild(makeElement('td', '', plan.description));
-      row.appendChild(makeElement('td', 'detox-plan-price', formatMoney(plan.price)));
-      const action = makeElement('td');
-      const button = makeElement('button', 'products-filter-button detox-add-button', 'Thêm gói');
-      button.type = 'button';
-      button.dataset.addToCart = plan.id;
-      button.setAttribute('aria-label', 'Thêm gói Detox ' + plan.days + ' ngày vào giỏ');
-      action.appendChild(button);
-      row.appendChild(action);
-      body.appendChild(row);
-    });
-  }
-
   function initProductDetail() {
     const mainImage = document.getElementById('detailMainImage');
     if (!mainImage) return;
@@ -437,6 +458,7 @@
     const current = products.find(function (product) { return product.id === params.get('id'); }) ||
       products.find(function (product) { return product.id === 'juice-green-detox'; }) || products[0];
     if (!current) return;
+
     const category = document.getElementById('detailCategory');
     category.textContent = CATEGORY_LABELS[current.category] || 'Salad';
     category.className = 'product-category ' + categoryClass(current.category);
@@ -445,6 +467,7 @@
     document.getElementById('detailLongDescription').textContent = current.longDescription || '';
     document.getElementById('detailLongDescription').hidden = !current.longDescription;
     document.getElementById('detailPrice').textContent = formatMoney(current.price);
+
     [
       ['Kcal', current.kcal],
       ['Protein', current.protein],
@@ -455,6 +478,7 @@
       document.getElementById('detail' + metric[0]).textContent = value === null || value === undefined ? 'Chưa cập nhật' : value;
       document.getElementById('detail' + metric[0] + 'Unit').hidden = value === null || value === undefined;
     });
+
     const ingredientsBlock = document.getElementById('detailIngredientsBlock');
     const ingredientsList = document.getElementById('detailIngredients');
     ingredientsList.replaceChildren();
@@ -462,6 +486,7 @@
       ingredientsList.appendChild(makeElement('li', '', ingredient));
     });
     ingredientsBlock.hidden = !current.ingredients || current.ingredients.length === 0;
+
     const sauceBlock = document.getElementById('detailSauceBlock');
     const sauceList = document.getElementById('detailSauceOptions');
     sauceList.replaceChildren();
@@ -469,8 +494,10 @@
       sauceList.appendChild(makeElement('li', '', sauce));
     });
     sauceBlock.hidden = !current.sauceOptions || current.sauceOptions.length === 0;
+
     mainImage.src = productImage(current);
     mainImage.alt = current.name;
+    mainImage.classList.remove('is-zoomed');
 
     const variantRow = document.querySelector('.detail-variant-row');
     const variant = document.getElementById('productVariant');
@@ -485,6 +512,7 @@
     servingNote.textContent = current.serving ? 'Dung tích: ' + current.serving : '';
     servingNote.hidden = !current.serving;
     variant.replaceChildren();
+
     if (variants.length) {
       variants.forEach(function (item, index) {
         const label = item.price === null || item.price === undefined
@@ -494,6 +522,7 @@
         option.value = String(index);
         variant.appendChild(option);
       });
+
       function updateSelectedVariant() {
         const item = variants[Number(variant.value)];
         selectedServing = item.label;
@@ -503,6 +532,7 @@
         addButton.disabled = !hasPrice;
         variantNote.textContent = hasPrice ? '' : 'Giá cho dung tích này chưa có trong thực đơn nên chưa thể đặt.';
       }
+
       variant.addEventListener('change', updateSelectedVariant);
       updateSelectedVariant();
     } else {
@@ -512,35 +542,44 @@
 
     const thumbs = document.getElementById('detailThumbnails');
     thumbs.replaceChildren();
-    const images = [productImage(current)];
+    const galleryItems = [{ src: productImage(current), zoom: false, label: 'Xem ảnh sản phẩm' }];
     if (current.id === 'salad-chicken-balance') {
-      images.push('../../public/assets/images/products/details/chicken-balance-detail-01.jpg');
-      images.push('../../public/assets/images/products/details/chicken-balance-detail-02.jpg');
+      galleryItems.push({ src: '../../public/assets/images/products/details/chicken-balance-detail-01.jpg', zoom: false, label: 'Xem ảnh góc cận 1' });
+      galleryItems.push({ src: '../../public/assets/images/products/details/chicken-balance-detail-02.jpg', zoom: false, label: 'Xem ảnh góc cận 2' });
     } else {
-      images.push(productImage(current));
+      galleryItems.push({ src: productImage(current), zoom: true, label: 'Xem ảnh góc cận' });
     }
-    images.forEach(function (src, index) {
-      const button = makeElement('button', 'product-thumb' + (index === 0 ? ' is-active' : '') + (index === 1 && current.category === 'juice' ? ' product-thumb--zoom' : ''));
+
+    galleryItems.forEach(function (item, index) {
+      const button = makeElement('button', 'product-thumb' + (index === 0 ? ' is-active' : '') + (item.zoom ? ' product-thumb--zoom' : ''));
       button.type = 'button';
-      button.dataset.galleryImage = src;
-      button.setAttribute('aria-label', index === 0 ? 'Xem ảnh sản phẩm' : 'Xem ảnh góc cận');
+      button.dataset.galleryImage = item.src;
+      button.dataset.galleryZoom = item.zoom ? 'true' : 'false';
+      button.setAttribute('aria-label', item.label);
       const image = makeElement('img');
-      image.src = src;
+      image.src = item.src;
       image.alt = '';
       image.width = 90;
       image.height = 72;
       button.appendChild(image);
       thumbs.appendChild(button);
     });
+
     thumbs.addEventListener('click', function (event) {
       const button = event.target.closest('[data-gallery-image]');
       if (!button) return;
       mainImage.src = button.dataset.galleryImage;
-      thumbs.querySelectorAll('.product-thumb').forEach(function (thumb) { thumb.classList.toggle('is-active', thumb === button); });
+      mainImage.classList.toggle('is-zoomed', button.dataset.galleryZoom === 'true');
+      thumbs.querySelectorAll('.product-thumb').forEach(function (thumb) {
+        thumb.classList.toggle('is-active', thumb === button);
+      });
     });
 
     addButton.addEventListener('click', function () {
-      if (!window.VerdeSanaCart) throw new Error('Không tải được cart.js để thêm sản phẩm vào giỏ.');
+      if (!window.VerdeSanaCart) {
+        notifyCart(addButton, 'Không tải được cart.js để thêm sản phẩm vào giỏ.');
+        return;
+      }
       if (selectedPrice === null || selectedPrice === undefined) return;
       window.VerdeSanaCart.addItem({
         id: current.id + '-' + selectedServing.replace(/\s/g, '').toLowerCase(),
@@ -558,7 +597,8 @@
     const related = document.getElementById('relatedProductGrid');
     products.filter(function (product) { return product.id !== current.id && product.category === current.category && product.status !== 'hidden'; })
       .concat(products.filter(function (product) { return product.id !== current.id && product.category !== current.category && product.status !== 'hidden'; }))
-      .slice(0, 3).forEach(function (product) { related.appendChild(makeProductCard(product, true)); });
+      .slice(0, 3)
+      .forEach(function (product) { related.appendChild(makeProductCard(product, true)); });
   }
 
   function initAdminProducts() {
@@ -597,6 +637,7 @@
       productPage = Math.min(productPage, pageCount);
       const start = (productPage - 1) * ADMIN_PAGE_SIZE;
       productsBody.replaceChildren();
+
       products.slice(start, start + ADMIN_PAGE_SIZE).forEach(function (product) {
         const row = makeElement('tr');
         const name = makeElement('td', 'admin-product-name');
@@ -610,9 +651,11 @@
         row.appendChild(makeElement('td', '', CATEGORY_LABELS[product.category] || product.category));
         row.appendChild(makeElement('td', '', formatMoney(product.price)));
         row.appendChild(makeElement('td', '', product.kcal === null || product.kcal === undefined ? 'Chưa cập nhật' : product.kcal + ' kcal'));
+
         const status = makeElement('td');
         status.appendChild(makeElement('span', 'admin-badge ' + (product.status === 'hidden' ? 'admin-badge--warning' : 'admin-badge--success'), product.status === 'hidden' ? 'Tạm ẩn' : 'Đang hiển thị'));
         row.appendChild(status);
+
         const actions = makeElement('td');
         const actionGroup = makeElement('div', 'admin-actions');
         const edit = makeElement('button', 'admin-btn admin-btn--info admin-btn--sm', 'Sửa');
@@ -631,6 +674,7 @@
         row.appendChild(actions);
         productsBody.appendChild(row);
       });
+
       if (!products.length) {
         const row = makeElement('tr');
         const cell = makeElement('td', 'products-admin-empty', 'Không tìm thấy sản phẩm phù hợp.');
@@ -638,6 +682,7 @@
         row.appendChild(cell);
         productsBody.appendChild(row);
       }
+
       document.getElementById('adminProductsPageInfo').textContent = products.length
         ? 'Hiển thị ' + (start + 1) + '–' + Math.min(start + ADMIN_PAGE_SIZE, products.length) + ' trên ' + products.length + ' sản phẩm'
         : 'Không có sản phẩm';
@@ -661,6 +706,7 @@
       ingredientPage = Math.min(ingredientPage, pageCount);
       const start = (ingredientPage - 1) * ADMIN_PAGE_SIZE;
       body.replaceChildren();
+
       items.slice(start, start + ADMIN_PAGE_SIZE).forEach(function (ingredient) {
         const row = makeElement('tr');
         row.appendChild(makeElement('td', '', ingredient.name));
@@ -668,6 +714,7 @@
         row.appendChild(makeElement('td', '', ingredient.amount + ' ' + ingredient.unit));
         row.appendChild(makeElement('td', '', formatMoney(ingredient.price)));
         row.appendChild(makeElement('td', '', ingredient.kcal + ' kcal'));
+
         const actions = makeElement('td');
         const group = makeElement('div', 'admin-actions');
         const edit = makeElement('button', 'admin-btn admin-btn--info admin-btn--sm', 'Sửa');
@@ -686,6 +733,7 @@
         row.appendChild(actions);
         body.appendChild(row);
       });
+
       if (!items.length) {
         const row = makeElement('tr');
         const cell = makeElement('td', 'products-admin-empty', 'Không tìm thấy nguyên liệu.');
@@ -693,6 +741,7 @@
         row.appendChild(cell);
         body.appendChild(row);
       }
+
       document.getElementById('adminIngredientsPageInfo').textContent = items.length
         ? 'Hiển thị ' + (start + 1) + '–' + Math.min(start + ADMIN_PAGE_SIZE, items.length) + ' trên ' + items.length + ' nguyên liệu'
         : 'Không có nguyên liệu';
@@ -717,7 +766,7 @@
       document.getElementById('adminProductSeo').value = (product.seo || []).join(', ');
       document.getElementById('adminProductStatus').value = product.status || 'active';
       productImageData = product.image || '';
-      imagePreview.src = productImageData;
+      imagePreview.src = productImageData || DEFAULT_IMAGE;
       imagePreview.hidden = !productImageData;
       document.getElementById('productEditorTitle').textContent = 'Chỉnh sửa sản phẩm';
       document.getElementById('cancelProductEdit').hidden = false;
@@ -730,7 +779,7 @@
       document.getElementById('productEditorTitle').textContent = 'Thêm sản phẩm';
       document.getElementById('cancelProductEdit').hidden = true;
       productImageData = '';
-      imagePreview.removeAttribute('src');
+      imagePreview.src = DEFAULT_IMAGE;
       imagePreview.hidden = true;
       productForm.querySelectorAll('.form-error').forEach(function (error) { error.remove(); });
       productForm.querySelectorAll('.is-invalid').forEach(function (field) { field.classList.remove('is-invalid'); });
@@ -747,7 +796,8 @@
       document.getElementById('adminIngredientKcal').value = ingredient.kcal;
       document.getElementById('ingredientEditorTitle').textContent = 'Chỉnh sửa nguyên liệu';
       document.getElementById('cancelIngredientEdit').hidden = false;
-      document.getElementById('ingredientsPanel').scrollIntoView({ behavior: 'smooth', block: 'start' });
+      const editor = document.getElementById('ingredientEditor');
+      if (editor) editor.scrollIntoView({ behavior: 'smooth', block: 'start' });
     }
 
     function resetIngredientEditor() {
@@ -794,6 +844,7 @@
         document.getElementById('ingredientsPanel').hidden = tab.dataset.productsTab !== 'ingredients';
       });
     });
+
     document.getElementById('adminProductFilter').addEventListener('submit', function (event) {
       event.preventDefault();
       productQuery = document.getElementById('adminProductSearch').value.trim();
@@ -801,27 +852,32 @@
       productPage = 1;
       renderProductTable();
     });
+
     document.getElementById('adminProductSearch').addEventListener('input', function (event) {
       productQuery = event.target.value.trim();
       productPage = 1;
       renderProductTable();
     });
+
     document.getElementById('adminProductCategory').addEventListener('change', function (event) {
       productCategory = event.target.value;
       productPage = 1;
       renderProductTable();
     });
+
     document.getElementById('adminIngredientFilter').addEventListener('submit', function (event) {
       event.preventDefault();
       ingredientQuery = document.getElementById('adminIngredientSearch').value.trim();
       ingredientPage = 1;
       renderIngredientTable();
     });
+
     document.getElementById('adminIngredientSearch').addEventListener('input', function (event) {
       ingredientQuery = event.target.value.trim();
       ingredientPage = 1;
       renderIngredientTable();
     });
+
     productForm.addEventListener('submit', function (event) {
       if (event.defaultPrevented) return;
       event.preventDefault();
@@ -838,7 +894,7 @@
         carbs: parseOptionalNumber(document.getElementById('adminProductCarbs').value),
         fat: parseOptionalNumber(document.getElementById('adminProductFat').value),
         description: document.getElementById('adminProductDescription').value.trim(),
-        image: productImageData || (previous ? previous.image : '../../public/assets/images/products/salad-garden-fresh.jpg'),
+        image: productImageData || (previous ? previous.image : DEFAULT_IMAGE),
         goals: previous ? previous.goals || [] : [],
         seo: document.getElementById('adminProductSeo').value.split(',').map(function (tag) { return tag.trim(); }).filter(Boolean),
         status: document.getElementById('adminProductStatus').value
@@ -857,6 +913,7 @@
       renderProductTable();
       showNotice('Đã lưu sản phẩm ' + product.name + '.');
     });
+
     ingredientForm.addEventListener('submit', function (event) {
       if (event.defaultPrevented) return;
       event.preventDefault();
@@ -886,6 +943,7 @@
       renderIngredientTable();
       showNotice('Đã lưu nguyên liệu ' + ingredient.name + '.');
     });
+
     imageInput.addEventListener('change', function () { acceptImage(imageInput.files[0]); });
     dropzone.addEventListener('dragover', function (event) {
       event.preventDefault();
@@ -897,6 +955,7 @@
       dropzone.classList.remove('is-dragging');
       acceptImage(event.dataTransfer.files[0]);
     });
+
     document.getElementById('newProductButton').addEventListener('click', function () {
       resetProductEditor();
       document.getElementById('productEditor').scrollIntoView({ behavior: 'smooth', block: 'start' });
@@ -906,10 +965,12 @@
     document.getElementById('resetProductForm').addEventListener('click', resetProductEditor);
     document.getElementById('cancelIngredientEdit').addEventListener('click', resetIngredientEditor);
     document.getElementById('resetIngredientForm').addEventListener('click', resetIngredientEditor);
+
     window.addEventListener('storage', function (event) {
       if (event.key === PRODUCT_KEY) renderProductTable();
       if (event.key === INGREDIENT_KEY) renderIngredientTable();
     });
+
     renderProductTable();
     renderIngredientTable();
   }
