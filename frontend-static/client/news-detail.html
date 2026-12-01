@@ -16,6 +16,7 @@
   <!-- CSS dùng chung từ public/assets/ -->
   <link rel="stylesheet" href="../../public/assets/css/variables.css">
   <link rel="stylesheet" href="../../public/assets/css/client.css">
+  <link rel="stylesheet" href="../../public/assets/css/comments.css">
   <!-- Thêm CSS riêng của từng trang bên dưới dòng này nếu cần -->
 </head>
 <body>
@@ -63,13 +64,8 @@
   </header>
 
   <!-- ==================== NỘI DUNG RIÊNG CỦA TỪNG TRANG ==================== -->
-  <main class="site-main">
-    <div class="container" style="padding-top: 40px; padding-bottom: 40px;">
-      <!-- Thành viên viết toàn bộ nội dung trang của mình tại đây -->
-      <h1>Tiêu đề trang mẫu</h1>
-      <p>Thay thế vùng này bằng nội dung HTML5 chuẩn W3C của trang tương ứng.</p>
-    </div>
-  </main>
+  <main class="site-main"><article class="container" style="max-width:900px;padding:42px 20px 32px"><p style="color:var(--color-primary);font-weight:700">EAT CLEAN · KIẾN THỨC DINH DƯỠNG</p><h1 style="font-family:var(--font-heading);color:var(--text-heading)">Ăn sạch trong nhịp sống bận rộn</h1><p style="color:var(--text-muted)">Verde Sana · 26/11/2026 · 5 phút đọc</p><img src="../../public/assets/images/news/news-01-lam-moi-bua-an-salad.jpg" alt="Bữa ăn salad tươi ngon" style="width:100%;max-height:420px;object-fit:cover;border-radius:var(--radius-md)"><p>Ăn lành mạnh không nhất thiết phải phức tạp. Một phần rau tươi, nguồn đạm phù hợp và nước sốt vừa đủ có thể tạo nên bữa ăn cân bằng, tiện lợi cho ngày bận rộn.</p><h2 style="font-family:var(--font-heading);color:var(--text-heading)">Chuẩn bị trước để ăn ngon mỗi ngày</h2><p>Hãy rửa sạch rau, để ráo và chia nguyên liệu thành từng phần. Bảo quản nước sốt riêng để rau giữ được độ giòn. Chọn đa dạng màu sắc giúp bữa ăn có thêm nhiều nhóm dưỡng chất.</p></article>
+    <section class="comments-section" aria-labelledby="commentsTitle"><div class="comments-inner"><h2 id="commentsTitle" class="comments-heading">Bình luận bài viết</h2><p class="comments-lead">Chia sẻ câu hỏi hoặc kinh nghiệm của bạn với cộng đồng Verde Sana.</p><ul class="comment-list" aria-label="Danh sách bình luận"><li class="comment-card"><div class="comment-meta"><img class="comment-avatar" src="../../public/assets/images/avatars/avatar-member-01.jpg" alt=""><span class="comment-author">Ngọc Mai</span><time class="comment-date" datetime="2026-11-26">26/11/2026</time></div><p class="comment-body">Cảm ơn Verde Sana đã chia sẻ các gợi ý chuẩn bị bữa ăn rất thiết thực.</p></li><li class="comment-card"><div class="comment-meta"><img class="comment-avatar" src="../../public/assets/images/avatars/avatar-member-02.jpg" alt=""><span class="comment-author">Tuấn Anh</span><time class="comment-date" datetime="2026-11-27">27/11/2026</time></div><p class="comment-body">Mình thường sơ chế rau từ tối hôm trước, mẹo để sốt riêng giúp rau giòn hơn hẳn.</p></li></ul><div class="comment-form-card"><h3>Gửi bình luận</h3><p class="comment-login-note">Bạn cần <a href="login.html">đăng nhập</a> để gửi bình luận. Đây là giao diện mẫu chạy phía trình duyệt.</p><form class="comment-form" data-comment-form data-authenticated="false" data-kind="article" novalidate><label class="comment-field">Tên hiển thị<input name="name" type="text" autocomplete="name" minlength="2" maxlength="80" required></label><label class="comment-field">Nội dung<textarea name="content" minlength="10" maxlength="500" required placeholder="Viết bình luận (10–500 ký tự)…"></textarea></label><p class="comment-form-message" role="status" aria-live="polite"></p><button class="btn btn--primary" type="submit">Gửi bình luận</button></form></div></div></section></main>
 
   <!-- ==================== FOOTER DÙNG CHUNG ==================== -->
   <footer class="site-footer">
@@ -121,6 +117,7 @@
   <!-- JS dùng chung từ public/assets/ -->
   <script src="../../public/assets/js/main.js"></script>
   <script src="../../public/assets/js/validator.js"></script>
+  <script src="../../public/assets/js/comments.js"></script>
   <!-- Thêm JS riêng của từng trang (vd: salad-builder.js, cart.js, upload-preview.js) bên dưới -->
 </body>
 </html>

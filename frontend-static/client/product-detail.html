@@ -16,6 +16,7 @@
   <!-- CSS dùng chung từ public/assets/ -->
   <link rel="stylesheet" href="../../public/assets/css/variables.css">
   <link rel="stylesheet" href="../../public/assets/css/client.css">
+  <link rel="stylesheet" href="../../public/assets/css/comments.css">
   <!-- Thêm CSS riêng của từng trang bên dưới dòng này nếu cần -->
 </head>
 <body>
@@ -63,13 +64,8 @@
   </header>
 
   <!-- ==================== NỘI DUNG RIÊNG CỦA TỪNG TRANG ==================== -->
-  <main class="site-main">
-    <div class="container" style="padding-top: 40px; padding-bottom: 40px;">
-      <!-- Thành viên viết toàn bộ nội dung trang của mình tại đây -->
-      <h1>Tiêu đề trang mẫu</h1>
-      <p>Thay thế vùng này bằng nội dung HTML5 chuẩn W3C của trang tương ứng.</p>
-    </div>
-  </main>
+  <main class="site-main"><section class="container" style="max-width:1000px;padding:42px 20px 32px"><p style="color:var(--color-primary);font-weight:700">SALAD · BEST SELLER</p><h1 style="font-family:var(--font-heading);color:var(--text-heading)">Chicken Balance Salad</h1><div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:28px;align-items:center"><img src="../../public/assets/images/products/salad-chicken-balance.jpg" alt="Chicken Balance Salad với rau xanh tươi" style="width:100%;border-radius:var(--radius-md)"><div><p>Rau xanh tươi kết hợp cá hồi áp chảo, cà chua bi, bắp ngọt và sốt mè rang thơm nhẹ.</p><p><strong>89.000₫</strong> · 420 kcal · Protein 28g · Carb 35g · Fat 18g</p><label for="productSauce">Chọn sốt</label><select id="productSauce" class="admin-select"><option>Sốt mè rang</option><option>Sốt chanh dây</option><option>Sốt dầu giấm</option></select><p><a class="btn btn--primary" href="cart.html">Thêm vào giỏ hàng</a></p></div></div></section>
+    <section class="comments-section" aria-labelledby="commentsTitle"><div class="comments-inner"><h2 id="commentsTitle" class="comments-heading">Đánh giá sản phẩm</h2><p class="comments-lead">Khách hàng nói gì về Chicken Balance Salad?</p><ul class="comment-list" aria-label="Danh sách đánh giá"><li class="comment-card"><div class="comment-meta"><img class="comment-avatar" src="../../public/assets/images/avatars/avatar-member-01.jpg" alt=""><span class="comment-author">Phạm Bảo</span><time class="comment-date" datetime="2026-11-27">27/11/2026</time><span class="comment-stars" aria-label="5 trên 5 sao">★★★★★</span></div><p class="comment-body">Nguyên liệu tươi, khẩu phần đủ no cho bữa trưa. Sẽ đặt lại!</p></li><li class="comment-card"><div class="comment-meta"><img class="comment-avatar" src="../../public/assets/images/avatars/avatar-member-02.jpg" alt=""><span class="comment-author">Nguyễn Hà</span><time class="comment-date" datetime="2026-11-28">28/11/2026</time><span class="comment-stars" aria-label="4 trên 5 sao">★★★★☆</span></div><p class="comment-body">Sốt mè rang vừa vị. Mình thích có thể đổi loại sốt theo sở thích.</p></li></ul><div class="comment-form-card"><h3>Viết đánh giá</h3><p class="comment-login-note">Bạn cần <a href="login.html">đăng nhập</a> để gửi đánh giá. Đây là giao diện mẫu chạy phía trình duyệt.</p><form class="comment-form" data-comment-form data-authenticated="false" data-kind="product" novalidate><label class="comment-field">Tên hiển thị<input name="name" type="text" autocomplete="name" minlength="2" maxlength="80" required></label><fieldset class="comment-field comment-rating"><legend class="visually-hidden">Chọn số sao đánh giá</legend><input id="rating5" name="rating" type="radio" value="5"><label for="rating5" aria-label="5 sao">★</label><input id="rating4" name="rating" type="radio" value="4"><label for="rating4" aria-label="4 sao">★</label><input id="rating3" name="rating" type="radio" value="3"><label for="rating3" aria-label="3 sao">★</label><input id="rating2" name="rating" type="radio" value="2"><label for="rating2" aria-label="2 sao">★</label><input id="rating1" name="rating" type="radio" value="1"><label for="rating1" aria-label="1 sao">★</label></fieldset><label class="comment-field">Nội dung<textarea name="content" minlength="10" maxlength="500" required placeholder="Viết đánh giá (10–500 ký tự)…"></textarea></label><p class="comment-form-message" role="status" aria-live="polite"></p><button class="btn btn--primary" type="submit">Gửi đánh giá</button></form></div></div></section></main>
 
   <!-- ==================== FOOTER DÙNG CHUNG ==================== -->
   <footer class="site-footer">
@@ -121,6 +117,7 @@
   <!-- JS dùng chung từ public/assets/ -->
   <script src="../../public/assets/js/main.js"></script>
   <script src="../../public/assets/js/validator.js"></script>
+  <script src="../../public/assets/js/comments.js"></script>
   <!-- Thêm JS riêng của từng trang (vd: salad-builder.js, cart.js, upload-preview.js) bên dưới -->
 </body>
 </html>

@@ -4,7 +4,7 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Quản trị — Công ty TNHH Verde Sana</title>
+  <title>Bình luận &amp; Đánh giá — Verde Sana Admin</title>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;600;700&display=swap" rel="stylesheet">
@@ -13,6 +13,15 @@
   <!-- 2. Biến màu & tùy biến thương hiệu Verde Sana -->
   <link rel="stylesheet" href="../../public/assets/css/variables.css">
   <link rel="stylesheet" href="../../public/assets/css/admin-custom.css">
+<<<<<<< Updated upstream
+<<<<<<< Updated upstream
+  <link rel="stylesheet" href="../../public/assets/css/c5-r4.css">
+=======
+  <link rel="stylesheet" href="../../public/assets/css/comments.css">
+>>>>>>> Stashed changes
+=======
+  <link rel="stylesheet" href="../../public/assets/css/comments.css">
+>>>>>>> Stashed changes
 </head>
 <body class="admin-body">
   <div id="adminOverlay" class="admin-overlay" aria-hidden="true"></div>
@@ -22,7 +31,7 @@
     <aside id="adminSidebar" class="admin-sidebar" aria-label="Menu quản trị">
       <div class="admin-sidebar__brand">
         <a href="dashboard.html" class="admin-sidebar__logo">
-          <img src="../../public/assets/images/logo-verdesana.svg" alt="Logo Verde Sana" width="32" height="32">
+          <img src="../../public/assets/images/brand/logo-verdesana.svg" alt="Logo Verde Sana" width="32" height="32">
           <span>Verde Sana Admin</span>
         </a>
         <button id="adminSidebarClose" class="admin-sidebar__close" type="button" aria-label="Đóng menu">×</button>
@@ -31,7 +40,7 @@
       <nav class="admin-nav">
         <p class="admin-nav__group">Tổng quan</p>
         <ul class="admin-nav__list">
-          <li><a class="admin-nav__link is-active" href="dashboard.html"><span>Bảng điều khiển</span><span class="admin-nav__tag">C3</span></a></li>
+          <li><a class="admin-nav__link" href="dashboard.html"><span>Bảng điều khiển</span><span class="admin-nav__tag">C3</span></a></li>
         </ul>
 
         <p class="admin-nav__group">Hệ thống & Liên hệ (TV1)</p>
@@ -56,7 +65,15 @@
         <p class="admin-nav__group">Tin tức & Cộng đồng (TV4)</p>
         <ul class="admin-nav__list">
           <li><a class="admin-nav__link" href="news.html"><span>Tin tức & SEO</span><span class="admin-nav__tag">R4</span></a></li>
-          <li><a class="admin-nav__link" href="comments.html"><span>Bình luận & Đánh giá</span><span class="admin-nav__tag">R4</span></a></li>
+<<<<<<< Updated upstream
+<<<<<<< Updated upstream
+          <li><a class="admin-nav__link is-active" href="comments.html"><span>Bình luận & Đánh giá</span><span class="admin-nav__tag">R4</span></a></li>
+=======
+          <li><a class="admin-nav__link is-active" href="comments.html" aria-current="page"><span>Bình luận & Đánh giá</span><span class="admin-nav__tag">R4</span></a></li>
+>>>>>>> Stashed changes
+=======
+          <li><a class="admin-nav__link is-active" href="comments.html" aria-current="page"><span>Bình luận & Đánh giá</span><span class="admin-nav__tag">R4</span></a></li>
+>>>>>>> Stashed changes
         </ul>
       </nav>
     </aside>
@@ -67,7 +84,7 @@
       <header class="admin-topbar">
         <div class="admin-topbar__left">
           <button id="adminMenuToggle" class="admin-menu-toggle" type="button" aria-label="Mở menu quản trị" aria-expanded="false">☰</button>
-          <p class="admin-breadcrumb">Quản trị / <strong>Tên phân hệ hiện tại</strong></p>
+          <p class="admin-breadcrumb">Quản trị / <strong>Bình luận &amp; Đánh giá</strong></p>
         </div>
 
         <div class="admin-topbar__right">
@@ -86,89 +103,39 @@
       </header>
 
       <!-- NỘI DUNG TỪNG TRANG ADMIN (BẢNG MẪU CÓ PHÂN TRANG) -->
+<<<<<<< Updated upstream
+<<<<<<< Updated upstream
       <main class="admin-content">
-        <div class="admin-page-head">
-          <h1 class="admin-page-title">Danh sách quản lý mẫu</h1>
-          <a href="#them-moi" class="admin-btn admin-btn--primary">+ Thêm mới</a>
-        </div>
-
-        <section class="admin-card" aria-label="Bảng dữ liệu quản trị">
-          <!-- Thanh tìm kiếm & lọc -->
-          <div class="admin-toolbar">
-            <form class="admin-filter-form" action="#" method="get" data-validate="true">
-              <input class="admin-input" type="search" name="keyword" placeholder="Tìm kiếm theo từ khóa..." aria-label="Tìm kiếm theo từ khóa">
-              <select class="admin-select" name="status" aria-label="Lọc theo trạng thái">
-                <option value="">Tất cả trạng thái</option>
-                <option value="active">Đang hoạt động</option>
-                <option value="hidden">Tạm ẩn</option>
-              </select>
-              <button class="admin-btn admin-btn--primary" type="submit">Tìm kiếm</button>
-            </form>
-          </div>
-
-          <!-- Bảng dữ liệu mẫu -->
-          <div class="admin-table-wrap">
-            <table class="admin-table">
-              <thead>
-                <tr>
-                  <th>ID</th>
-                  <th>Tên mục / Tiêu đề</th>
-                  <th>Phân loại</th>
-                  <th>Ngày cập nhật</th>
-                  <th>Trạng thái</th>
-                  <th>Thao tác</th>
-                </tr>
-              </thead>
-              <tbody>
-                <tr>
-                  <td>#001</td>
-                  <td><strong>Salad Cá Hồi Sốt Mè Rang</strong></td>
-                  <td>Salad</td>
-                  <td>25/11/2026</td>
-                  <td><span class="admin-badge admin-badge--success">Đang hiển thị</span></td>
-                  <td>
-                    <div class="admin-actions">
-                      <a href="#sua-1" class="admin-btn admin-btn--info admin-btn--sm">Sửa</a>
-                      <button type="button" class="admin-btn admin-btn--danger admin-btn--sm" data-confirm="Bạn có chắc chắn muốn xóa mục #001?">Xóa</button>
-                    </div>
-                  </td>
-                </tr>
-                <tr>
-                  <td>#002</td>
-                  <td><strong>Cold-Pressed Cần Tây Táo Xanh 500ml</strong></td>
-                  <td>Cold-Pressed Juice</td>
-                  <td>25/11/2026</td>
-                  <td><span class="admin-badge admin-badge--warning">Chờ duyệt</span></td>
-                  <td>
-                    <div class="admin-actions">
-                      <a href="#sua-2" class="admin-btn admin-btn--info admin-btn--sm">Sửa</a>
-                      <button type="button" class="admin-btn admin-btn--danger admin-btn--sm" data-confirm="Bạn có chắc chắn muốn xóa mục #002?">Xóa</button>
-                    </div>
-                  </td>
-                </tr>
-              </tbody>
-            </table>
-          </div>
-
-          <!-- Thanh phân trang chuẩn (Pagination) -->
-          <div class="admin-pagination-bar">
-            <p class="admin-pagination-info">Hiển thị 1–10 trên tổng số 42 bản ghi</p>
-            <nav aria-label="Phân trang dữ liệu">
-              <ul class="admin-pagination">
-                <li><a class="admin-pagination__link is-disabled" href="#">« Trước</a></li>
-                <li><a class="admin-pagination__link is-active" href="?page=1" aria-current="page">1</a></li>
-                <li><a class="admin-pagination__link" href="?page=2">2</a></li>
-                <li><a class="admin-pagination__link" href="?page=3">3</a></li>
-                <li><a class="admin-pagination__link" href="?page=2">Sau »</a></li>
-              </ul>
-            </nav>
-          </div>
+  <div class="admin-page-head"><div><p class="c5r4-admin-eyebrow">R4 · Cộng đồng</p><h1 class="admin-page-title">Quản lý bình luận & đánh giá</h1></div></div>
+  <section class="admin-card" aria-label="Danh sách bình luận và đánh giá">
+    <div class="admin-toolbar"><form class="admin-filter-form" action="#" method="get" data-validate="true"><label class="c5r4-visually-hidden" for="comment-search-static">Tìm kiếm</label><input class="admin-input" id="comment-search-static" type="search" name="keyword" placeholder="Tìm nội dung hoặc người gửi..."><label class="c5r4-visually-hidden" for="comment-status-static">Trạng thái</label><select class="admin-select" id="comment-status-static" name="status"><option value="">Tất cả trạng thái</option><option value="pending">Chờ duyệt</option><option value="visible">Đã duyệt</option><option value="hidden">Đã ẩn</option></select><label class="c5r4-visually-hidden" for="comment-type-static">Loại bình luận</label><select class="admin-select" id="comment-type-static" name="type"><option value="">Tất cả nội dung</option><option value="post">Bài viết</option><option value="product">Sản phẩm</option></select><button class="admin-btn admin-btn--primary" type="submit">Lọc</button></form></div>
+    <div class="admin-table-wrap"><table class="admin-table"><thead><tr><th scope="col">Người gửi</th><th scope="col">Nội dung</th><th scope="col">Bài viết / Sản phẩm</th><th scope="col">Đánh giá</th><th scope="col">Ngày gửi</th><th scope="col">Trạng thái</th><th scope="col">Thao tác</th></tr></thead><tbody>
+      <tr><td><strong>Nguyễn Minh Anh</strong><small class="c5r4-table-subtitle">minhanh@example.com</small></td><td class="c5r4-comment-cell">Món Salad có nhiều lựa chọn thú vị.</td><td><span class="c5r4-type-label">Sản phẩm</span><small class="c5r4-table-subtitle">Chicken Balance Salad</small></td><td><span class="c5r4-stars" aria-label="5 trên 5 sao">★★★★★</span></td><td>24/11/2026</td><td><span class="admin-badge admin-badge--warning">Chờ duyệt</span></td><td><div class="c5r4-moderation-actions"><button type="button" class="admin-btn admin-btn--primary admin-btn--sm">Duyệt</button><button type="button" class="admin-btn admin-btn--info admin-btn--sm">Ẩn</button><button type="button" class="admin-btn admin-btn--danger admin-btn--sm" data-confirm="Bạn có chắc chắn muốn xóa bình luận này không?">Xóa</button></div></td></tr>
+      <tr><td><strong>Trần Minh</strong><small class="c5r4-table-subtitle">minh@example.com</small></td><td class="c5r4-comment-cell">Tôi muốn tìm hiểu thêm về Sauce.</td><td><span class="c5r4-type-label">Bài viết</span><small class="c5r4-table-subtitle">Gợi ý lựa chọn Sauce cho Salad</small></td><td>—</td><td>23/11/2026</td><td><span class="admin-badge admin-badge--success">Đã duyệt</span></td><td><div class="c5r4-moderation-actions"><button type="button" class="admin-btn admin-btn--primary admin-btn--sm">Duyệt</button><button type="button" class="admin-btn admin-btn--info admin-btn--sm">Ẩn</button><button type="button" class="admin-btn admin-btn--danger admin-btn--sm" data-confirm="Bạn có chắc chắn muốn xóa bình luận này không?">Xóa</button></div></td></tr>
+      <tr><td><strong>Lê Anh</strong><small class="c5r4-table-subtitle">anh@example.com</small></td><td class="c5r4-comment-cell">Bài viết hữu ích, cảm ơn Verde Sana.</td><td><span class="c5r4-type-label">Bài viết</span><small class="c5r4-table-subtitle">5 gợi ý để làm mới bữa ăn với Salad</small></td><td>—</td><td>21/11/2026</td><td><span class="admin-badge admin-badge--success">Đã duyệt</span></td><td><div class="c5r4-moderation-actions"><button type="button" class="admin-btn admin-btn--primary admin-btn--sm">Duyệt</button><button type="button" class="admin-btn admin-btn--info admin-btn--sm">Ẩn</button><button type="button" class="admin-btn admin-btn--danger admin-btn--sm" data-confirm="Bạn có chắc chắn muốn xóa bình luận này không?">Xóa</button></div></td></tr>
+    </tbody></table></div>
+    <div class="admin-pagination-bar"><p class="admin-pagination-info">Hiển thị 1–3 trên tổng số 3 bình luận/đánh giá</p><nav aria-label="Phân trang bình luận"><ul class="admin-pagination"><li><a class="admin-pagination__link is-disabled" href="#">« Trước</a></li><li><a class="admin-pagination__link is-active" href="#" aria-current="page">1</a></li><li><a class="admin-pagination__link is-disabled" href="#">Sau »</a></li></ul></nav></div>
+  </section>
+</main>
+=======
+=======
+>>>>>>> Stashed changes
+      <main class="admin-content comments-admin">
+        <div class="admin-page-head"><div><p class="comments-eyebrow">TIN TỨC &amp; CỘNG ĐỒNG</p><h1 class="admin-page-title">Bình luận &amp; Đánh giá</h1><p class="comments-intro">Kiểm duyệt nội dung khách gửi trên bài viết và sản phẩm.</p></div><span class="comments-total"><strong id="commentsTotal">6</strong> mục mẫu</span></div>
+        <div id="commentsFeedback" class="comments-feedback" role="status" aria-live="polite" hidden></div>
+        <section class="admin-card" aria-label="Quản lý bình luận và đánh giá">
+          <div class="comments-tabs" role="tablist" aria-label="Loại nội dung"><button class="comments-tab is-active" type="button" role="tab" aria-selected="true" data-type-filter="all">Tất cả <span data-count="all">6</span></button><button class="comments-tab" type="button" role="tab" aria-selected="false" data-type-filter="article">Bình luận bài viết <span data-count="article">3</span></button><button class="comments-tab" type="button" role="tab" aria-selected="false" data-type-filter="product">Đánh giá sản phẩm <span data-count="product">3</span></button></div>
+          <div class="admin-toolbar"><form id="commentsFilterForm" class="admin-filter-form" action="#" method="get"><label><span class="visually-hidden">Tìm nội dung hoặc người gửi</span><input id="commentsSearch" class="admin-input" type="search" placeholder="Tìm nội dung hoặc người gửi…"></label><label><span class="visually-hidden">Lọc trạng thái</span><select id="commentsStatus" class="admin-select"><option value="all">Tất cả trạng thái</option><option value="pending">Chờ duyệt</option><option value="visible">Hiển thị</option><option value="hidden">Đã ẩn</option></select></label><button class="admin-btn admin-btn--primary" type="submit">Lọc bình luận</button><button id="commentsReset" class="admin-btn admin-btn--info" type="button">Đặt lại</button></form></div>
+          <div class="admin-table-wrap"><table class="admin-table comments-table"><thead><tr><th>Mã</th><th>Người gửi</th><th>Nội dung / Đối tượng</th><th>Đánh giá</th><th>Ngày gửi</th><th>Trạng thái</th><th>Thao tác</th></tr></thead><tbody id="commentsTableBody"><tr data-comment data-id="BL006" data-type="product" data-name="Nguyễn Hà" data-status="pending" data-rating="5" data-item="Salad Cá Hồi Sốt Mè Rang" data-content="Salad tươi, sốt mè rang vừa vị và phần cá hồi rất mềm."><td><strong>BL006</strong><small class="comments-kind">Sản phẩm</small></td><td>Nguyễn Hà</td><td><span class="comments-content">Salad tươi, sốt mè rang vừa vị và phần cá hồi rất mềm.</span><small class="comments-target">Salad Cá Hồi Sốt Mè Rang</small></td><td><span class="comments-stars" aria-label="5 trên 5 sao">★★★★★</span></td><td>01/12/2026</td><td><span class="comments-status comments-status--pending">Chờ duyệt</span></td><td><div class="admin-actions"><button class="admin-btn admin-btn--primary admin-btn--sm" type="button" data-action="approve">Duyệt</button><button class="admin-btn admin-btn--info admin-btn--sm" type="button" data-action="hide">Ẩn</button><button class="admin-btn admin-btn--danger admin-btn--sm" type="button" data-action="delete" data-confirm="Xóa bình luận BL006?">Xóa</button></div></td></tr><tr data-comment data-id="BL005" data-type="article" data-name="Minh Anh" data-status="visible" data-rating="0" data-item="Ăn rau xanh đúng cách mỗi ngày" data-content="Bài viết dễ hiểu, mình đã bắt đầu chuẩn bị rau cho cả tuần."><td><strong>BL005</strong><small class="comments-kind">Bài viết</small></td><td>Minh Anh</td><td><span class="comments-content">Bài viết dễ hiểu, mình đã bắt đầu chuẩn bị rau cho cả tuần.</span><small class="comments-target">Ăn rau xanh đúng cách mỗi ngày</small></td><td><span class="comments-no-rating" aria-label="0 trên 5 sao">—</span></td><td>30/11/2026</td><td><span class="comments-status comments-status--visible">Hiển thị</span></td><td><div class="admin-actions"><button class="admin-btn admin-btn--primary admin-btn--sm" type="button" data-action="approve">Duyệt</button><button class="admin-btn admin-btn--info admin-btn--sm" type="button" data-action="hide">Ẩn</button><button class="admin-btn admin-btn--danger admin-btn--sm" type="button" data-action="delete" data-confirm="Xóa bình luận BL005?">Xóa</button></div></td></tr><tr data-comment data-id="BL004" data-type="product" data-name="Lê Anh" data-status="hidden" data-rating="4" data-item="Green Detox Juice 500ml" data-content="Vị thanh mát, ít ngọt. Giao hàng nhanh và chai được giữ lạnh tốt."><td><strong>BL004</strong><small class="comments-kind">Sản phẩm</small></td><td>Lê Anh</td><td><span class="comments-content">Vị thanh mát, ít ngọt. Giao hàng nhanh và chai được giữ lạnh tốt.</span><small class="comments-target">Green Detox Juice 500ml</small></td><td><span class="comments-stars" aria-label="4 trên 5 sao">★★★★☆</span></td><td>29/11/2026</td><td><span class="comments-status comments-status--hidden">Đã ẩn</span></td><td><div class="admin-actions"><button class="admin-btn admin-btn--primary admin-btn--sm" type="button" data-action="approve">Duyệt</button><button class="admin-btn admin-btn--info admin-btn--sm" type="button" data-action="hide">Ẩn</button><button class="admin-btn admin-btn--danger admin-btn--sm" type="button" data-action="delete" data-confirm="Xóa bình luận BL004?">Xóa</button></div></td></tr><tr data-comment data-id="BL003" data-type="article" data-name="Trần Minh" data-status="pending" data-rating="0" data-item="Bí quyết bảo quản nước ép lạnh" data-content="Nước ép mở nắp nên dùng trong bao lâu để giữ được hương vị tốt nhất?"><td><strong>BL003</strong><small class="comments-kind">Bài viết</small></td><td>Trần Minh</td><td><span class="comments-content">Nước ép mở nắp nên dùng trong bao lâu để giữ được hương vị tốt nhất?</span><small class="comments-target">Bí quyết bảo quản nước ép lạnh</small></td><td><span class="comments-no-rating" aria-label="0 trên 5 sao">—</span></td><td>28/11/2026</td><td><span class="comments-status comments-status--pending">Chờ duyệt</span></td><td><div class="admin-actions"><button class="admin-btn admin-btn--primary admin-btn--sm" type="button" data-action="approve">Duyệt</button><button class="admin-btn admin-btn--info admin-btn--sm" type="button" data-action="hide">Ẩn</button><button class="admin-btn admin-btn--danger admin-btn--sm" type="button" data-action="delete" data-confirm="Xóa bình luận BL003?">Xóa</button></div></td></tr><tr data-comment data-id="BL002" data-type="product" data-name="Phạm Bảo" data-status="visible" data-rating="5" data-item="Chicken Balance Salad" data-content="Nguyên liệu tươi, khẩu phần đủ no cho bữa trưa. Sẽ đặt lại!"><td><strong>BL002</strong><small class="comments-kind">Sản phẩm</small></td><td>Phạm Bảo</td><td><span class="comments-content">Nguyên liệu tươi, khẩu phần đủ no cho bữa trưa. Sẽ đặt lại!</span><small class="comments-target">Chicken Balance Salad</small></td><td><span class="comments-stars" aria-label="5 trên 5 sao">★★★★★</span></td><td>27/11/2026</td><td><span class="comments-status comments-status--visible">Hiển thị</span></td><td><div class="admin-actions"><button class="admin-btn admin-btn--primary admin-btn--sm" type="button" data-action="approve">Duyệt</button><button class="admin-btn admin-btn--info admin-btn--sm" type="button" data-action="hide">Ẩn</button><button class="admin-btn admin-btn--danger admin-btn--sm" type="button" data-action="delete" data-confirm="Xóa bình luận BL002?">Xóa</button></div></td></tr><tr data-comment data-id="BL001" data-type="article" data-name="Ngọc Mai" data-status="visible" data-rating="0" data-item="Ăn sạch trong nhịp sống bận rộn" data-content="Cảm ơn Verde Sana đã chia sẻ các gợi ý chuẩn bị bữa ăn rất thiết thực."><td><strong>BL001</strong><small class="comments-kind">Bài viết</small></td><td>Ngọc Mai</td><td><span class="comments-content">Cảm ơn Verde Sana đã chia sẻ các gợi ý chuẩn bị bữa ăn rất thiết thực.</span><small class="comments-target">Ăn sạch trong nhịp sống bận rộn</small></td><td><span class="comments-no-rating" aria-label="0 trên 5 sao">—</span></td><td>26/11/2026</td><td><span class="comments-status comments-status--visible">Hiển thị</span></td><td><div class="admin-actions"><button class="admin-btn admin-btn--primary admin-btn--sm" type="button" data-action="approve">Duyệt</button><button class="admin-btn admin-btn--info admin-btn--sm" type="button" data-action="hide">Ẩn</button><button class="admin-btn admin-btn--danger admin-btn--sm" type="button" data-action="delete" data-confirm="Xóa bình luận BL001?">Xóa</button></div></td></tr><tr id="commentsEmpty" hidden><td colspan="7" class="r1-empty-row">Không tìm thấy bình luận phù hợp với điều kiện lọc.</td></tr></tbody></table></div>
+          <div class="admin-pagination-bar"><p id="commentsPaginationInfo" class="admin-pagination-info" aria-live="polite"></p><nav id="commentsPagination" aria-label="Phân trang bình luận"><ul class="admin-pagination"></ul></nav></div>
         </section>
       </main>
+>>>>>>> Stashed changes
     </div>
   </div>
 
   <script src="../../public/assets/js/admin.js"></script>
   <script src="../../public/assets/js/validator.js"></script>
+  <script src="../../public/assets/js/comments.js"></script>
 </body>
 </html>
