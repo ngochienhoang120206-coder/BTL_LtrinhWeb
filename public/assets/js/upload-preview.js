@@ -1,22 +1,96 @@
-// upload-preview.js — Khung kéo-thả upload ảnh & xem trước cục bộ (dùng chung cho các trang Admin/Thành viên)
-// Cách dùng:
-//   <label class="upload-drop" data-upload-drop data-preview="idDanhSachXemTruoc" data-max-mb="2">
-//     <input class="upload-drop__input" type="file" name="anh[]" accept="image/jpeg,image/png,image/webp" multiple>
-//     ...
-//   </label>
-//   <ul id="idDanhSachXemTruoc" class="upload-previews"></ul>
-// Kiểm tra phía client: đúng định dạng ảnh và không vượt quá dung lượng tối đa (mặc định 2 MB).
-// Phía server (GĐ2) vẫn phải kiểm tra lại MIME + dung lượng trong app/core/Uploader.php.
+// upload-preview.js — Khung kéo-thả upload ảnh & xem trước cục bộ (dùng chung toàn dự án)
+// Hỗ trợ 2 chế độ độc lập:
+//   1. [data-upload-zone] : Thay thế 1 ảnh xem trước có sẵn (hỗ trợ JPG, PNG, WebP, SVG; giới hạn data-max-kb)
+//   2. [data-upload-drop] : Upload đơn/nhiều ảnh kèm danh sách thumbnail & nút xóa (JPG, PNG, WebP; giới hạn data-max-mb)
 (function () {
   'use strict';
 
-  const ALLOWED = ['image/jpeg', 'image/png', 'image/webp'];
+  const SINGLE_ALLOWED = ['image/jpeg', 'image/png', 'image/webp', 'image/svg+xml'];
+  const MULTI_ALLOWED = ['image/jpeg', 'image/png', 'image/webp'];
 
   function formatSize(bytes) {
     return bytes >= 1048576 ? (bytes / 1048576).toFixed(1) + ' MB' : Math.round(bytes / 1024) + ' KB';
   }
 
-  function showError(drop, message) {
+  /* --- Chế độ 1: Thay thế 1 ảnh trực tiếp ([data-upload-zone]) --- */
+  function initUploadZone(zone) {
+    const input = zone.querySelector('input[type="file"]');
+    const previewImg = zone.querySelector('[data-upload-preview]');
+    const metaEl = zone.querySelector('[data-upload-meta]');
+    const errorEl = zone.querySelector('[data-upload-error]');
+    const maxKb = parseInt(zone.getAttribute('data-max-kb') || '2048', 10);
+
+    if (!input) return;
+
+    function setError(message) {
+      if (errorEl) errorEl.textContent = message || '';
+    }
+
+    function handleFile(file) {
+      if (!file) return;
+      setError('');
+
+      if (!SINGLE_ALLOWED.includes(file.type)) {
+        input.value = '';
+        setError('Định dạng ảnh không hợp lệ. Vui lòng chọn JPG, PNG, WebP hoặc SVG.');
+        return;
+      }
+
+      const fileKb = Math.round(file.size / 1024);
+      if (fileKb > maxKb) {
+        input.value = '';
+        setError('Dung lượng ảnh (' + fileKb + ' KB) vượt quá giới hạn cho phép (' + maxKb + ' KB).');
+        return;
+      }
+
+      const reader = new FileReader();
+      reader.onload = function (event) {
+        if (previewImg && event.target && typeof event.target.result === 'string') {
+          previewImg.src = event.target.result;
+          previewImg.alt = 'Xem trước ' + file.name;
+        }
+        if (metaEl) {
+          metaEl.textContent = 'Đã chọn: ' + file.name + ' (' + fileKb + ' KB)';
+        }
+      };
+      reader.readAsDataURL(file);
+    }
+
+    input.addEventListener('change', function () {
+      if (input.files && input.files[0]) handleFile(input.files[0]);
+    });
+
+    ['dragenter', 'dragover'].forEach(function (type) {
+      zone.addEventListener(type, function (event) {
+        event.preventDefault();
+        zone.classList.add('is-dragover');
+      });
+    });
+
+    ['dragleave', 'drop'].forEach(function (type) {
+      zone.addEventListener(type, function (event) {
+        event.preventDefault();
+        zone.classList.remove('is-dragover');
+      });
+    });
+
+    zone.addEventListener('drop', function (event) {
+      const files = event.dataTransfer ? event.dataTransfer.files : null;
+      if (files && files[0]) {
+        try {
+          const dt = new DataTransfer();
+          dt.items.add(files[0]);
+          input.files = dt.files;
+        } catch (err) {
+          // Bỏ qua nếu trình duyệt không hỗ trợ gán DataTransfer
+        }
+        handleFile(files[0]);
+      }
+    });
+  }
+
+  /* --- Chế độ 2: Upload danh sách nhiều ảnh kèm nút xóa ([data-upload-drop]) --- */
+  function showDropError(drop, message) {
     let box = drop.parentNode.querySelector('.form-error[data-upload-error]');
     if (!message) {
       if (box) box.remove();
@@ -32,7 +106,7 @@
     box.textContent = message;
   }
 
-  function initDrop(drop) {
+  function initUploadDrop(drop) {
     const input = drop.querySelector('input[type="file"]');
     const list = document.getElementById(drop.dataset.preview);
     const maxBytes = (parseFloat(drop.dataset.maxMb) || 2) * 1048576;
@@ -40,7 +114,6 @@
 
     let files = [];
 
-    // Gán lại danh sách file đã lọc vào input để form gửi đúng các file hợp lệ
     function syncInput() {
       if (typeof DataTransfer === 'undefined') return;
       const dt = new DataTransfer();
@@ -92,7 +165,7 @@
     function addFiles(fileList) {
       const rejected = [];
       Array.from(fileList).forEach(function (file) {
-        if (ALLOWED.indexOf(file.type) === -1) {
+        if (MULTI_ALLOWED.indexOf(file.type) === -1) {
           rejected.push(file.name + ' (sai định dạng)');
         } else if (file.size > maxBytes) {
           rejected.push(file.name + ' (lớn hơn ' + formatSize(maxBytes) + ')');
@@ -102,7 +175,7 @@
           files = [file];
         }
       });
-      showError(drop, rejected.length ? 'Không nhận: ' + rejected.join(', ') + '. Chỉ chấp nhận JPG, PNG, WEBP.' : '');
+      showDropError(drop, rejected.length ? 'Không nhận: ' + rejected.join(', ') + '. Chỉ chấp nhận JPG, PNG, WEBP.' : '');
       syncInput();
       render();
     }
@@ -135,13 +208,14 @@
         files = [];
         setTimeout(function () {
           render();
-          showError(drop, '');
+          showDropError(drop, '');
         }, 0);
       });
     }
   }
 
   document.addEventListener('DOMContentLoaded', function () {
-    document.querySelectorAll('[data-upload-drop]').forEach(initDrop);
+    document.querySelectorAll('[data-upload-zone]').forEach(initUploadZone);
+    document.querySelectorAll('[data-upload-drop]').forEach(initUploadDrop);
   });
 })();

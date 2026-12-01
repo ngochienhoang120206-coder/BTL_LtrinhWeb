@@ -91,13 +91,13 @@ a {
   display: flex;
   align-items: center;
   justify-content: space-between;
-  gap: 20px;
+  gap: 12px;
 }
 
 .brand {
   display: inline-flex;
   align-items: center;
-  gap: 10px;
+  gap: 8px;
   flex-shrink: 0;
 }
 
@@ -108,16 +108,18 @@ a {
 
 .brand__name {
   font-family: var(--font-heading);
-  font-size: 20px;
+  font-size: 19px;
   font-weight: 700;
   color: var(--text-heading);
   line-height: 1.1;
+  white-space: nowrap;
 }
 
 .brand__tagline {
-  font-size: 11px;
+  font-size: 10px;
   color: var(--text-muted);
-  letter-spacing: 0.04em;
+  letter-spacing: 0.02em;
+  white-space: nowrap;
 }
 
 .main-nav__list {
@@ -126,16 +128,18 @@ a {
   padding: 0;
   display: flex;
   align-items: center;
-  gap: 6px;
+  flex-wrap: nowrap;
+  gap: 2px;
 }
 
 .main-nav__link {
   display: inline-block;
-  padding: 8px 12px;
+  padding: 8px 8px;
   border-radius: var(--radius-sm);
-  font-size: 15px;
+  font-size: 14px;
   font-weight: 500;
   color: var(--text-body);
+  white-space: nowrap;
   transition: background-color 0.2s ease, color 0.2s ease;
 }
 
@@ -159,7 +163,8 @@ a {
 .header-actions {
   display: flex;
   align-items: center;
-  gap: 10px;
+  gap: 8px;
+  flex-shrink: 0;
 }
 
 /* --- Nút bấm dùng chung --- */
@@ -168,12 +173,13 @@ a {
   align-items: center;
   justify-content: center;
   gap: 6px;
-  padding: 10px 18px;
+  padding: 9px 14px;
   border-radius: var(--radius-pill);
   border: 1px solid transparent;
   font-family: var(--font-body);
-  font-size: 14px;
+  font-size: 13.5px;
   font-weight: 600;
+  white-space: nowrap;
   cursor: pointer;
   transition: background-color 0.2s ease, border-color 0.2s ease, color 0.2s ease;
 }
@@ -202,12 +208,13 @@ a {
   display: inline-flex;
   align-items: center;
   gap: 6px;
-  padding: 8px 14px;
+  padding: 8px 12px;
   border-radius: var(--radius-pill);
   background-color: var(--color-primary-soft);
   color: var(--color-primary);
-  font-size: 14px;
+  font-size: 13.5px;
   font-weight: 600;
+  white-space: nowrap;
 }
 
 .cart-btn__badge {
@@ -315,10 +322,11 @@ a {
 }
 
 /* --- Responsive Tablet & Mobile --- */
-@media (max-width: 1024px) {
+@media (max-width: 1200px) {
   .mobile-toggle {
     display: inline-flex;
     align-items: center;
+    justify-content: center;
   }
 
   .main-nav {
@@ -345,6 +353,7 @@ a {
   .main-nav__link {
     width: 100%;
     padding: 10px 14px;
+    white-space: normal;
   }
 
   .footer-grid {
@@ -353,16 +362,76 @@ a {
 }
 
 @media (max-width: 640px) {
+  .container {
+    padding: 0 12px;
+  }
+
   .top-bar__inner {
     justify-content: center;
     text-align: center;
+    gap: 4px 12px;
+  }
+
+  .header-inner {
+    min-height: 64px;
+    gap: 8px;
+  }
+
+  .brand {
+    gap: 6px;
+  }
+
+  .brand img {
+    width: 30px;
+    height: 30px;
+  }
+
+  .brand__name {
+    font-size: 16px;
+  }
+
+  .brand__tagline {
+    display: none;
+  }
+
+  .header-actions {
+    gap: 6px;
   }
 
   .header-actions .btn--outline {
     display: none;
   }
 
+  .cart-btn {
+    padding: 6px 8px;
+    font-size: 13px;
+    gap: 4px;
+  }
+
+  .cart-btn__badge {
+    min-width: 18px;
+    height: 18px;
+    font-size: 10px;
+  }
+
+  .header-actions .btn--primary {
+    padding: 6px 9px;
+    font-size: 13px;
+  }
+
+  .mobile-toggle {
+    padding: 6px 9px;
+    font-size: 16px;
+    line-height: 1;
+  }
+
   .footer-grid {
     grid-template-columns: 1fr;
+  }
+}
+
+@media (max-width: 360px) {
+  .header-actions .btn--primary {
+    display: none;
   }
 }

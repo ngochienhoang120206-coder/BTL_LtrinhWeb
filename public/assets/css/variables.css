@@ -42,7 +42,7 @@
   --font-body: 'Be Vietnam Pro', -apple-system, BlinkMacSystemFont, sans-serif;
 
   /* Layout Tokens */
-  --container-max: 1200px;
+  --container-max: 1280px;
   --radius-sm: 8px;
   --radius-md: 12px;
   --radius-pill: 999px;
