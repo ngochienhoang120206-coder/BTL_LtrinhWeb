@@ -1,29 +1,29 @@
-<!--Chỉ cần giữ nguyên <header> và <footer>, chuyển class is-active sang đúng mục menu của trang đó và viết nội dung riêng trong <main>-->
 <!DOCTYPE html>
 <html lang="vi">
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <meta name="description" content="Công ty TNHH Verde Sana — Build-Your-Own Salad kết hợp Sauce tự chọn, Cold-Pressed Juice, Smoothie và Detox nguyên chất.">
-  <meta name="keywords" content="Verde Sana, salad tự trộn, nước ép lạnh, cold-pressed juice, smoothie, detox">
-  <title>Tên trang — Công ty TNHH Verde Sana</title>
+  <meta name="description" content="Cập nhật hồ sơ cá nhân, ảnh đại diện và địa chỉ giao hàng mặc định của thành viên Công ty TNHH Verde Sana.">
+  <meta name="keywords" content="hồ sơ cá nhân Verde Sana, tài khoản thành viên, cập nhật avatar, địa chỉ giao hàng">
+  <title>Hồ sơ cá nhân — Công ty TNHH Verde Sana</title>
+  <link rel="icon" type="image/png" href="../../public/assets/images/brand/favicon.png">
 
   <!-- Google Fonts chuẩn Tiếng Việt: Lora (Tiêu đề) & Be Vietnam Pro (Nội dung) -->
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;600;700&family=Lora:wght@600;700&display=swap" rel="stylesheet">
 
-  <!-- CSS dùng chung từ public/assets/ -->
+  <!-- CSS dùng chung & CSS riêng phân hệ [C5] -->
   <link rel="stylesheet" href="../../public/assets/css/variables.css">
   <link rel="stylesheet" href="../../public/assets/css/client.css">
-  <!-- Thêm CSS riêng của từng trang bên dưới dòng này nếu cần -->
+  <link rel="stylesheet" href="../../public/assets/css/member.css">
 </head>
 <body>
   <!-- ==================== THANH THÔNG TIN NHANH ==================== -->
   <div class="top-bar">
     <div class="container top-bar__inner">
-      <span>Tươi mới mỗi ngày — Giao lạnh nội thành trong 45 phút</span>
-      <span>Hotline: <a href="tel:02838689999">028 3868 9999</a> | Giờ mở cửa: 07:00 – 21:00</span>
+      <span>Tươi xanh mỗi ngày – Trọn vị lành mạnh</span>
+      <span>Hotline: <a href="tel:02838689999">028 3868 9999</a> | Giờ mở cửa: 08:00 – 20:00 (Thứ Hai – Chủ Nhật)</span>
     </div>
   </div>
 
@@ -31,7 +31,7 @@
   <header id="siteHeader" class="site-header">
     <div class="container header-inner">
       <a href="index.html" class="brand">
-        <img src="../../public/assets/images/logo-verdesana.svg" alt="Logo Công ty TNHH Verde Sana" width="42" height="42">
+        <img src="../../public/assets/images/brand/logo-verdesana.png" alt="Logo Công ty TNHH Verde Sana" width="42" height="42">
         <span class="brand__text">
           <span class="brand__name">Verde Sana</span>
           <span class="brand__tagline">FRESH SALAD & COLD-PRESSED</span>
@@ -40,7 +40,7 @@
 
       <nav id="mainNav" class="main-nav" aria-label="Điều hướng chính">
         <ul class="main-nav__list">
-          <li><a class="main-nav__link is-active" href="index.html">Trang chủ</a></li>
+          <li><a class="main-nav__link" href="index.html">Trang chủ</a></li>
           <li><a class="main-nav__link" href="about.html">Giới thiệu</a></li>
           <li><a class="main-nav__link" href="products.html">Thực đơn</a></li>
           <li><a class="main-nav__link main-nav__link--accent" href="salad-builder.html">Tự trộn Salad & Bảng giá</a></li>
@@ -62,12 +62,136 @@
     </div>
   </header>
 
-  <!-- ==================== NỘI DUNG RIÊNG CỦA TỪNG TRANG ==================== -->
+  <!-- ==================== NỘI DUNG HỒ SƠ CÁ NHÂN ==================== -->
   <main class="site-main">
-    <div class="container" style="padding-top: 40px; padding-bottom: 40px;">
-      <!-- Thành viên viết toàn bộ nội dung trang của mình tại đây -->
-      <h1>Tiêu đề trang mẫu</h1>
-      <p>Thay thế vùng này bằng nội dung HTML5 chuẩn W3C của trang tương ứng.</p>
+    <div class="container member-container">
+      <nav class="member-breadcrumb" aria-label="Đường dẫn">
+        <a href="index.html">Trang chủ</a>
+        <span aria-hidden="true">/</span>
+        <span aria-current="page">Hồ sơ cá nhân</span>
+      </nav>
+
+      <div class="member-page-head">
+        <div>
+          <p class="member-eyebrow">Khu vực thành viên</p>
+          <h1>Hồ sơ cá nhân</h1>
+          <p class="member-lead">Cập nhật thông tin cá nhân, ảnh đại diện và địa chỉ giao hàng mặc định.</p>
+        </div>
+        <a href="products.html" class="btn btn--outline">Khám phá thực đơn</a>
+      </div>
+
+      <div class="member-layout">
+        <!-- Cột trái: Sidebar tài khoản -->
+        <aside class="member-card member-sidebar" aria-label="Điều hướng tài khoản thành viên">
+          <div class="member-profile-summary">
+            <img id="sidebarAvatarImg" class="member-avatar-thumb" src="../../public/assets/images/avatars/avatar-member-01.jpg" alt="Ảnh đại diện thành viên Nguyễn Minh Anh" width="52" height="52">
+            <div>
+              <span id="sidebarMemberName" class="member-profile-summary__name">Nguyễn Minh Anh</span>
+              <span id="sidebarMemberEmail" class="member-profile-summary__email">minhanh@example.com</span>
+            </div>
+          </div>
+
+          <nav class="member-nav" aria-label="Các mục tài khoản">
+            <a class="member-nav__link is-current" href="profile.html" aria-current="page">Hồ sơ cá nhân</a>
+            <a class="member-nav__link" href="my-orders.html">Lịch sử đơn hàng</a>
+            <a class="member-nav__link" href="change-password.html">Đổi mật khẩu</a>
+            <a class="member-nav__link member-nav__link--danger" href="login.html">Đăng xuất</a>
+          </nav>
+        </aside>
+
+        <!-- Cột phải: Upload Avatar & Form cập nhật thông tin -->
+        <div class="member-stack">
+          <!-- Khối 1: Kéo-thả Upload Avatar -->
+          <section class="member-card" aria-labelledby="avatarSectionTitle">
+            <div class="member-card__head">
+              <div>
+                <h2 id="avatarSectionTitle" class="member-card__title">Ảnh đại diện</h2>
+                <p class="member-card__desc">Hỗ trợ kéo thả ảnh JPG, PNG hoặc WEBP với dung lượng tối đa 5 MB.</p>
+              </div>
+            </div>
+
+            <div class="member-card__body">
+              <form id="avatarUploadForm" action="#" method="post" enctype="multipart/form-data">
+                <div class="member-avatar-panel">
+                  <div class="member-avatar-showcase">
+                    <img id="mainAvatarPreview" class="member-avatar-large" src="../../public/assets/images/avatars/avatar-member-01.jpg" alt="Ảnh đại diện hiện tại của Nguyễn Minh Anh" width="120" height="120">
+                    <button id="chooseAvatarBtn" type="button" class="btn btn--outline">Thay đổi ảnh đại diện</button>
+                  </div>
+
+                  <div>
+                    <label class="member-label" for="avatarFileInput">Tải lên ảnh đại diện mới</label>
+                    <div id="avatarDropzone" class="member-dropzone" data-upload-zone="true" data-max-mb="5" data-upload-sync="#mainAvatarPreview, #sidebarAvatarImg">
+                      <input class="member-dropzone__input" type="file" id="avatarFileInput" name="avatar" accept="image/jpeg,image/png,image/webp">
+                      <div class="member-dropzone__preview">
+                        <img src="../../public/assets/images/avatars/avatar-member-01.jpg" alt="Xem trước ảnh đại diện" width="72" height="72" data-upload-preview="true">
+                      </div>
+                      <p class="member-dropzone__title">Kéo thả ảnh vào khung này hoặc bấm để chọn tệp</p>
+                      <p class="member-dropzone__meta" data-upload-meta="true">Định dạng: JPG, PNG, WEBP • Dung lượng tối đa 5 MB</p>
+                      <p class="member-dropzone__error" role="alert" data-upload-error="true"></p>
+                    </div>
+
+                    <div class="member-avatar-actions">
+                      <button type="submit" class="btn btn--primary">Lưu ảnh đại diện</button>
+                      <button id="resetAvatarBtn" type="button" class="btn btn--outline">Dùng ảnh mặc định</button>
+                    </div>
+                  </div>
+                </div>
+
+                <div id="avatarStatus" class="member-notice member-notice--success" role="status" aria-live="polite" hidden></div>
+              </form>
+            </div>
+          </section>
+
+          <!-- Khối 2: Biểu mẫu thông tin cá nhân & Địa chỉ giao hàng mặc định -->
+          <section id="thong-tin" class="member-card" aria-labelledby="profileFormTitle">
+            <div class="member-card__head">
+              <div>
+                <h2 id="profileFormTitle" class="member-card__title">Thông tin cá nhân & Địa chỉ mặc định</h2>
+                <p class="member-card__desc">Các trường có dấu <span class="member-required">*</span> là thông tin bắt buộc.</p>
+              </div>
+            </div>
+
+            <div class="member-card__body">
+              <form id="profileForm" action="#" method="post" data-validate="true">
+                <div class="member-form-grid">
+                  <div class="member-field">
+                    <label class="member-label" for="profileFullName">Họ và tên <span class="member-required">*</span></label>
+                    <input class="member-input" type="text" id="profileFullName" name="full_name" value="Nguyễn Minh Anh" placeholder="Nhập họ và tên" required minlength="2" maxlength="100" autocomplete="name" data-msg-required="Vui lòng nhập họ và tên.">
+                  </div>
+
+                  <div class="member-field">
+                    <label class="member-label" for="profileEmail">Email <span class="member-required">*</span></label>
+                    <input class="member-input" type="email" id="profileEmail" name="email" value="minhanh@example.com" placeholder="Nhập địa chỉ email" required maxlength="150" autocomplete="email" data-msg-required="Vui lòng nhập địa chỉ email.">
+                  </div>
+
+                  <div class="member-field">
+                    <label class="member-label" for="profilePhone">Số điện thoại <span class="member-required">*</span></label>
+                    <input class="member-input" type="tel" id="profilePhone" name="phone" value="0901234567" placeholder="Nhập số điện thoại (10 chữ số)" required data-rule="phone" autocomplete="tel" data-msg-required="Vui lòng nhập số điện thoại.">
+                  </div>
+
+                  <div class="member-field">
+                    <label class="member-label" for="profileCity">Tỉnh / Thành phố <span class="member-required">*</span></label>
+                    <input class="member-input" type="text" id="profileCity" name="city" value="TP. Hồ Chí Minh" placeholder="Nhập tỉnh hoặc thành phố" required maxlength="100" data-msg-required="Vui lòng nhập tỉnh/thành phố.">
+                  </div>
+
+                  <div class="member-field member-field--full">
+                    <label class="member-label" for="profileAddress">Địa chỉ giao hàng mặc định <span class="member-required">*</span></label>
+                    <input class="member-input" type="text" id="profileAddress" name="address" value="45 Trần Hưng Đạo, Phường Cầu Ông Lãnh, Quận 1, TP. Hồ Chí Minh" placeholder="Số nhà, tên đường, phường/xã, quận/huyện" required minlength="8" maxlength="255" autocomplete="street-address" data-msg-required="Vui lòng nhập địa chỉ giao hàng mặc định.">
+                    <p class="member-hint">Địa chỉ này sẽ được điền sẵn để tiết kiệm thời gian ở bước Thanh toán.</p>
+                  </div>
+                </div>
+
+                <div class="member-form-actions">
+                  <button type="submit" class="btn btn--primary">Cập nhật hồ sơ</button>
+                  <button type="reset" class="btn btn--outline">Khôi phục thông tin</button>
+                </div>
+
+                <div id="profileStatus" class="member-notice member-notice--success" role="status" aria-live="polite" hidden></div>
+              </form>
+            </div>
+          </section>
+        </div>
+      </div>
     </div>
   </main>
 
@@ -77,7 +201,7 @@
       <div class="footer-grid">
         <div>
           <h2 class="footer-title">Công ty TNHH Verde Sana</h2>
-          <p class="footer-text">Chuyên cung cấp mô hình Build-Your-Own Salad kết hợp Sauce tự chọn, nước ép lạnh (Cold-Pressed Juice), sinh tố dinh dưỡng (Smoothie) và liệu trình Detox nguyên chất.</p>
+          <p class="footer-text">Verde Sana mang đến các lựa chọn Salad và thức uống từ nguyên liệu tươi, với thực đơn đa dạng và khả năng tùy chọn thành phần để phù hợp sở thích của mỗi khách hàng.</p>
           <p class="footer-text">Địa chỉ: 268 Lý Thường Kiệt, Quận 10, TP. Hồ Chí Minh</p>
         </div>
 
@@ -105,22 +229,103 @@
           <h2 class="footer-title">Liên hệ nhanh</h2>
           <p class="footer-text">Email: lienhe@verdesana.vn</p>
           <p class="footer-text">Hotline: 028 3868 9999</p>
-          <p class="footer-text">Thời gian phục vụ: 07:00 – 21:00 (Thứ 2 – Chủ nhật)</p>
+          <p class="footer-text">Giờ mở cửa: 08:00 – 20:00 (Thứ Hai – Chủ Nhật)</p>
         </div>
       </div>
 
       <div class="footer-bottom">
         <div class="footer-bottom__inner">
           <span>© 2026 Công ty TNHH Verde Sana. Bảo lưu mọi quyền.</span>
-          <span>Chuẩn HTML5/CSS3 W3C • Thiết kế Responsive</span>
+          <span>Tươi xanh mỗi ngày – Trọn vị lành mạnh</span>
         </div>
       </div>
     </div>
   </footer>
 
-  <!-- JS dùng chung từ public/assets/ -->
+  <!-- JS dùng chung & upload-preview.js -->
   <script src="../../public/assets/js/main.js"></script>
   <script src="../../public/assets/js/validator.js"></script>
-  <!-- Thêm JS riêng của từng trang (vd: salad-builder.js, cart.js, upload-preview.js) bên dưới -->
+  <script src="../../public/assets/js/cart.js"></script>
+  <script src="../../public/assets/js/upload-preview.js"></script>
+  <script>
+    (function () {
+      'use strict';
+
+      document.addEventListener('DOMContentLoaded', function () {
+        const DEFAULT_AVATAR = '../../public/assets/images/avatars/avatar-default.png';
+        const avatarInput = document.getElementById('avatarFileInput');
+        const chooseAvatarBtn = document.getElementById('chooseAvatarBtn');
+        const resetAvatarBtn = document.getElementById('resetAvatarBtn');
+        const avatarDropzone = document.getElementById('avatarDropzone');
+        const avatarForm = document.getElementById('avatarUploadForm');
+        const avatarStatus = document.getElementById('avatarStatus');
+        const profileForm = document.getElementById('profileForm');
+        const profileStatus = document.getElementById('profileStatus');
+
+        if (chooseAvatarBtn && avatarInput) {
+          chooseAvatarBtn.addEventListener('click', function () {
+            avatarInput.click();
+          });
+        }
+
+        if (avatarDropzone && avatarStatus) {
+          avatarDropzone.addEventListener('verde-sana:upload-preview', function () {
+            avatarStatus.textContent = 'Ảnh xem trước hợp lệ. Bấm "Lưu ảnh đại diện" để xác nhận thay đổi.';
+            avatarStatus.className = 'member-notice member-notice--success';
+            avatarStatus.hidden = false;
+          });
+        }
+
+        if (resetAvatarBtn && avatarDropzone) {
+          resetAvatarBtn.addEventListener('click', function () {
+            if (avatarInput) avatarInput.value = '';
+            const previewImg = avatarDropzone.querySelector('[data-upload-preview]');
+            const metaEl = avatarDropzone.querySelector('[data-upload-meta]');
+            const errorEl = avatarDropzone.querySelector('[data-upload-error]');
+            if (previewImg) previewImg.src = DEFAULT_AVATAR;
+            document.querySelectorAll('#mainAvatarPreview, #sidebarAvatarImg').forEach(function (img) {
+              img.src = DEFAULT_AVATAR;
+            });
+            if (metaEl) metaEl.textContent = 'Đang dùng ảnh đại diện mặc định (avatar-default.png)';
+            if (errorEl) errorEl.textContent = '';
+            avatarDropzone.classList.remove('is-invalid');
+            if (avatarStatus) {
+              avatarStatus.textContent = 'Đã khôi phục ảnh đại diện mặc định.';
+              avatarStatus.className = 'member-notice member-notice--success';
+              avatarStatus.hidden = false;
+            }
+          });
+        }
+
+        if (avatarForm && avatarStatus) {
+          avatarForm.addEventListener('submit', function (event) {
+            event.preventDefault();
+            avatarStatus.textContent = 'Ảnh đại diện đã được cập nhật.';
+            avatarStatus.className = 'member-notice member-notice--success';
+            avatarStatus.hidden = false;
+          });
+        }
+
+        if (profileForm && profileStatus) {
+          profileForm.addEventListener('submit', function (event) {
+            if (event.defaultPrevented) {
+              profileStatus.hidden = true;
+              return;
+            }
+            event.preventDefault();
+            const fullName = document.getElementById('profileFullName').value.trim();
+            const email = document.getElementById('profileEmail').value.trim();
+            const sidebarName = document.getElementById('sidebarMemberName');
+            const sidebarEmail = document.getElementById('sidebarMemberEmail');
+            if (sidebarName && fullName) sidebarName.textContent = fullName;
+            if (sidebarEmail && email) sidebarEmail.textContent = email;
+
+            profileStatus.textContent = 'Thông tin hồ sơ đã được cập nhật.';
+            profileStatus.hidden = false;
+          });
+        }
+      });
+    })();
+  </script>
 </body>
 </html>

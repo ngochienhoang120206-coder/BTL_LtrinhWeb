@@ -1,15 +1,38 @@
 // upload-preview.js — Khung kéo-thả upload ảnh & xem trước cục bộ (dùng chung toàn dự án)
 // Hỗ trợ 2 chế độ độc lập:
-//   1. [data-upload-zone] : Thay thế 1 ảnh xem trước có sẵn (hỗ trợ JPG, PNG, WebP, SVG; giới hạn data-max-kb)
+//   1. [data-upload-zone] : Thay thế 1 ảnh xem trước có sẵn (đọc định dạng từ accept, hỗ trợ data-max-mb hoặc data-max-kb, hỗ trợ data-upload-sync)
 //   2. [data-upload-drop] : Upload đơn/nhiều ảnh kèm danh sách thumbnail & nút xóa (JPG, PNG, WebP; giới hạn data-max-mb)
 (function () {
   'use strict';
 
-  const SINGLE_ALLOWED = ['image/jpeg', 'image/png', 'image/webp', 'image/svg+xml'];
+  const DEFAULT_SINGLE_ALLOWED = ['image/jpeg', 'image/png', 'image/webp', 'image/svg+xml'];
   const MULTI_ALLOWED = ['image/jpeg', 'image/png', 'image/webp'];
+  const MIME_LABELS = {
+    'image/jpeg': 'JPG',
+    'image/png': 'PNG',
+    'image/webp': 'WEBP',
+    'image/svg+xml': 'SVG'
+  };
 
   function formatSize(bytes) {
-    return bytes >= 1048576 ? (bytes / 1048576).toFixed(1) + ' MB' : Math.round(bytes / 1024) + ' KB';
+    return bytes >= 1048576 ? (bytes / 1048576).toFixed(2) + ' MB' : Math.round(bytes / 1024) + ' KB';
+  }
+
+  function resolveAllowedTypes(input) {
+    const accept = (input.getAttribute('accept') || '').trim();
+    if (!accept) return DEFAULT_SINGLE_ALLOWED;
+    const parsed = accept.split(',').map(function (item) {
+      return item.trim().toLowerCase();
+    }).filter(function (item) {
+      return item.indexOf('image/') === 0 && item !== 'image/*';
+    });
+    return parsed.length ? parsed : DEFAULT_SINGLE_ALLOWED;
+  }
+
+  function formatAllowedLabels(types) {
+    return types.map(function (type) {
+      return MIME_LABELS[type] || type.replace('image/', '').toUpperCase();
+    }).join(', ');
   }
 
   /* --- Chế độ 1: Thay thế 1 ảnh trực tiếp ([data-upload-zone]) --- */
@@ -18,40 +41,73 @@
     const previewImg = zone.querySelector('[data-upload-preview]');
     const metaEl = zone.querySelector('[data-upload-meta]');
     const errorEl = zone.querySelector('[data-upload-error]');
-    const maxKb = parseInt(zone.getAttribute('data-max-kb') || '2048', 10);
+    const syncSelector = zone.getAttribute('data-upload-sync');
 
     if (!input) return;
 
+    const allowedTypes = resolveAllowedTypes(input);
+    const maxMbAttr = zone.getAttribute('data-max-mb');
+    const maxKbAttr = zone.getAttribute('data-max-kb');
+    const maxBytes = maxMbAttr
+      ? Math.round(parseFloat(maxMbAttr) * 1048576)
+      : (parseInt(maxKbAttr || '2048', 10) * 1024);
+    const limitLabel = maxMbAttr
+      ? parseFloat(maxMbAttr) + ' MB'
+      : (parseInt(maxKbAttr || '2048', 10) + ' KB');
+
+    const initialSrc = previewImg ? previewImg.getAttribute('src') : '';
+    const initialAlt = previewImg ? previewImg.getAttribute('alt') : '';
+    const initialMeta = metaEl ? metaEl.textContent : '';
+
     function setError(message) {
       if (errorEl) errorEl.textContent = message || '';
+      zone.classList.toggle('is-invalid', Boolean(message));
+    }
+
+    function syncExternalPreviews(src, alt) {
+      if (!syncSelector) return;
+      document.querySelectorAll(syncSelector).forEach(function (img) {
+        img.src = src;
+        if (alt) img.alt = alt;
+      });
     }
 
     function handleFile(file) {
       if (!file) return;
       setError('');
 
-      if (!SINGLE_ALLOWED.includes(file.type)) {
+      if (allowedTypes.indexOf(file.type) === -1) {
         input.value = '';
-        setError('Định dạng ảnh không hợp lệ. Vui lòng chọn JPG, PNG, WebP hoặc SVG.');
+        setError('Định dạng ảnh không hợp lệ. Chỉ chấp nhận ' + formatAllowedLabels(allowedTypes) + '.');
         return;
       }
 
-      const fileKb = Math.round(file.size / 1024);
-      if (fileKb > maxKb) {
+      if (file.size > maxBytes) {
         input.value = '';
-        setError('Dung lượng ảnh (' + fileKb + ' KB) vượt quá giới hạn cho phép (' + maxKb + ' KB).');
+        setError('Dung lượng ảnh (' + formatSize(file.size) + ') vượt quá giới hạn tối đa ' + limitLabel + '.');
         return;
       }
 
       const reader = new FileReader();
       reader.onload = function (event) {
-        if (previewImg && event.target && typeof event.target.result === 'string') {
-          previewImg.src = event.target.result;
-          previewImg.alt = 'Xem trước ' + file.name;
+        if (!event.target || typeof event.target.result !== 'string') return;
+        const dataUrl = event.target.result;
+        const altText = 'Xem trước ' + file.name;
+
+        if (previewImg) {
+          previewImg.src = dataUrl;
+          previewImg.alt = altText;
         }
+        syncExternalPreviews(dataUrl, altText);
+
         if (metaEl) {
-          metaEl.textContent = 'Đã chọn: ' + file.name + ' (' + fileKb + ' KB)';
+          metaEl.textContent = 'Đã chọn: ' + file.name + ' (' + formatSize(file.size) + ')';
         }
+
+        zone.dispatchEvent(new CustomEvent('verde-sana:upload-preview', {
+          bubbles: true,
+          detail: { file: file, dataUrl: dataUrl }
+        }));
       };
       reader.readAsDataURL(file);
     }
@@ -67,7 +123,7 @@
       });
     });
 
-    ['dragleave', 'drop'].forEach(function (type) {
+    ['dragleave', 'dragend', 'drop'].forEach(function (type) {
       zone.addEventListener(type, function (event) {
         event.preventDefault();
         zone.classList.remove('is-dragover');
@@ -87,6 +143,21 @@
         handleFile(files[0]);
       }
     });
+
+    const form = input.form;
+    if (form) {
+      form.addEventListener('reset', function () {
+        window.setTimeout(function () {
+          setError('');
+          if (previewImg && initialSrc) {
+            previewImg.src = initialSrc;
+            previewImg.alt = initialAlt;
+            syncExternalPreviews(initialSrc, initialAlt);
+          }
+          if (metaEl) metaEl.textContent = initialMeta;
+        }, 0);
+      });
+    }
   }
 
   /* --- Chế độ 2: Upload danh sách nhiều ảnh kèm nút xóa ([data-upload-drop]) --- */
@@ -206,7 +277,7 @@
     if (form) {
       form.addEventListener('reset', function () {
         files = [];
-        setTimeout(function () {
+        window.setTimeout(function () {
           render();
           showDropError(drop, '');
         }, 0);
