@@ -1,18 +1,21 @@
-<!--giữ nguyên phần Sidebar + Topbar, chỉ thay đổi tiêu đề và ruột bên trong <main>-->
 <!DOCTYPE html>
 <html lang="vi">
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Quản trị — Công ty TNHH Verde Sana</title>
+  <meta name="description" content="Quản lý cấu hình thông tin công ty, logo thương hiệu và 3 Banner Carousel Trang chủ của Công ty TNHH Verde Sana.">
+  <meta name="keywords" content="quản trị Verde Sana, cấu hình website, quản lý banner carousel">
+  <title>Cấu hình & Trang chủ — Quản trị Công ty TNHH Verde Sana</title>
+  <link rel="icon" type="image/png" href="../../public/assets/images/brand/favicon.png">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;600;700&display=swap" rel="stylesheet">
-  <!-- 1. Tailadmin Free HTML CSS (đã build tĩnh) -->
+  <!-- 1. Tailadmin Free HTML CSS -->
   <link rel="stylesheet" href="../../public/assets/vendor/tailadmin/css/style.css">
-  <!-- 2. Biến màu & tùy biến thương hiệu Verde Sana -->
+  <!-- 2. Biến màu, Admin chung & CSS riêng phân hệ [R1] -->
   <link rel="stylesheet" href="../../public/assets/css/variables.css">
   <link rel="stylesheet" href="../../public/assets/css/admin-custom.css">
+  <link rel="stylesheet" href="../../public/assets/css/home-contact.css">
 </head>
 <body class="admin-body">
   <div id="adminOverlay" class="admin-overlay" aria-hidden="true"></div>
@@ -22,7 +25,7 @@
     <aside id="adminSidebar" class="admin-sidebar" aria-label="Menu quản trị">
       <div class="admin-sidebar__brand">
         <a href="dashboard.html" class="admin-sidebar__logo">
-          <img src="../../public/assets/images/logo-verdesana.svg" alt="Logo Verde Sana" width="32" height="32">
+          <img src="../../public/assets/images/brand/logo-verdesana.svg" alt="Logo Verde Sana" width="32" height="32">
           <span>Verde Sana Admin</span>
         </a>
         <button id="adminSidebarClose" class="admin-sidebar__close" type="button" aria-label="Đóng menu">×</button>
@@ -31,12 +34,12 @@
       <nav class="admin-nav">
         <p class="admin-nav__group">Tổng quan</p>
         <ul class="admin-nav__list">
-          <li><a class="admin-nav__link is-active" href="dashboard.html"><span>Bảng điều khiển</span><span class="admin-nav__tag">C3</span></a></li>
+          <li><a class="admin-nav__link" href="dashboard.html"><span>Bảng điều khiển</span><span class="admin-nav__tag">C3</span></a></li>
         </ul>
 
         <p class="admin-nav__group">Hệ thống & Liên hệ (TV1)</p>
         <ul class="admin-nav__list">
-          <li><a class="admin-nav__link" href="settings.html"><span>Cấu hình & Trang chủ</span><span class="admin-nav__tag">R1</span></a></li>
+          <li><a class="admin-nav__link is-active" href="settings.html"><span>Cấu hình & Trang chủ</span><span class="admin-nav__tag">R1</span></a></li>
           <li><a class="admin-nav__link" href="contacts.html"><span>Liên hệ khách hàng</span><span class="admin-nav__tag">R1</span></a></li>
         </ul>
 
@@ -67,7 +70,7 @@
       <header class="admin-topbar">
         <div class="admin-topbar__left">
           <button id="adminMenuToggle" class="admin-menu-toggle" type="button" aria-label="Mở menu quản trị" aria-expanded="false">☰</button>
-          <p class="admin-breadcrumb">Quản trị / <strong>Tên phân hệ hiện tại</strong></p>
+          <p class="admin-breadcrumb">Quản trị / <strong>Cấu hình & Trang chủ</strong></p>
         </div>
 
         <div class="admin-topbar__right">
@@ -85,90 +88,295 @@
         </div>
       </header>
 
-      <!-- NỘI DUNG TỪNG TRANG ADMIN (BẢNG MẪU CÓ PHÂN TRANG) -->
+      <!-- NỘI DUNG QUẢN LÝ CẤU HÌNH & BANNER -->
       <main class="admin-content">
         <div class="admin-page-head">
-          <h1 class="admin-page-title">Danh sách quản lý mẫu</h1>
-          <a href="#them-moi" class="admin-btn admin-btn--primary">+ Thêm mới</a>
+          <h1 class="admin-page-title">Quản lý nội dung Trang chủ & Cấu hình</h1>
+          <a href="#bannerFormCard" class="admin-btn admin-btn--primary">+ Thêm Banner mới</a>
         </div>
 
-        <section class="admin-card" aria-label="Bảng dữ liệu quản trị">
-          <!-- Thanh tìm kiếm & lọc -->
-          <div class="admin-toolbar">
-            <form class="admin-filter-form" action="#" method="get" data-validate="true">
-              <input class="admin-input" type="search" name="keyword" placeholder="Tìm kiếm theo từ khóa..." aria-label="Tìm kiếm theo từ khóa">
-              <select class="admin-select" name="status" aria-label="Lọc theo trạng thái">
-                <option value="">Tất cả trạng thái</option>
-                <option value="active">Đang hoạt động</option>
-                <option value="hidden">Tạm ẩn</option>
-              </select>
-              <button class="admin-btn admin-btn--primary" type="submit">Tìm kiếm</button>
-            </form>
-          </div>
+        <div class="r1-admin-stack">
+          <!-- KHỐI 1: THÔNG TIN CHUNG & LOGO CÔNG TY -->
+          <section class="admin-card" aria-label="Thông tin chung và logo công ty">
+            <div class="admin-card-head">
+              <h2 class="admin-card-head__title">Thông tin chung & Logo công ty</h2>
+            </div>
 
-          <!-- Bảng dữ liệu mẫu -->
-          <div class="admin-table-wrap">
-            <table class="admin-table">
-              <thead>
-                <tr>
-                  <th>ID</th>
-                  <th>Tên mục / Tiêu đề</th>
-                  <th>Phân loại</th>
-                  <th>Ngày cập nhật</th>
-                  <th>Trạng thái</th>
-                  <th>Thao tác</th>
-                </tr>
-              </thead>
-              <tbody>
-                <tr>
-                  <td>#001</td>
-                  <td><strong>Salad Cá Hồi Sốt Mè Rang</strong></td>
-                  <td>Salad</td>
-                  <td>25/11/2026</td>
-                  <td><span class="admin-badge admin-badge--success">Đang hiển thị</span></td>
-                  <td>
-                    <div class="admin-actions">
-                      <a href="#sua-1" class="admin-btn admin-btn--info admin-btn--sm">Sửa</a>
-                      <button type="button" class="admin-btn admin-btn--danger admin-btn--sm" data-confirm="Bạn có chắc chắn muốn xóa mục #001?">Xóa</button>
-                    </div>
-                  </td>
-                </tr>
-                <tr>
-                  <td>#002</td>
-                  <td><strong>Cold-Pressed Cần Tây Táo Xanh 500ml</strong></td>
-                  <td>Cold-Pressed Juice</td>
-                  <td>25/11/2026</td>
-                  <td><span class="admin-badge admin-badge--warning">Chờ duyệt</span></td>
-                  <td>
-                    <div class="admin-actions">
-                      <a href="#sua-2" class="admin-btn admin-btn--info admin-btn--sm">Sửa</a>
-                      <button type="button" class="admin-btn admin-btn--danger admin-btn--sm" data-confirm="Bạn có chắc chắn muốn xóa mục #002?">Xóa</button>
-                    </div>
-                  </td>
-                </tr>
-              </tbody>
-            </table>
-          </div>
+            <div class="r1-admin-form-body">
+              <form id="settingsGeneralForm" action="#" method="post" enctype="multipart/form-data" data-validate="true">
+                <div class="r1-admin-grid-2">
+                  <div class="r1-admin-field">
+                    <label class="r1-admin-label" for="companyName">Tên công ty / thương hiệu <span class="form-required">*</span></label>
+                    <input class="r1-admin-input" type="text" id="companyName" name="company_name" value="Công ty TNHH Verde Sana" required data-msg-required="Vui lòng nhập tên công ty.">
+                  </div>
 
-          <!-- Thanh phân trang chuẩn (Pagination) -->
-          <div class="admin-pagination-bar">
-            <p class="admin-pagination-info">Hiển thị 1–10 trên tổng số 42 bản ghi</p>
-            <nav aria-label="Phân trang dữ liệu">
-              <ul class="admin-pagination">
-                <li><a class="admin-pagination__link is-disabled" href="#">« Trước</a></li>
-                <li><a class="admin-pagination__link is-active" href="?page=1" aria-current="page">1</a></li>
-                <li><a class="admin-pagination__link" href="?page=2">2</a></li>
-                <li><a class="admin-pagination__link" href="?page=3">3</a></li>
-                <li><a class="admin-pagination__link" href="?page=2">Sau »</a></li>
-              </ul>
-            </nav>
-          </div>
-        </section>
+                  <div class="r1-admin-field">
+                    <label class="r1-admin-label" for="companySlogan">Slogan <span class="form-required">*</span></label>
+                    <input class="r1-admin-input" type="text" id="companySlogan" name="slogan" value="Tươi xanh mỗi ngày – Trọn vị lành mạnh" required data-msg-required="Vui lòng nhập Slogan thương hiệu.">
+                  </div>
+
+                  <div class="r1-admin-field">
+                    <label class="r1-admin-label" for="companyHotline">Hotline <span class="form-required">*</span></label>
+                    <input class="r1-admin-input" type="tel" id="companyHotline" name="hotline" value="02838689999" required data-rule="phone" data-msg-required="Vui lòng nhập số điện thoại Hotline.">
+                  </div>
+
+                  <div class="r1-admin-field">
+                    <label class="r1-admin-label" for="companyEmail">Email liên hệ <span class="form-required">*</span></label>
+                    <input class="r1-admin-input" type="email" id="companyEmail" name="email" value="lienhe@verdesana.vn" required data-msg-required="Vui lòng nhập email liên hệ.">
+                  </div>
+
+                  <div class="r1-admin-field">
+                    <label class="r1-admin-label" for="companyAddress">Địa chỉ cửa hàng <span class="form-required">*</span></label>
+                    <input class="r1-admin-input" type="text" id="companyAddress" name="address" value="268 Lý Thường Kiệt, Quận 10, TP. Hồ Chí Minh" required data-msg-required="Vui lòng nhập địa chỉ cửa hàng.">
+                  </div>
+
+                  <div class="r1-admin-field">
+                    <label class="r1-admin-label" for="companyHours">Giờ mở cửa <span class="form-required">*</span></label>
+                    <input class="r1-admin-input" type="text" id="companyHours" name="opening_hours" value="08:00 – 20:00, Thứ Hai đến Chủ Nhật" required data-msg-required="Vui lòng nhập giờ mở cửa.">
+                  </div>
+                </div>
+
+                <div class="r1-admin-field">
+                  <label class="r1-admin-label" for="companyIntro">Giới thiệu ngắn <span class="form-required">*</span></label>
+                  <textarea class="r1-admin-textarea" id="companyIntro" name="short_intro" rows="3" required minlength="20" data-msg-required="Vui lòng nhập mô tả giới thiệu ngắn.">Verde Sana mang đến các lựa chọn Salad và thức uống từ nguyên liệu tươi, với thực đơn đa dạng và khả năng tùy chọn thành phần để phù hợp sở thích của mỗi khách hàng.</textarea>
+                </div>
+
+                <div class="r1-admin-field">
+                  <label class="r1-admin-label" for="companyLogoFile">Logo công ty (Upload trực tiếp lên server)</label>
+                  <div class="r1-dropzone" data-upload-zone="true" data-max-kb="512">
+                    <input class="r1-dropzone__input" type="file" id="companyLogoFile" name="logo_file" accept="image/png,image/jpeg,image/webp,image/svg+xml">
+                    <div class="r1-dropzone__preview">
+                      <img src="../../public/assets/images/brand/logo-verdesana.png" alt="Logo hiện tại của Verde Sana" width="96" height="96" data-upload-preview="true">
+                    </div>
+                    <p class="r1-dropzone__hint">Kéo thả tệp logo vào đây hoặc bấm để chọn ảnh (PNG, SVG, JPG, WebP)</p>
+                    <p class="r1-dropzone__meta" data-upload-meta="true">Tệp hiện tại: logo-verdesana.png • Tối đa 512 KB</p>
+                    <p class="r1-dropzone__error" data-upload-error="true"></p>
+                  </div>
+                </div>
+
+                <div class="r1-admin-form-actions">
+                  <button type="submit" class="admin-btn admin-btn--primary">Lưu cấu hình website</button>
+                  <button type="reset" class="admin-btn admin-btn--info">Khôi phục mặc định</button>
+                </div>
+
+                <div id="settingsGeneralStatus" class="r1-status-box r1-status-box--success" role="status" aria-live="polite" hidden></div>
+              </form>
+            </div>
+          </section>
+
+          <!-- KHỐI 2: DANH SÁCH 3 BANNER CAROUSEL -->
+          <section class="admin-card" aria-label="Quản lý danh sách Banner Carousel">
+            <div class="admin-card-head">
+              <h2 class="admin-card-head__title">Quản lý Banner Carousel (3 Banner)</h2>
+              <span class="admin-badge admin-badge--success">Đang hiển thị: 3/3</span>
+            </div>
+
+            <div class="admin-table-wrap">
+              <table class="admin-table">
+                <thead>
+                  <tr>
+                    <th>Thứ tự</th>
+                    <th>Hình ảnh</th>
+                    <th>Tiêu đề Banner</th>
+                    <th>Mô tả ngắn</th>
+                    <th>Nút bấm (CTA)</th>
+                    <th>Trạng thái</th>
+                    <th>Thao tác</th>
+                  </tr>
+                </thead>
+                <tbody id="bannerTableBody">
+                  <tr>
+                    <td><strong>1</strong></td>
+                    <td><img class="r1-banner-thumb" src="../../public/assets/images/banners/hero-01-tuoi-ngon.jpg" alt="Ảnh Banner 1 Tươi ngon trong từng lựa chọn" width="96" height="54" loading="lazy"></td>
+                    <td><strong>Tươi ngon trong từng lựa chọn</strong></td>
+                    <td>Khám phá những tô Salad đầy màu sắc và thức uống được chuẩn bị từ các nguyên liệu đa dạng.</td>
+                    <td>Khám phá thực đơn</td>
+                    <td><span class="admin-badge admin-badge--success">Hiển thị</span></td>
+                    <td>
+                      <div class="admin-actions">
+                        <button type="button" class="admin-btn admin-btn--info admin-btn--sm" data-edit-banner="true" data-order="1" data-title="Tươi ngon trong từng lựa chọn" data-desc="Khám phá những tô Salad đầy màu sắc và thức uống được chuẩn bị từ các nguyên liệu đa dạng, phù hợp với nhịp sống năng động." data-cta="Khám phá thực đơn" data-url="/san-pham" data-status="visible" data-img="../../public/assets/images/banners/hero-01-tuoi-ngon.jpg">Sửa</button>
+                        <button type="button" class="admin-btn admin-btn--danger admin-btn--sm" data-delete-banner="true" data-confirm="Bạn có chắc chắn muốn xóa Banner số 1?">Xóa</button>
+                      </div>
+                    </td>
+                  </tr>
+                  <tr>
+                    <td><strong>2</strong></td>
+                    <td><img class="r1-banner-thumb" src="../../public/assets/images/banners/hero-02-tu-tron-salad.jpg" alt="Ảnh Banner 2 Tạo nên tô Salad của riêng bạn" width="96" height="54" loading="lazy"></td>
+                    <td><strong>Tạo nên tô Salad của riêng bạn</strong></td>
+                    <td>Tự chọn nền rau, protein, topping và Sauce để kết hợp thành món ăn theo sở thích.</td>
+                    <td>Tự trộn Salad ngay</td>
+                    <td><span class="admin-badge admin-badge--success">Hiển thị</span></td>
+                    <td>
+                      <div class="admin-actions">
+                        <button type="button" class="admin-btn admin-btn--info admin-btn--sm" data-edit-banner="true" data-order="2" data-title="Tạo nên tô Salad của riêng bạn" data-desc="Tự chọn nền rau, protein, topping và Sauce để kết hợp thành món ăn theo sở thích." data-cta="Tự trộn Salad ngay" data-url="/tu-tron-salad" data-status="visible" data-img="../../public/assets/images/banners/hero-02-tu-tron-salad.jpg">Sửa</button>
+                        <button type="button" class="admin-btn admin-btn--danger admin-btn--sm" data-delete-banner="true" data-confirm="Bạn có chắc chắn muốn xóa Banner số 2?">Xóa</button>
+                      </div>
+                    </td>
+                  </tr>
+                  <tr>
+                    <td><strong>3</strong></td>
+                    <td><img class="r1-banner-thumb" src="../../public/assets/images/banners/hero-03-lua-chon-xanh.jpg" alt="Ảnh Banner 3 Thêm lựa chọn xanh cho mỗi ngày" width="96" height="54" loading="lazy"></td>
+                    <td><strong>Thêm lựa chọn xanh cho mỗi ngày</strong></td>
+                    <td>Salad, nước ép lạnh và Smoothie – nhiều lựa chọn để bạn làm mới thực đơn hàng ngày.</td>
+                    <td>Xem sản phẩm</td>
+                    <td><span class="admin-badge admin-badge--success">Hiển thị</span></td>
+                    <td>
+                      <div class="admin-actions">
+                        <button type="button" class="admin-btn admin-btn--info admin-btn--sm" data-edit-banner="true" data-order="3" data-title="Thêm lựa chọn xanh cho mỗi ngày" data-desc="Salad, nước ép lạnh và Smoothie – nhiều lựa chọn để bạn làm mới thực đơn hàng ngày." data-cta="Xem sản phẩm" data-url="/san-pham" data-status="visible" data-img="../../public/assets/images/banners/hero-03-lua-chon-xanh.jpg">Sửa</button>
+                        <button type="button" class="admin-btn admin-btn--danger admin-btn--sm" data-delete-banner="true" data-confirm="Bạn có chắc chắn muốn xóa Banner số 3?">Xóa</button>
+                      </div>
+                    </td>
+                  </tr>
+                </tbody>
+              </table>
+            </div>
+          </section>
+
+          <!-- KHỐI 3: FORM THÊM / SỬA BANNER CAROUSEL -->
+          <section id="bannerFormCard" class="admin-card" aria-label="Biểu mẫu thêm hoặc sửa Banner Carousel">
+            <div class="admin-card-head">
+              <h2 id="bannerFormHeading" class="admin-card-head__title">Thêm / Chỉnh sửa Banner Carousel</h2>
+            </div>
+
+            <div class="r1-admin-form-body">
+              <form id="bannerForm" action="#" method="post" enctype="multipart/form-data" data-validate="true">
+                <div class="r1-admin-grid-2">
+                  <div class="r1-admin-field">
+                    <label class="r1-admin-label" for="bannerTitle">Tiêu đề Banner <span class="form-required">*</span></label>
+                    <input class="r1-admin-input" type="text" id="bannerTitle" name="banner_title" placeholder="Nhập tiêu đề chính" required data-msg-required="Vui lòng nhập tiêu đề Banner.">
+                  </div>
+
+                  <div class="r1-admin-field">
+                    <label class="r1-admin-label" for="bannerCta">Chữ trên nút (CTA) <span class="form-required">*</span></label>
+                    <input class="r1-admin-input" type="text" id="bannerCta" name="banner_cta" placeholder="Nhập nhãn nút bấm" required data-msg-required="Vui lòng nhập chữ hiển thị trên nút bấm.">
+                  </div>
+
+                  <div class="r1-admin-field">
+                    <label class="r1-admin-label" for="bannerUrl">Đường dẫn liên kết <span class="form-required">*</span></label>
+                    <input class="r1-admin-input" type="text" id="bannerUrl" name="banner_url" placeholder="Nhập URL đích (vd: /san-pham)" required data-msg-required="Vui lòng nhập đường dẫn liên kết.">
+                  </div>
+
+                  <div class="r1-admin-grid-2">
+                    <div class="r1-admin-field">
+                      <label class="r1-admin-label" for="bannerOrder">Thứ tự hiển thị <span class="form-required">*</span></label>
+                      <input class="r1-admin-input" type="number" id="bannerOrder" name="display_order" min="1" max="10" value="1" required data-msg-required="Vui lòng nhập thứ tự hiển thị.">
+                    </div>
+
+                    <div class="r1-admin-field">
+                      <label class="r1-admin-label" for="bannerStatus">Trạng thái</label>
+                      <select class="r1-admin-select" id="bannerStatus" name="banner_status">
+                        <option value="visible">Hiển thị</option>
+                        <option value="hidden">Tạm ẩn</option>
+                      </select>
+                    </div>
+                  </div>
+                </div>
+
+                <div class="r1-admin-field">
+                  <label class="r1-admin-label" for="bannerDesc">Mô tả ngắn <span class="form-required">*</span></label>
+                  <textarea class="r1-admin-textarea" id="bannerDesc" name="banner_desc" rows="2" placeholder="Nhập mô tả ngắn hiển thị trên slider" required data-msg-required="Vui lòng nhập mô tả ngắn cho Banner."></textarea>
+                </div>
+
+                <div class="r1-admin-field">
+                  <label class="r1-admin-label" for="bannerImageFile">Hình ảnh Banner (Upload trực tiếp lên server dưới 220 KB khuyến nghị)</label>
+                  <div class="r1-dropzone" data-upload-zone="true" data-max-kb="1024">
+                    <input class="r1-dropzone__input" type="file" id="bannerImageFile" name="banner_image" accept="image/jpeg,image/png,image/webp">
+                    <div class="r1-dropzone__preview">
+                      <img id="bannerPreviewImg" src="../../public/assets/images/banners/hero-01-tuoi-ngon.jpg" alt="Xem trước ảnh Banner Carousel" width="220" height="110" data-upload-preview="true">
+                    </div>
+                    <p class="r1-dropzone__hint">Kéo thả ảnh Banner vào đây hoặc bấm để chọn tệp (JPG, PNG, WebP)</p>
+                    <p class="r1-dropzone__meta" data-upload-meta="true">Tỷ lệ đề xuất: 16:7 • Dung lượng khuyến nghị dưới 220 KB</p>
+                    <p class="r1-dropzone__error" data-upload-error="true"></p>
+                  </div>
+                </div>
+
+                <div class="r1-admin-form-actions">
+                  <button type="submit" class="admin-btn admin-btn--primary">Lưu Banner</button>
+                  <button id="bannerResetBtn" type="reset" class="admin-btn admin-btn--info">Làm mới biểu mẫu</button>
+                </div>
+
+                <div id="bannerFormStatus" class="r1-status-box r1-status-box--success" role="status" aria-live="polite" hidden></div>
+              </form>
+            </div>
+          </section>
+        </div>
       </main>
     </div>
   </div>
 
+  <!-- JS dùng chung & upload-preview.js -->
   <script src="../../public/assets/js/admin.js"></script>
   <script src="../../public/assets/js/validator.js"></script>
+  <script src="../../public/assets/js/upload-preview.js"></script>
+  <script>
+    (function () {
+      'use strict';
+
+      document.addEventListener('DOMContentLoaded', function () {
+        const generalForm = document.getElementById('settingsGeneralForm');
+        const generalStatus = document.getElementById('settingsGeneralStatus');
+        const bannerForm = document.getElementById('bannerForm');
+        const bannerStatus = document.getElementById('bannerFormStatus');
+        const bannerHeading = document.getElementById('bannerFormHeading');
+        const bannerPreview = document.getElementById('bannerPreviewImg');
+
+        if (generalForm && generalStatus) {
+          generalForm.addEventListener('submit', function (event) {
+            if (event.defaultPrevented) return;
+            event.preventDefault();
+            generalStatus.textContent = 'Cấu hình website đã được cập nhật.';
+            generalStatus.hidden = false;
+          });
+        }
+
+        if (bannerForm && bannerStatus) {
+          bannerForm.addEventListener('submit', function (event) {
+            if (event.defaultPrevented) return;
+            event.preventDefault();
+            bannerStatus.textContent = 'Banner đã được lưu thành công.';
+            bannerStatus.hidden = false;
+          });
+        }
+
+        // Nạp dữ liệu Banner vào form khi bấm nút "Sửa"
+        document.querySelectorAll('[data-edit-banner]').forEach(function (btn) {
+          btn.addEventListener('click', function () {
+            document.getElementById('bannerOrder').value = btn.getAttribute('data-order') || '1';
+            document.getElementById('bannerTitle').value = btn.getAttribute('data-title') || '';
+            document.getElementById('bannerDesc').value = btn.getAttribute('data-desc') || '';
+            document.getElementById('bannerCta').value = btn.getAttribute('data-cta') || '';
+            document.getElementById('bannerUrl').value = btn.getAttribute('data-url') || '';
+            document.getElementById('bannerStatus').value = btn.getAttribute('data-status') || 'visible';
+            if (bannerPreview && btn.getAttribute('data-img')) {
+              bannerPreview.src = btn.getAttribute('data-img');
+            }
+            if (bannerHeading) {
+              bannerHeading.textContent = 'Chỉnh sửa Banner số ' + (btn.getAttribute('data-order') || '');
+            }
+            if (bannerStatus) bannerStatus.hidden = true;
+            const formCard = document.getElementById('bannerFormCard');
+            if (formCard) formCard.scrollIntoView({ behavior: 'smooth', block: 'start' });
+          });
+        });
+
+        const resetBtn = document.getElementById('bannerResetBtn');
+        if (resetBtn && bannerHeading) {
+          resetBtn.addEventListener('click', function () {
+            bannerHeading.textContent = 'Thêm / Chỉnh sửa Banner Carousel';
+            if (bannerStatus) bannerStatus.hidden = true;
+          });
+        }
+
+        // Xóa dòng Banner sau khi admin.js xác nhận (GĐ1)
+        document.querySelectorAll('[data-delete-banner]').forEach(function (btn) {
+          btn.addEventListener('click', function (event) {
+            if (event.defaultPrevented) return;
+            const row = btn.closest('tr');
+            if (row) row.remove();
+          });
+        });
+      });
+    })();
+  </script>
 </body>
 </html>
