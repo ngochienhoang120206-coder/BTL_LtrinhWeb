@@ -1,18 +1,21 @@
-<!--giữ nguyên phần Sidebar + Topbar, chỉ thay đổi tiêu đề và ruột bên trong <main>-->
 <!DOCTYPE html>
 <html lang="vi">
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Quản trị — Công ty TNHH Verde Sana</title>
+  <meta name="description" content="Quản lý và kiểm duyệt bình luận bài viết, đánh giá sao sản phẩm của thành viên tại Công ty TNHH Verde Sana.">
+  <meta name="keywords" content="quản trị Verde Sana, kiểm duyệt bình luận, đánh giá sản phẩm">
+  <title>Bình luận & Đánh giá — Verde Sana Admin</title>
+  <link rel="icon" type="image/png" href="../../public/assets/images/brand/favicon.png">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;600;700&display=swap" rel="stylesheet">
-  <!-- 1. Tailadmin Free HTML CSS (đã build tĩnh) -->
+  <!-- 1. Tailadmin Free HTML CSS -->
   <link rel="stylesheet" href="../../public/assets/vendor/tailadmin/css/style.css">
-  <!-- 2. Biến màu & tùy biến thương hiệu Verde Sana -->
+  <!-- 2. Biến màu, Admin chung & CSS riêng phân hệ [R4] -->
   <link rel="stylesheet" href="../../public/assets/css/variables.css">
   <link rel="stylesheet" href="../../public/assets/css/admin-custom.css">
+  <link rel="stylesheet" href="../../public/assets/css/comments.css">
 </head>
 <body class="admin-body">
   <div id="adminOverlay" class="admin-overlay" aria-hidden="true"></div>
@@ -22,16 +25,16 @@
     <aside id="adminSidebar" class="admin-sidebar" aria-label="Menu quản trị">
       <div class="admin-sidebar__brand">
         <a href="dashboard.html" class="admin-sidebar__logo">
-          <img src="../../public/assets/images/logo-verdesana.svg" alt="Logo Verde Sana" width="32" height="32">
+          <img src="../../public/assets/images/brand/logo-verdesana.svg" alt="Logo Verde Sana" width="32" height="32">
           <span>Verde Sana Admin</span>
         </a>
         <button id="adminSidebarClose" class="admin-sidebar__close" type="button" aria-label="Đóng menu">×</button>
       </div>
 
-      <nav class="admin-nav">
+      <nav class="admin-nav" aria-label="Điều hướng quản trị">
         <p class="admin-nav__group">Tổng quan</p>
         <ul class="admin-nav__list">
-          <li><a class="admin-nav__link is-active" href="dashboard.html"><span>Bảng điều khiển</span><span class="admin-nav__tag">C3</span></a></li>
+          <li><a class="admin-nav__link" href="dashboard.html"><span>Bảng điều khiển</span><span class="admin-nav__tag">C3</span></a></li>
         </ul>
 
         <p class="admin-nav__group">Hệ thống & Liên hệ (TV1)</p>
@@ -56,7 +59,7 @@
         <p class="admin-nav__group">Tin tức & Cộng đồng (TV4)</p>
         <ul class="admin-nav__list">
           <li><a class="admin-nav__link" href="news.html"><span>Tin tức & SEO</span><span class="admin-nav__tag">R4</span></a></li>
-          <li><a class="admin-nav__link" href="comments.html"><span>Bình luận & Đánh giá</span><span class="admin-nav__tag">R4</span></a></li>
+          <li><a class="admin-nav__link is-active" href="comments.html" aria-current="page"><span>Bình luận & Đánh giá</span><span class="admin-nav__tag">R4</span></a></li>
         </ul>
       </nav>
     </aside>
@@ -67,11 +70,11 @@
       <header class="admin-topbar">
         <div class="admin-topbar__left">
           <button id="adminMenuToggle" class="admin-menu-toggle" type="button" aria-label="Mở menu quản trị" aria-expanded="false">☰</button>
-          <p class="admin-breadcrumb">Quản trị / <strong>Tên phân hệ hiện tại</strong></p>
+          <p class="admin-breadcrumb">Quản trị / <strong>Bình luận & Đánh giá</strong></p>
         </div>
 
         <div class="admin-topbar__right">
-          <a href="../client/index.html" class="admin-btn admin-btn--info admin-btn--sm">Xem trang khách</a>
+          <a href="../client/news-detail.html" class="admin-btn admin-btn--info admin-btn--sm">Xem trang khách</a>
           <div class="admin-user-menu">
             <button id="adminUserTrigger" class="admin-user-trigger" type="button" aria-expanded="false">
               <span class="admin-user-avatar">AD</span>
@@ -85,90 +88,72 @@
         </div>
       </header>
 
-      <!-- NỘI DUNG TỪNG TRANG ADMIN (BẢNG MẪU CÓ PHÂN TRANG) -->
+      <!-- NỘI DUNG KIỂM DUYỆT BÌNH LUẬN & ĐÁNH GIÁ -->
       <main class="admin-content">
         <div class="admin-page-head">
-          <h1 class="admin-page-title">Danh sách quản lý mẫu</h1>
-          <a href="#them-moi" class="admin-btn admin-btn--primary">+ Thêm mới</a>
+          <h1 class="admin-page-title">Bình luận & Đánh giá</h1>
         </div>
 
-        <section class="admin-card" aria-label="Bảng dữ liệu quản trị">
-          <!-- Thanh tìm kiếm & lọc -->
+        <p id="adminCmtNotice" class="admin-cmt-notice" role="status" aria-live="polite" hidden></p>
+
+        <div class="admin-cmt-tabs" role="tablist" aria-label="Phân loại nội dung kiểm duyệt">
+          <button type="button" class="admin-cmt-tab is-active" role="tab" aria-selected="true" data-cmt-tab="all">
+            Tất cả <span id="countTabAll" class="admin-cmt-tab__badge">8</span>
+          </button>
+          <button type="button" class="admin-cmt-tab" role="tab" aria-selected="false" data-cmt-tab="review">
+            Đánh giá sản phẩm <span id="countTabReview" class="admin-cmt-tab__badge">4</span>
+          </button>
+          <button type="button" class="admin-cmt-tab" role="tab" aria-selected="false" data-cmt-tab="article">
+            Bình luận bài viết <span id="countTabArticle" class="admin-cmt-tab__badge">4</span>
+          </button>
+        </div>
+
+        <section class="admin-card" aria-labelledby="cmtTableTitle">
+          <div class="admin-card-head">
+            <h2 id="cmtTableTitle" class="admin-card-head__title">Danh sách kiểm duyệt</h2>
+          </div>
+
           <div class="admin-toolbar">
-            <form class="admin-filter-form" action="#" method="get" data-validate="true">
-              <input class="admin-input" type="search" name="keyword" placeholder="Tìm kiếm theo từ khóa..." aria-label="Tìm kiếm theo từ khóa">
-              <select class="admin-select" name="status" aria-label="Lọc theo trạng thái">
+            <form id="adminCmtFilterForm" class="admin-filter-form" action="#" method="get">
+              <input id="adminCmtSearch" class="admin-input" type="search" placeholder="Tìm người gửi, sản phẩm, nội dung..." aria-label="Tìm người gửi hoặc nội dung">
+              <select id="adminCmtStatusFilter" class="admin-select" aria-label="Lọc theo trạng thái kiểm duyệt">
                 <option value="">Tất cả trạng thái</option>
-                <option value="active">Đang hoạt động</option>
-                <option value="hidden">Tạm ẩn</option>
+                <option value="pending">Chờ duyệt</option>
+                <option value="approved">Hiển thị</option>
+                <option value="hidden">Đã ẩn</option>
               </select>
               <button class="admin-btn admin-btn--primary" type="submit">Tìm kiếm</button>
+              <button id="adminCmtResetBtn" class="admin-btn admin-btn--info" type="button">Đặt lại</button>
             </form>
           </div>
 
-          <!-- Bảng dữ liệu mẫu -->
           <div class="admin-table-wrap">
             <table class="admin-table">
               <thead>
                 <tr>
-                  <th>ID</th>
-                  <th>Tên mục / Tiêu đề</th>
-                  <th>Phân loại</th>
-                  <th>Ngày cập nhật</th>
-                  <th>Trạng thái</th>
-                  <th>Thao tác</th>
+                  <th scope="col">Người gửi</th>
+                  <th scope="col">Bài viết / Sản phẩm</th>
+                  <th scope="col">Nội dung</th>
+                  <th scope="col">Trạng thái</th>
+                  <th scope="col">Thao tác</th>
                 </tr>
               </thead>
-              <tbody>
-                <tr>
-                  <td>#001</td>
-                  <td><strong>Salad Cá Hồi Sốt Mè Rang</strong></td>
-                  <td>Salad</td>
-                  <td>25/11/2026</td>
-                  <td><span class="admin-badge admin-badge--success">Đang hiển thị</span></td>
-                  <td>
-                    <div class="admin-actions">
-                      <a href="#sua-1" class="admin-btn admin-btn--info admin-btn--sm">Sửa</a>
-                      <button type="button" class="admin-btn admin-btn--danger admin-btn--sm" data-confirm="Bạn có chắc chắn muốn xóa mục #001?">Xóa</button>
-                    </div>
-                  </td>
-                </tr>
-                <tr>
-                  <td>#002</td>
-                  <td><strong>Cold-Pressed Cần Tây Táo Xanh 500ml</strong></td>
-                  <td>Cold-Pressed Juice</td>
-                  <td>25/11/2026</td>
-                  <td><span class="admin-badge admin-badge--warning">Chờ duyệt</span></td>
-                  <td>
-                    <div class="admin-actions">
-                      <a href="#sua-2" class="admin-btn admin-btn--info admin-btn--sm">Sửa</a>
-                      <button type="button" class="admin-btn admin-btn--danger admin-btn--sm" data-confirm="Bạn có chắc chắn muốn xóa mục #002?">Xóa</button>
-                    </div>
-                  </td>
-                </tr>
-              </tbody>
+              <tbody id="adminCommentsBody"></tbody>
             </table>
           </div>
 
-          <!-- Thanh phân trang chuẩn (Pagination) -->
           <div class="admin-pagination-bar">
-            <p class="admin-pagination-info">Hiển thị 1–10 trên tổng số 42 bản ghi</p>
-            <nav aria-label="Phân trang dữ liệu">
-              <ul class="admin-pagination">
-                <li><a class="admin-pagination__link is-disabled" href="#">« Trước</a></li>
-                <li><a class="admin-pagination__link is-active" href="?page=1" aria-current="page">1</a></li>
-                <li><a class="admin-pagination__link" href="?page=2">2</a></li>
-                <li><a class="admin-pagination__link" href="?page=3">3</a></li>
-                <li><a class="admin-pagination__link" href="?page=2">Sau »</a></li>
-              </ul>
-            </nav>
+            <p id="adminCmtPageInfo" class="admin-pagination-info">Hiển thị 1–4 trên 8 mục</p>
+            <nav id="adminCmtPagination" aria-label="Phân trang kiểm duyệt"></nav>
           </div>
         </section>
       </main>
     </div>
   </div>
 
+  <!-- JS dùng chung & comments.js -->
   <script src="../../public/assets/js/admin.js"></script>
   <script src="../../public/assets/js/validator.js"></script>
+  <script src="../../public/assets/js/comments.js"></script>
 </body>
 </html>

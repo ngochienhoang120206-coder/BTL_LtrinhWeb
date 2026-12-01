@@ -1,29 +1,29 @@
-<!--Chỉ cần giữ nguyên <header> và <footer>, chuyển class is-active sang đúng mục menu của trang đó và viết nội dung riêng trong <main>-->
 <!DOCTYPE html>
 <html lang="vi">
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <meta name="description" content="Công ty TNHH Verde Sana — Build-Your-Own Salad kết hợp Sauce tự chọn, Cold-Pressed Juice, Smoothie và Detox nguyên chất.">
-  <meta name="keywords" content="Verde Sana, salad tự trộn, nước ép lạnh, cold-pressed juice, smoothie, detox">
-  <title>Tên trang — Công ty TNHH Verde Sana</title>
+  <meta name="description" content="Tin tức & Kiến thức dinh dưỡng Verde Sana: gợi ý phối hợp Salad, Cold-Pressed Juice, lựa chọn Sauce và ưu đãi thực đơn lành mạnh.">
+  <meta name="keywords" content="tin tức Verde Sana, kiến thức dinh dưỡng, eat clean, cold-pressed juice, công thức detox">
+  <title>Tin tức & Kiến thức dinh dưỡng — Công ty TNHH Verde Sana</title>
+  <link rel="icon" type="image/png" href="../../public/assets/images/brand/favicon.png">
 
   <!-- Google Fonts chuẩn Tiếng Việt: Lora (Tiêu đề) & Be Vietnam Pro (Nội dung) -->
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;600;700&family=Lora:wght@600;700&display=swap" rel="stylesheet">
 
-  <!-- CSS dùng chung từ public/assets/ -->
+  <!-- CSS dùng chung & CSS riêng phân hệ [R4] -->
   <link rel="stylesheet" href="../../public/assets/css/variables.css">
   <link rel="stylesheet" href="../../public/assets/css/client.css">
-  <!-- Thêm CSS riêng của từng trang bên dưới dòng này nếu cần -->
+  <link rel="stylesheet" href="../../public/assets/css/news.css">
 </head>
 <body>
   <!-- ==================== THANH THÔNG TIN NHANH ==================== -->
   <div class="top-bar">
     <div class="container top-bar__inner">
-      <span>Tươi mới mỗi ngày — Giao lạnh nội thành trong 45 phút</span>
-      <span>Hotline: <a href="tel:02838689999">028 3868 9999</a> | Giờ mở cửa: 07:00 – 21:00</span>
+      <span>Tươi xanh mỗi ngày – Trọn vị lành mạnh</span>
+      <span>Hotline: <a href="tel:02838689999">028 3868 9999</a> | Giờ mở cửa: 08:00 – 20:00 (Thứ Hai – Chủ Nhật)</span>
     </div>
   </div>
 
@@ -31,7 +31,7 @@
   <header id="siteHeader" class="site-header">
     <div class="container header-inner">
       <a href="index.html" class="brand">
-        <img src="../../public/assets/images/logo-verdesana.svg" alt="Logo Công ty TNHH Verde Sana" width="42" height="42">
+        <img src="../../public/assets/images/brand/logo-verdesana.png" alt="Logo Công ty TNHH Verde Sana" width="42" height="42">
         <span class="brand__text">
           <span class="brand__name">Verde Sana</span>
           <span class="brand__tagline">FRESH SALAD & COLD-PRESSED</span>
@@ -40,11 +40,11 @@
 
       <nav id="mainNav" class="main-nav" aria-label="Điều hướng chính">
         <ul class="main-nav__list">
-          <li><a class="main-nav__link is-active" href="index.html">Trang chủ</a></li>
+          <li><a class="main-nav__link" href="index.html">Trang chủ</a></li>
           <li><a class="main-nav__link" href="about.html">Giới thiệu</a></li>
           <li><a class="main-nav__link" href="products.html">Thực đơn</a></li>
           <li><a class="main-nav__link main-nav__link--accent" href="salad-builder.html">Tự trộn Salad & Bảng giá</a></li>
-          <li><a class="main-nav__link" href="news.html">Tin tức</a></li>
+          <li><a class="main-nav__link is-active" href="news.html" aria-current="page">Tin tức</a></li>
           <li><a class="main-nav__link" href="faq.html">Hỏi/đáp</a></li>
           <li><a class="main-nav__link" href="contact.html">Liên hệ</a></li>
         </ul>
@@ -62,12 +62,153 @@
     </div>
   </header>
 
-  <!-- ==================== NỘI DUNG RIÊNG CỦA TỪNG TRANG ==================== -->
+  <!-- ==================== NỘI DUNG TRANG TIN TỨC ==================== -->
   <main class="site-main">
-    <div class="container" style="padding-top: 40px; padding-bottom: 40px;">
-      <!-- Thành viên viết toàn bộ nội dung trang của mình tại đây -->
-      <h1>Tiêu đề trang mẫu</h1>
-      <p>Thay thế vùng này bằng nội dung HTML5 chuẩn W3C của trang tương ứng.</p>
+    <div class="container news-container">
+      <nav class="news-breadcrumb" aria-label="Đường dẫn">
+        <a href="index.html">Trang chủ</a>
+        <span aria-hidden="true">/</span>
+        <span aria-current="page">Tin tức</span>
+      </nav>
+
+      <div class="news-hero">
+        <span class="news-eyebrow">Kiến thức dinh dưỡng & Sống xanh</span>
+        <h1>Tin tức & Cẩm nang ẩm thực lành mạnh</h1>
+        <p class="news-hero__desc">Khám phá các bài viết về nguyên liệu, cách kết hợp Salad, thức uống ép lạnh Cold-Pressed Juice và những gợi ý hữu ích để làm mới thực đơn hàng ngày.</p>
+      </div>
+
+      <!-- Thanh tìm kiếm & bộ lọc chuyên mục -->
+      <div class="news-toolbar">
+        <form id="newsFilterForm" class="news-filter-form" action="#" method="get">
+          <div class="news-filter-field">
+            <label for="newsSearchInput">Tìm kiếm bài viết</label>
+            <input id="newsSearchInput" class="news-input" type="search" name="keyword" placeholder="Tìm bài viết...">
+          </div>
+          <div class="news-filter-field">
+            <label for="newsCategorySelect">Chuyên mục</label>
+            <select id="newsCategorySelect" class="news-select" name="category">
+              <option value="">Tất cả chuyên mục</option>
+              <option value="Eat Clean">Eat Clean</option>
+              <option value="Công thức Detox">Công thức Detox</option>
+              <option value="Tin khuyến mãi">Tin khuyến mãi</option>
+            </select>
+          </div>
+          <button type="submit" class="btn btn--primary">Tìm kiếm</button>
+          <button id="newsFilterReset" type="button" class="btn btn--outline">Đặt lại</button>
+        </form>
+        <p id="newsResultCount" class="news-result-count" aria-live="polite">Hiển thị 5 bài viết</p>
+      </div>
+
+      <!-- Thẻ bài viết nổi bật -->
+      <article id="newsFeaturedCard" class="news-featured">
+        <a class="news-featured__thumb" href="news-detail.html?slug=5-goi-y-lam-moi-bua-an-salad">
+          <img src="../../public/assets/images/news/news-01-lam-moi-bua-an-salad.jpg" alt="5 gợi ý để làm mới bữa ăn với Salad tại Verde Sana" width="720" height="450">
+        </a>
+        <div class="news-featured__body">
+          <div class="news-featured__badges">
+            <span class="news-featured__tag">Bài viết nổi bật</span>
+            <span class="news-cat-badge">Eat Clean</span>
+          </div>
+          <h2 class="news-featured__title">
+            <a href="news-detail.html?slug=5-goi-y-lam-moi-bua-an-salad">5 gợi ý để làm mới bữa ăn với Salad</a>
+          </h2>
+          <p class="news-featured__excerpt">Từ việc chọn nền rau đến kết hợp topping và Sauce, hãy khám phá những cách tạo nên tô Salad đa dạng, cân bằng dinh dưỡng cho nhịp sống bận rộn.</p>
+          <div class="news-featured__meta">
+            <span>Tác giả: Verde Sana</span>
+            <span>•</span>
+            <time datetime="2026-11-20">20/11/2026</time>
+          </div>
+          <a href="news-detail.html?slug=5-goi-y-lam-moi-bua-an-salad" class="btn btn--primary">Đọc bài viết</a>
+        </div>
+      </article>
+
+      <!-- Danh sách 5 bài viết mẫu -->
+      <section aria-labelledby="newsListHeading">
+        <h2 id="newsListHeading" class="news-section-heading">Tất cả bài viết</h2>
+
+        <div id="newsGrid" class="news-grid">
+          <article class="news-item" data-news-item="true" data-category="Eat Clean" data-title="5 gợi ý để làm mới bữa ăn với Salad" data-summary="Từ việc chọn nền rau đến kết hợp topping, hãy khám phá một số cách tạo nên tô Salad đa dạng.">
+            <a class="news-item__thumb" href="news-detail.html?slug=5-goi-y-lam-moi-bua-an-salad">
+              <img src="../../public/assets/images/news/news-01-lam-moi-bua-an-salad.jpg" alt="5 gợi ý để làm mới bữa ăn với Salad" width="600" height="375" loading="lazy">
+            </a>
+            <div class="news-item__body">
+              <div class="news-item__meta">
+                <span class="news-cat-badge">Eat Clean</span>
+                <time datetime="2026-11-20">20/11/2026</time>
+              </div>
+              <h3 class="news-item__title"><a href="news-detail.html?slug=5-goi-y-lam-moi-bua-an-salad">5 gợi ý để làm mới bữa ăn với Salad</a></h3>
+              <p class="news-item__desc">Từ việc chọn nền rau đến kết hợp topping, hãy khám phá một số cách tạo nên tô Salad đa dạng.</p>
+              <a class="news-item__link" href="news-detail.html?slug=5-goi-y-lam-moi-bua-an-salad">Đọc tiếp →</a>
+            </div>
+          </article>
+
+          <article class="news-item" data-news-item="true" data-category="Công thức Detox" data-title="Cold-Pressed Juice khác gì các loại nước ép khác?" data-summary="Tìm hiểu khái niệm Cold-Pressed và những thông tin nên xem khi chọn nước ép.">
+            <a class="news-item__thumb" href="news-detail.html?slug=cold-pressed-juice-khac-gi-nuoc-ep-khac">
+              <img src="../../public/assets/images/news/news-02-cold-pressed-juice.jpg" alt="Cold-Pressed Juice khác gì các loại nước ép khác?" width="600" height="375" loading="lazy">
+            </a>
+            <div class="news-item__body">
+              <div class="news-item__meta">
+                <span class="news-cat-badge">Công thức Detox</span>
+                <time datetime="2026-11-22">22/11/2026</time>
+              </div>
+              <h3 class="news-item__title"><a href="news-detail.html?slug=cold-pressed-juice-khac-gi-nuoc-ep-khac">Cold-Pressed Juice khác gì các loại nước ép khác?</a></h3>
+              <p class="news-item__desc">Tìm hiểu khái niệm Cold-Pressed và những thông tin nên xem khi chọn nước ép.</p>
+              <a class="news-item__link" href="news-detail.html?slug=cold-pressed-juice-khac-gi-nuoc-ep-khac">Đọc tiếp →</a>
+            </div>
+          </article>
+
+          <article class="news-item" data-news-item="true" data-category="Eat Clean" data-title="Chọn nguyên liệu cho một tô Salad đa dạng" data-summary="Gợi ý kết hợp các nhóm thành phần để tạo ra nhiều lựa chọn Salad.">
+            <a class="news-item__thumb" href="news-detail.html?slug=chon-nguyen-lieu-cho-to-salad-da-dang">
+              <img src="../../public/assets/images/news/news-03-chon-nguyen-lieu-salad.jpg" alt="Chọn nguyên liệu cho một tô Salad đa dạng" width="600" height="375" loading="lazy">
+            </a>
+            <div class="news-item__body">
+              <div class="news-item__meta">
+                <span class="news-cat-badge">Eat Clean</span>
+                <time datetime="2026-11-24">24/11/2026</time>
+              </div>
+              <h3 class="news-item__title"><a href="news-detail.html?slug=chon-nguyen-lieu-cho-to-salad-da-dang">Chọn nguyên liệu cho một tô Salad đa dạng</a></h3>
+              <p class="news-item__desc">Gợi ý kết hợp các nhóm thành phần để tạo ra nhiều lựa chọn Salad.</p>
+              <a class="news-item__link" href="news-detail.html?slug=chon-nguyen-lieu-cho-to-salad-da-dang">Đọc tiếp →</a>
+            </div>
+          </article>
+
+          <article class="news-item" data-news-item="true" data-category="Eat Clean" data-title="Gợi ý lựa chọn Sauce cho Salad" data-summary="Tìm hiểu một số Sauce phổ biến và cách chọn theo khẩu vị.">
+            <a class="news-item__thumb" href="news-detail.html?slug=goi-y-lua-chon-sauce-cho-salad">
+              <img src="../../public/assets/images/news/news-04-chon-sauce-cho-salad.jpg" alt="Gợi ý lựa chọn Sauce cho Salad" width="600" height="375" loading="lazy">
+            </a>
+            <div class="news-item__body">
+              <div class="news-item__meta">
+                <span class="news-cat-badge">Eat Clean</span>
+                <time datetime="2026-11-26">26/11/2026</time>
+              </div>
+              <h3 class="news-item__title"><a href="news-detail.html?slug=goi-y-lua-chon-sauce-cho-salad">Gợi ý lựa chọn Sauce cho Salad</a></h3>
+              <p class="news-item__desc">Tìm hiểu một số Sauce phổ biến và cách chọn theo khẩu vị.</p>
+              <a class="news-item__link" href="news-detail.html?slug=goi-y-lua-chon-sauce-cho-salad">Đọc tiếp →</a>
+            </div>
+          </article>
+
+          <article class="news-item" data-news-item="true" data-category="Tin khuyến mãi" data-title="Khám phá thực đơn Verde Sana" data-summary="Giới thiệu các nhóm Salad, Cold-Pressed Juice, Smoothie và Detox.">
+            <a class="news-item__thumb" href="news-detail.html?slug=kham-pha-thuc-don-verde-sana">
+              <img src="../../public/assets/images/news/news-05-kham-pha-thuc-don.jpg" alt="Khám phá thực đơn Verde Sana" width="600" height="375" loading="lazy">
+            </a>
+            <div class="news-item__body">
+              <div class="news-item__meta">
+                <span class="news-cat-badge">Tin khuyến mãi</span>
+                <time datetime="2026-11-28">28/11/2026</time>
+              </div>
+              <h3 class="news-item__title"><a href="news-detail.html?slug=kham-pha-thuc-don-verde-sana">Khám phá thực đơn Verde Sana</a></h3>
+              <p class="news-item__desc">Giới thiệu các nhóm Salad, Cold-Pressed Juice, Smoothie và Detox.</p>
+              <a class="news-item__link" href="news-detail.html?slug=kham-pha-thuc-don-verde-sana">Đọc tiếp →</a>
+            </div>
+          </article>
+        </div>
+
+        <div id="newsEmptyState" class="news-empty" hidden>
+          Không tìm thấy bài viết phù hợp với từ khóa hoặc chuyên mục đã chọn.
+        </div>
+
+        <nav id="newsPagination" class="news-pagination" aria-label="Phân trang bài viết"></nav>
+      </section>
     </div>
   </main>
 
@@ -77,7 +218,7 @@
       <div class="footer-grid">
         <div>
           <h2 class="footer-title">Công ty TNHH Verde Sana</h2>
-          <p class="footer-text">Chuyên cung cấp mô hình Build-Your-Own Salad kết hợp Sauce tự chọn, nước ép lạnh (Cold-Pressed Juice), sinh tố dinh dưỡng (Smoothie) và liệu trình Detox nguyên chất.</p>
+          <p class="footer-text">Verde Sana mang đến các lựa chọn Salad và thức uống từ nguyên liệu tươi, với thực đơn đa dạng và khả năng tùy chọn thành phần để phù hợp sở thích của mỗi khách hàng.</p>
           <p class="footer-text">Địa chỉ: 268 Lý Thường Kiệt, Quận 10, TP. Hồ Chí Minh</p>
         </div>
 
@@ -105,22 +246,137 @@
           <h2 class="footer-title">Liên hệ nhanh</h2>
           <p class="footer-text">Email: lienhe@verdesana.vn</p>
           <p class="footer-text">Hotline: 028 3868 9999</p>
-          <p class="footer-text">Thời gian phục vụ: 07:00 – 21:00 (Thứ 2 – Chủ nhật)</p>
+          <p class="footer-text">Giờ mở cửa: 08:00 – 20:00 (Thứ Hai – Chủ Nhật)</p>
         </div>
       </div>
 
       <div class="footer-bottom">
         <div class="footer-bottom__inner">
           <span>© 2026 Công ty TNHH Verde Sana. Bảo lưu mọi quyền.</span>
-          <span>Chuẩn HTML5/CSS3 W3C • Thiết kế Responsive</span>
+          <span>Tươi xanh mỗi ngày – Trọn vị lành mạnh</span>
         </div>
       </div>
     </div>
   </footer>
 
-  <!-- JS dùng chung từ public/assets/ -->
+  <!-- JS dùng chung & JS lọc + phân trang Tin tức -->
   <script src="../../public/assets/js/main.js"></script>
   <script src="../../public/assets/js/validator.js"></script>
-  <!-- Thêm JS riêng của từng trang (vd: salad-builder.js, cart.js, upload-preview.js) bên dưới -->
+  <script src="../../public/assets/js/cart.js"></script>
+  <script>
+    (function () {
+      'use strict';
+
+      function normalizeText(str) {
+        return String(str || '').toLocaleLowerCase('vi').normalize('NFD').replace(/[\u0300-\u036f]/g, '');
+      }
+
+      document.addEventListener('DOMContentLoaded', function () {
+        const PAGE_SIZE = 4;
+        const form = document.getElementById('newsFilterForm');
+        const searchInput = document.getElementById('newsSearchInput');
+        const categorySelect = document.getElementById('newsCategorySelect');
+        const resetBtn = document.getElementById('newsFilterReset');
+        const featuredCard = document.getElementById('newsFeaturedCard');
+        const items = Array.from(document.querySelectorAll('[data-news-item]'));
+        const emptyState = document.getElementById('newsEmptyState');
+        const countEl = document.getElementById('newsResultCount');
+        const paginationNav = document.getElementById('newsPagination');
+        let currentPage = 1;
+
+        function render() {
+          const keyword = normalizeText(searchInput.value.trim());
+          const category = categorySelect.value;
+          const isFiltering = Boolean(keyword || category);
+
+          if (featuredCard) featuredCard.hidden = isFiltering;
+
+          const matched = items.filter(function (item) {
+            const title = normalizeText(item.dataset.title);
+            const summary = normalizeText(item.dataset.summary);
+            const itemCat = item.dataset.category;
+            const matchKw = !keyword || title.indexOf(keyword) !== -1 || summary.indexOf(keyword) !== -1;
+            const matchCat = !category || itemCat === category;
+            return matchKw && matchCat;
+          });
+
+          const totalPages = Math.max(1, Math.ceil(matched.length / PAGE_SIZE));
+          currentPage = Math.min(currentPage, totalPages);
+          const start = (currentPage - 1) * PAGE_SIZE;
+          const visibleSet = new Set(matched.slice(start, start + PAGE_SIZE));
+
+          items.forEach(function (item) {
+            item.hidden = !visibleSet.has(item);
+          });
+
+          if (emptyState) emptyState.hidden = matched.length > 0;
+          if (countEl) {
+            countEl.textContent = matched.length
+              ? 'Hiển thị ' + (start + 1) + '–' + Math.min(start + PAGE_SIZE, matched.length) + ' trên ' + matched.length + ' bài viết'
+              : 'Không có bài viết phù hợp';
+          }
+
+          renderPagination(totalPages);
+        }
+
+        function renderPagination(totalPages) {
+          if (!paginationNav) return;
+          paginationNav.innerHTML = '';
+          if (totalPages <= 1) return;
+
+          const ul = document.createElement('ul');
+          ul.className = 'news-page-list';
+
+          function addBtn(label, page, disabled, active) {
+            const li = document.createElement('li');
+            const btn = document.createElement('button');
+            btn.type = 'button';
+            btn.className = 'news-page-btn' + (active ? ' is-active' : '');
+            btn.textContent = label;
+            btn.disabled = disabled;
+            if (active) btn.setAttribute('aria-current', 'page');
+            btn.addEventListener('click', function () {
+              currentPage = page;
+              render();
+            });
+            li.appendChild(btn);
+            ul.appendChild(li);
+          }
+
+          addBtn('‹', currentPage - 1, currentPage <= 1, false);
+          for (let p = 1; p <= totalPages; p += 1) {
+            addBtn(String(p), p, false, p === currentPage);
+          }
+          addBtn('›', currentPage + 1, currentPage >= totalPages, false);
+          paginationNav.appendChild(ul);
+        }
+
+        form.addEventListener('submit', function (event) {
+          event.preventDefault();
+          currentPage = 1;
+          render();
+        });
+
+        searchInput.addEventListener('input', function () {
+          currentPage = 1;
+          render();
+        });
+
+        categorySelect.addEventListener('change', function () {
+          currentPage = 1;
+          render();
+        });
+
+        resetBtn.addEventListener('click', function () {
+          searchInput.value = '';
+          categorySelect.value = '';
+          currentPage = 1;
+          render();
+        });
+
+        render();
+      });
+    })();
+  </script>
 </body>
 </html>

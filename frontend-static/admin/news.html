@@ -1,18 +1,21 @@
-<!--giữ nguyên phần Sidebar + Topbar, chỉ thay đổi tiêu đề và ruột bên trong <main>-->
 <!DOCTYPE html>
 <html lang="vi">
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Quản trị — Công ty TNHH Verde Sana</title>
+  <meta name="description" content="Quản lý danh sách bài viết tin tức, kiến thức dinh dưỡng, trình soạn thảo WYSIWYG và cấu hình thẻ Meta SEO tại Công ty TNHH Verde Sana.">
+  <meta name="keywords" content="quản trị Verde Sana, quản lý tin tức, SEO bài viết">
+  <title>Tin tức & SEO — Verde Sana Admin</title>
+  <link rel="icon" type="image/png" href="../../public/assets/images/brand/favicon.png">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;600;700&display=swap" rel="stylesheet">
-  <!-- 1. Tailadmin Free HTML CSS (đã build tĩnh) -->
+  <!-- 1. Tailadmin Free HTML CSS -->
   <link rel="stylesheet" href="../../public/assets/vendor/tailadmin/css/style.css">
-  <!-- 2. Biến màu & tùy biến thương hiệu Verde Sana -->
+  <!-- 2. Biến màu, Admin chung & CSS riêng phân hệ [R4] -->
   <link rel="stylesheet" href="../../public/assets/css/variables.css">
   <link rel="stylesheet" href="../../public/assets/css/admin-custom.css">
+  <link rel="stylesheet" href="../../public/assets/css/news.css">
 </head>
 <body class="admin-body">
   <div id="adminOverlay" class="admin-overlay" aria-hidden="true"></div>
@@ -22,16 +25,16 @@
     <aside id="adminSidebar" class="admin-sidebar" aria-label="Menu quản trị">
       <div class="admin-sidebar__brand">
         <a href="dashboard.html" class="admin-sidebar__logo">
-          <img src="../../public/assets/images/logo-verdesana.svg" alt="Logo Verde Sana" width="32" height="32">
+          <img src="../../public/assets/images/brand/logo-verdesana.svg" alt="Logo Verde Sana" width="32" height="32">
           <span>Verde Sana Admin</span>
         </a>
         <button id="adminSidebarClose" class="admin-sidebar__close" type="button" aria-label="Đóng menu">×</button>
       </div>
 
-      <nav class="admin-nav">
+      <nav class="admin-nav" aria-label="Điều hướng quản trị">
         <p class="admin-nav__group">Tổng quan</p>
         <ul class="admin-nav__list">
-          <li><a class="admin-nav__link is-active" href="dashboard.html"><span>Bảng điều khiển</span><span class="admin-nav__tag">C3</span></a></li>
+          <li><a class="admin-nav__link" href="dashboard.html"><span>Bảng điều khiển</span><span class="admin-nav__tag">C3</span></a></li>
         </ul>
 
         <p class="admin-nav__group">Hệ thống & Liên hệ (TV1)</p>
@@ -55,7 +58,7 @@
 
         <p class="admin-nav__group">Tin tức & Cộng đồng (TV4)</p>
         <ul class="admin-nav__list">
-          <li><a class="admin-nav__link" href="news.html"><span>Tin tức & SEO</span><span class="admin-nav__tag">R4</span></a></li>
+          <li><a class="admin-nav__link is-active" href="news.html" aria-current="page"><span>Tin tức & SEO</span><span class="admin-nav__tag">R4</span></a></li>
           <li><a class="admin-nav__link" href="comments.html"><span>Bình luận & Đánh giá</span><span class="admin-nav__tag">R4</span></a></li>
         </ul>
       </nav>
@@ -67,11 +70,11 @@
       <header class="admin-topbar">
         <div class="admin-topbar__left">
           <button id="adminMenuToggle" class="admin-menu-toggle" type="button" aria-label="Mở menu quản trị" aria-expanded="false">☰</button>
-          <p class="admin-breadcrumb">Quản trị / <strong>Tên phân hệ hiện tại</strong></p>
+          <p class="admin-breadcrumb">Quản trị / <strong>Tin tức & SEO</strong></p>
         </div>
 
         <div class="admin-topbar__right">
-          <a href="../client/index.html" class="admin-btn admin-btn--info admin-btn--sm">Xem trang khách</a>
+          <a href="../client/news.html" class="admin-btn admin-btn--info admin-btn--sm">Xem trang Tin tức</a>
           <div class="admin-user-menu">
             <button id="adminUserTrigger" class="admin-user-trigger" type="button" aria-expanded="false">
               <span class="admin-user-avatar">AD</span>
@@ -85,90 +88,533 @@
         </div>
       </header>
 
-      <!-- NỘI DUNG TỪNG TRANG ADMIN (BẢNG MẪU CÓ PHÂN TRANG) -->
+      <!-- NỘI DUNG QUẢN LÝ TIN TỨC & SEO -->
       <main class="admin-content">
         <div class="admin-page-head">
-          <h1 class="admin-page-title">Danh sách quản lý mẫu</h1>
-          <a href="#them-moi" class="admin-btn admin-btn--primary">+ Thêm mới</a>
+          <h1 class="admin-page-title">Tin tức & SEO</h1>
+          <button id="newPostBtn" type="button" class="admin-btn admin-btn--primary">+ Thêm bài viết mới</button>
         </div>
 
-        <section class="admin-card" aria-label="Bảng dữ liệu quản trị">
-          <!-- Thanh tìm kiếm & lọc -->
+        <p id="adminNewsNotice" class="admin-news-notice" role="status" aria-live="polite" hidden></p>
+
+        <!-- Bảng danh sách bài viết -->
+        <section class="admin-card" aria-labelledby="newsTableHeading">
+          <div class="admin-card-head">
+            <h2 id="newsTableHeading" class="admin-card-head__title">Danh sách bài viết</h2>
+          </div>
+
           <div class="admin-toolbar">
-            <form class="admin-filter-form" action="#" method="get" data-validate="true">
-              <input class="admin-input" type="search" name="keyword" placeholder="Tìm kiếm theo từ khóa..." aria-label="Tìm kiếm theo từ khóa">
-              <select class="admin-select" name="status" aria-label="Lọc theo trạng thái">
+            <form id="adminNewsFilterForm" class="admin-filter-form" action="#" method="get">
+              <input id="adminNewsSearch" class="admin-input" type="search" placeholder="Tìm tiêu đề, từ khóa SEO..." aria-label="Tìm tiêu đề hoặc từ khóa SEO">
+              <select id="adminNewsCategoryFilter" class="admin-select" aria-label="Lọc theo chuyên mục">
+                <option value="">Tất cả chuyên mục</option>
+                <option value="Eat Clean">Eat Clean</option>
+                <option value="Công thức Detox">Công thức Detox</option>
+                <option value="Tin khuyến mãi">Tin khuyến mãi</option>
+              </select>
+              <select id="adminNewsStatusFilter" class="admin-select" aria-label="Lọc theo trạng thái">
                 <option value="">Tất cả trạng thái</option>
-                <option value="active">Đang hoạt động</option>
-                <option value="hidden">Tạm ẩn</option>
+                <option value="published">Đã đăng</option>
+                <option value="draft">Bản nháp</option>
               </select>
               <button class="admin-btn admin-btn--primary" type="submit">Tìm kiếm</button>
+              <button id="adminNewsResetBtn" class="admin-btn admin-btn--info" type="button">Đặt lại</button>
             </form>
           </div>
 
-          <!-- Bảng dữ liệu mẫu -->
           <div class="admin-table-wrap">
             <table class="admin-table">
               <thead>
                 <tr>
-                  <th>ID</th>
-                  <th>Tên mục / Tiêu đề</th>
-                  <th>Phân loại</th>
-                  <th>Ngày cập nhật</th>
-                  <th>Trạng thái</th>
-                  <th>Thao tác</th>
+                  <th scope="col">Bài viết</th>
+                  <th scope="col">Chuyên mục</th>
+                  <th scope="col">Ngày đăng</th>
+                  <th scope="col">Trạng thái</th>
+                  <th scope="col">Thao tác</th>
                 </tr>
               </thead>
-              <tbody>
-                <tr>
-                  <td>#001</td>
-                  <td><strong>Salad Cá Hồi Sốt Mè Rang</strong></td>
-                  <td>Salad</td>
-                  <td>25/11/2026</td>
-                  <td><span class="admin-badge admin-badge--success">Đang hiển thị</span></td>
-                  <td>
-                    <div class="admin-actions">
-                      <a href="#sua-1" class="admin-btn admin-btn--info admin-btn--sm">Sửa</a>
-                      <button type="button" class="admin-btn admin-btn--danger admin-btn--sm" data-confirm="Bạn có chắc chắn muốn xóa mục #001?">Xóa</button>
-                    </div>
-                  </td>
-                </tr>
-                <tr>
-                  <td>#002</td>
-                  <td><strong>Cold-Pressed Cần Tây Táo Xanh 500ml</strong></td>
-                  <td>Cold-Pressed Juice</td>
-                  <td>25/11/2026</td>
-                  <td><span class="admin-badge admin-badge--warning">Chờ duyệt</span></td>
-                  <td>
-                    <div class="admin-actions">
-                      <a href="#sua-2" class="admin-btn admin-btn--info admin-btn--sm">Sửa</a>
-                      <button type="button" class="admin-btn admin-btn--danger admin-btn--sm" data-confirm="Bạn có chắc chắn muốn xóa mục #002?">Xóa</button>
-                    </div>
-                  </td>
-                </tr>
-              </tbody>
+              <tbody id="adminNewsTableBody"></tbody>
             </table>
           </div>
 
-          <!-- Thanh phân trang chuẩn (Pagination) -->
           <div class="admin-pagination-bar">
-            <p class="admin-pagination-info">Hiển thị 1–10 trên tổng số 42 bản ghi</p>
-            <nav aria-label="Phân trang dữ liệu">
-              <ul class="admin-pagination">
-                <li><a class="admin-pagination__link is-disabled" href="#">« Trước</a></li>
-                <li><a class="admin-pagination__link is-active" href="?page=1" aria-current="page">1</a></li>
-                <li><a class="admin-pagination__link" href="?page=2">2</a></li>
-                <li><a class="admin-pagination__link" href="?page=3">3</a></li>
-                <li><a class="admin-pagination__link" href="?page=2">Sau »</a></li>
-              </ul>
-            </nav>
+            <p id="adminNewsPageInfo" class="admin-pagination-info">Hiển thị 1–4 trên 5 bài viết</p>
+            <nav id="adminNewsPagination" aria-label="Phân trang bài viết"></nav>
           </div>
+        </section>
+
+        <!-- Form Thêm / Sửa bài viết & Thẻ Meta SEO -->
+        <section id="newsEditorSection" class="admin-news-editor" aria-labelledby="newsEditorTitle">
+          <form id="adminNewsForm" action="#" method="post" data-validate="true">
+            <input type="hidden" id="editPostId" name="post_id" value="">
+
+            <div class="admin-news-grid">
+              <!-- Cột trái: Nội dung chính & WYSIWYG -->
+              <div class="admin-card">
+                <div class="admin-card-head">
+                  <h2 id="newsEditorTitle" class="admin-card-head__title">Thêm bài viết mới</h2>
+                  <button id="cancelNewsEditBtn" type="button" class="admin-btn admin-btn--info admin-btn--sm" hidden>Hủy chỉnh sửa</button>
+                </div>
+
+                <div class="admin-news-card-body">
+                  <div class="admin-news-fields">
+                    <div class="admin-news-field is-full">
+                      <label class="admin-news-label" for="newsTitleInput">Tiêu đề bài viết <span class="req">*</span></label>
+                      <input id="newsTitleInput" class="admin-input" type="text" name="tieu_de" placeholder="Nhập tiêu đề bài viết" required minlength="5" maxlength="160" data-msg-required="Vui lòng nhập tiêu đề bài viết.">
+                    </div>
+
+                    <div class="admin-news-field">
+                      <label class="admin-news-label" for="newsSlugInput">Đường dẫn thân thiện (Slug) <span class="req">*</span></label>
+                      <input id="newsSlugInput" class="admin-input" type="text" name="slug" placeholder="vi-du-bai-viet-moi" required minlength="3" maxlength="160" data-msg-required="Vui lòng nhập đường dẫn slug.">
+                    </div>
+
+                    <div class="admin-news-field">
+                      <label class="admin-news-label" for="newsCategoryInput">Chuyên mục <span class="req">*</span></label>
+                      <select id="newsCategoryInput" class="admin-select" name="chuyen_muc" required data-msg-required="Vui lòng chọn chuyên mục.">
+                        <option value="">-- Chọn chuyên mục --</option>
+                        <option value="Eat Clean">Eat Clean</option>
+                        <option value="Công thức Detox">Công thức Detox</option>
+                        <option value="Tin khuyến mãi">Tin khuyến mãi</option>
+                      </select>
+                    </div>
+
+                    <div class="admin-news-field is-full">
+                      <label class="admin-news-label" for="newsSummaryInput">Mô tả ngắn <span class="req">*</span></label>
+                      <textarea id="newsSummaryInput" class="admin-news-textarea" name="mo_ta_ngan" rows="2" placeholder="Nhập mô tả ngắn hiển thị trên danh sách bài viết" required minlength="10" maxlength="300" data-msg-required="Vui lòng nhập mô tả ngắn."></textarea>
+                    </div>
+
+                    <div class="admin-news-field is-full">
+                      <label class="admin-news-label" for="newsContentInput">Nội dung bài viết (WYSIWYG) <span class="req">*</span></label>
+                      <div class="mini-editor" data-mini-editor="newsContentInput" data-label="Nội dung bài viết"></div>
+                      <textarea id="newsContentInput" class="mini-editor__source" name="noi_dung" placeholder="Nhập nội dung chi tiết bài viết..." required data-msg-required="Vui lòng nhập nội dung bài viết."></textarea>
+                    </div>
+                  </div>
+                </div>
+              </div>
+
+              <!-- Cột phải: Ảnh bìa & 3 trường Meta SEO -->
+              <div class="admin-card">
+                <div class="admin-card-head">
+                  <h2 class="admin-card-head__title">Ảnh bìa & Cấu hình SEO</h2>
+                </div>
+
+                <div class="admin-news-card-body">
+                  <div class="admin-news-field admin-news-field--spaced">
+                    <label class="admin-news-label" for="newsCoverFile">Ảnh bìa bài viết</label>
+                    <div id="newsCoverDropzone" class="news-dropzone" data-upload-zone="true" data-max-mb="3">
+                      <input id="newsCoverFile" class="news-dropzone__input" type="file" name="anh_bia" accept="image/jpeg,image/png,image/webp">
+                      <img id="newsCoverPreview" class="news-dropzone__preview" src="../../public/assets/images/news/news-01-lam-moi-bua-an-salad.jpg" alt="Xem trước ảnh bìa bài viết" width="260" height="162" data-upload-preview="true">
+                      <p class="news-dropzone__title">Kéo thả ảnh bìa hoặc bấm chọn tệp</p>
+                      <p class="news-dropzone__meta" data-upload-meta="true">JPG, PNG, WEBP • Tối đa 3 MB</p>
+                      <p class="news-dropzone__error" role="alert" data-upload-error="true"></p>
+                    </div>
+                  </div>
+
+                  <div class="admin-news-field admin-news-field--spaced">
+                    <label class="admin-news-label" for="newsStatusInput">Trạng thái xuất bản</label>
+                    <select id="newsStatusInput" class="admin-select" name="trang_thai">
+                      <option value="published">Đã đăng</option>
+                      <option value="draft">Bản nháp</option>
+                    </select>
+                  </div>
+
+                  <div class="admin-news-field admin-news-field--spaced">
+                    <label class="admin-news-label" for="seoTitleInput">Meta Title (Tiêu đề SEO) <span class="req">*</span></label>
+                    <input id="seoTitleInput" class="admin-input" type="text" name="seo_title" placeholder="Nhập SEO title (tối đa 70 ký tự)" required maxlength="70" data-msg-required="Vui lòng nhập Meta Title.">
+                    <span id="seoTitleCount" class="admin-news-counter">0 / 70 ký tự</span>
+                  </div>
+
+                  <div class="admin-news-field admin-news-field--spaced">
+                    <label class="admin-news-label" for="seoDescInput">Meta Description (Mô tả SEO) <span class="req">*</span></label>
+                    <textarea id="seoDescInput" class="admin-news-textarea" name="seo_description" rows="3" placeholder="Nhập SEO description (tối đa 160 ký tự)" required maxlength="160" data-msg-required="Vui lòng nhập Meta Description."></textarea>
+                    <span id="seoDescCount" class="admin-news-counter">0 / 160 ký tự</span>
+                  </div>
+
+                  <div class="admin-news-field admin-news-field--spaced">
+                    <label class="admin-news-label" for="seoKeywordsInput">Meta Keywords (Từ khóa SEO) <span class="req">*</span></label>
+                    <input id="seoKeywordsInput" class="admin-input" type="text" name="seo_keywords" placeholder="Verde Sana, Salad, Eat Clean" required maxlength="200" data-msg-required="Vui lòng nhập từ khóa SEO.">
+                  </div>
+
+                  <div class="admin-news-form-actions">
+                    <button type="submit" class="admin-btn admin-btn--primary admin-news-submit">Lưu bài viết</button>
+                    <button id="resetNewsFormBtn" type="reset" class="admin-btn admin-btn--info">Làm mới</button>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </form>
         </section>
       </main>
     </div>
   </div>
 
+  <!-- JS dùng chung & mini-editor + upload-preview -->
   <script src="../../public/assets/js/admin.js"></script>
   <script src="../../public/assets/js/validator.js"></script>
+  <script src="../../public/assets/js/upload-preview.js"></script>
+  <script src="../../public/assets/vendor/mini-editor/mini-editor.js"></script>
+  <script>
+    (function () {
+      'use strict';
+
+      function toSlug(str) {
+        return String(str || '')
+          .toLocaleLowerCase('vi')
+          .normalize('NFD')
+          .replace(/[\u0300-\u036f]/g, '')
+          .replace(/đ/g, 'd')
+          .replace(/[^a-z0-9]+/g, '-')
+          .replace(/^-|-$/g, '');
+      }
+
+      document.addEventListener('DOMContentLoaded', function () {
+        const PAGE_SIZE = 4;
+        const posts = [
+          {
+            id: 'BV01',
+            title: '5 gợi ý để làm mới bữa ăn với Salad',
+            slug: '5-goi-y-lam-moi-bua-an-salad',
+            category: 'Eat Clean',
+            date: '20/11/2026',
+            status: 'published',
+            image: '../../public/assets/images/news/news-01-lam-moi-bua-an-salad.jpg',
+            summary: 'Từ việc chọn nền rau đến kết hợp topping, hãy khám phá một số cách tạo nên tô Salad đa dạng.',
+            content: '<p>Thay vì lặp lại một công thức quen thuộc mỗi ngày, việc thay đổi linh hoạt các nhóm nguyên liệu sẽ giúp thực đơn Eat Clean luôn tươi mới.</p>',
+            seoTitle: '5 gợi ý để làm mới bữa ăn với Salad — Verde Sana',
+            seoDesc: 'Khám phá cách phối hợp nền rau, đạm, topping và Sauce để làm mới bữa ăn lành mạnh với Salad.',
+            seoKeywords: 'Verde Sana, Salad, Eat Clean, Sauce mè rang'
+          },
+          {
+            id: 'BV02',
+            title: 'Cold-Pressed Juice khác gì các loại nước ép khác?',
+            slug: 'cold-pressed-juice-khac-gi-nuoc-ep-khac',
+            category: 'Công thức Detox',
+            date: '22/11/2026',
+            status: 'published',
+            image: '../../public/assets/images/news/news-02-cold-pressed-juice.jpg',
+            summary: 'Tìm hiểu khái niệm Cold-Pressed và những thông tin nên xem khi chọn nước ép.',
+            content: '<p>Công nghệ ép lạnh thủy lực giúp hạn chế sinh nhiệt và oxy hóa, giữ trọn vị thanh ngọt tự nhiên của rau củ trái cây.</p>',
+            seoTitle: 'Cold-Pressed Juice khác gì nước ép thông thường?',
+            seoDesc: 'Tìm hiểu cơ chế ép thủy lực không sinh nhiệt của Cold-Pressed Juice và lưu ý bảo quản lạnh.',
+            seoKeywords: 'Cold-Pressed Juice, nước ép lạnh, Verde Sana'
+          },
+          {
+            id: 'BV03',
+            title: 'Chọn nguyên liệu cho một tô Salad đa dạng',
+            slug: 'chon-nguyen-lieu-cho-to-salad-da-dang',
+            category: 'Eat Clean',
+            date: '24/11/2026',
+            status: 'draft',
+            image: '../../public/assets/images/news/news-03-chon-nguyen-lieu-salad.jpg',
+            summary: 'Gợi ý kết hợp các nhóm thành phần để tạo ra nhiều lựa chọn Salad.',
+            content: '<p>Một tô Salad cân bằng gồm nền rau Base, nguồn đạm Protein, Topping giòn bùi và Sauce đặc trưng.</p>',
+            seoTitle: 'Cách chọn nguyên liệu cho tô Salad đa dạng',
+            seoDesc: 'Gợi ý phối hợp 4 nhóm Base, Protein, Topping và Sauce để tạo tô Salad hài hòa.',
+            seoKeywords: 'chọn nguyên liệu salad, build-your-own salad'
+          },
+          {
+            id: 'BV04',
+            title: 'Gợi ý lựa chọn Sauce cho Salad',
+            slug: 'goi-y-lua-chon-sauce-cho-salad',
+            category: 'Eat Clean',
+            date: '26/11/2026',
+            status: 'published',
+            image: '../../public/assets/images/news/news-04-chon-sauce-cho-salad.jpg',
+            summary: 'Tìm hiểu một số Sauce phổ biến và cách chọn theo khẩu vị.',
+            content: '<p>Sauce mè rang béo thơm, Balsamic chua ngọt thanh nhẹ, Caesar đậm đà và Sauce chanh tươi mát.</p>',
+            seoTitle: 'Gợi ý lựa chọn Sauce phù hợp cho từng loại Salad',
+            seoDesc: 'So sánh hương vị Sauce mè rang, Balsamic, Caesar và Sauce chanh tại Verde Sana.',
+            seoKeywords: 'Sauce salad, sốt mè rang, Balsamic'
+          },
+          {
+            id: 'BV05',
+            title: 'Khám phá thực đơn Verde Sana',
+            slug: 'kham-pha-thuc-don-verde-sana',
+            category: 'Tin khuyến mãi',
+            date: '28/11/2026',
+            status: 'published',
+            image: '../../public/assets/images/news/news-05-kham-pha-thuc-don.jpg',
+            summary: 'Giới thiệu các nhóm Salad, Cold-Pressed Juice, Smoothie và Detox.',
+            content: '<p>Khám phá 12 lựa chọn thực đơn tươi mới cùng ưu đãi miễn phí giao hàng cho đơn từ 250.000đ.</p>',
+            seoTitle: 'Khám phá thực đơn xanh mỗi ngày tại Verde Sana',
+            seoDesc: 'Giới thiệu 4 nhóm sản phẩm Salad, Cold-Pressed Juice, Smoothie và combo Detox.',
+            seoKeywords: 'thực đơn Verde Sana, khuyến mãi salad'
+          }
+        ];
+
+        let currentPage = 1;
+        let query = '';
+        let filterCategory = '';
+        let filterStatus = '';
+
+        const tableBody = document.getElementById('adminNewsTableBody');
+        const pageInfo = document.getElementById('adminNewsPageInfo');
+        const paginationNav = document.getElementById('adminNewsPagination');
+        const notice = document.getElementById('adminNewsNotice');
+
+        const form = document.getElementById('adminNewsForm');
+        const editorTitle = document.getElementById('newsEditorTitle');
+        const cancelEditBtn = document.getElementById('cancelNewsEditBtn');
+        const editPostId = document.getElementById('editPostId');
+        const titleInput = document.getElementById('newsTitleInput');
+        const slugInput = document.getElementById('newsSlugInput');
+        const categoryInput = document.getElementById('newsCategoryInput');
+        const summaryInput = document.getElementById('newsSummaryInput');
+        const contentSource = document.getElementById('newsContentInput');
+        const statusInput = document.getElementById('newsStatusInput');
+        const coverPreview = document.getElementById('newsCoverPreview');
+        const seoTitleInput = document.getElementById('seoTitleInput');
+        const seoDescInput = document.getElementById('seoDescInput');
+        const seoKeywordsInput = document.getElementById('seoKeywordsInput');
+        const seoTitleCount = document.getElementById('seoTitleCount');
+        const seoDescCount = document.getElementById('seoDescCount');
+
+        function showNotice(msg) {
+          notice.textContent = msg;
+          notice.hidden = false;
+        }
+
+        function updateCounters() {
+          seoTitleCount.textContent = seoTitleInput.value.length + ' / 70 ký tự';
+          seoDescCount.textContent = seoDescInput.value.length + ' / 160 ký tự';
+        }
+
+        function syncEditorArea(html) {
+          contentSource.value = html || '';
+          const area = document.querySelector('.mini-editor__area');
+          if (area) area.innerHTML = html || '';
+        }
+
+        function resetFormState() {
+          form.reset();
+          editPostId.value = '';
+          editorTitle.textContent = 'Thêm bài viết mới';
+          cancelEditBtn.hidden = true;
+          coverPreview.src = '../../public/assets/images/news/news-01-lam-moi-bua-an-salad.jpg';
+          syncEditorArea('');
+          form.querySelectorAll('.is-invalid').forEach(function (el) { el.classList.remove('is-invalid'); });
+          form.querySelectorAll('.form-error').forEach(function (el) { el.remove(); });
+          updateCounters();
+        }
+
+        function loadPostToForm(post) {
+          editPostId.value = post.id;
+          titleInput.value = post.title;
+          slugInput.value = post.slug;
+          categoryInput.value = post.category;
+          summaryInput.value = post.summary;
+          statusInput.value = post.status;
+          coverPreview.src = post.image;
+          seoTitleInput.value = post.seoTitle;
+          seoDescInput.value = post.seoDesc;
+          seoKeywordsInput.value = post.seoKeywords;
+          syncEditorArea(post.content);
+          editorTitle.textContent = 'Chỉnh sửa bài viết (' + post.id + ')';
+          cancelEditBtn.hidden = false;
+          updateCounters();
+          document.getElementById('newsEditorSection').scrollIntoView({ behavior: 'smooth', block: 'start' });
+        }
+
+        function renderTable() {
+          const kw = query.toLocaleLowerCase('vi');
+          const filtered = posts.filter(function (post) {
+            const matchKw = !kw || (post.title + ' ' + post.seoKeywords).toLocaleLowerCase('vi').indexOf(kw) !== -1;
+            const matchCat = !filterCategory || post.category === filterCategory;
+            const matchSt = !filterStatus || post.status === filterStatus;
+            return matchKw && matchCat && matchSt;
+          });
+
+          const totalPages = Math.max(1, Math.ceil(filtered.length / PAGE_SIZE));
+          currentPage = Math.min(currentPage, totalPages);
+          const start = (currentPage - 1) * PAGE_SIZE;
+          const visible = filtered.slice(start, start + PAGE_SIZE);
+          tableBody.innerHTML = '';
+
+          visible.forEach(function (post) {
+            const tr = document.createElement('tr');
+
+            const tdPost = document.createElement('td');
+            const wrap = document.createElement('div');
+            wrap.className = 'admin-news-post-cell';
+            const img = document.createElement('img');
+            img.src = post.image;
+            img.alt = post.title;
+            img.width = 56;
+            img.height = 38;
+            const info = document.createElement('div');
+            const titleEl = document.createElement('span');
+            titleEl.className = 'admin-news-post-title';
+            titleEl.textContent = post.title;
+            const slugEl = document.createElement('span');
+            slugEl.className = 'admin-news-post-slug';
+            slugEl.textContent = '/tin-tuc/' + post.slug;
+            info.append(titleEl, slugEl);
+            wrap.append(img, info);
+            tdPost.appendChild(wrap);
+
+            const tdCat = document.createElement('td');
+            tdCat.textContent = post.category;
+
+            const tdDate = document.createElement('td');
+            tdDate.textContent = post.date;
+
+            const tdStatus = document.createElement('td');
+            const badge = document.createElement('span');
+            badge.className = 'admin-badge ' + (post.status === 'published' ? 'admin-badge--success' : 'admin-badge--warning');
+            badge.textContent = post.status === 'published' ? 'Đã đăng' : 'Bản nháp';
+            tdStatus.appendChild(badge);
+
+            const tdActions = document.createElement('td');
+            const actions = document.createElement('div');
+            actions.className = 'admin-actions';
+
+            const editBtn = document.createElement('button');
+            editBtn.type = 'button';
+            editBtn.className = 'admin-btn admin-btn--info admin-btn--sm';
+            editBtn.textContent = 'Sửa';
+            editBtn.addEventListener('click', function () { loadPostToForm(post); });
+
+            const delBtn = document.createElement('button');
+            delBtn.type = 'button';
+            delBtn.className = 'admin-btn admin-btn--danger admin-btn--sm';
+            delBtn.textContent = 'Xóa';
+            delBtn.setAttribute('data-confirm', 'Bạn có chắc chắn muốn xóa bài viết "' + post.title + '"?');
+            delBtn.addEventListener('click', function (event) {
+              if (event.defaultPrevented) return;
+              const idx = posts.findIndex(function (item) { return item.id === post.id; });
+              if (idx !== -1) posts.splice(idx, 1);
+              showNotice('Bài viết đã được xóa.');
+              renderTable();
+            });
+
+            actions.append(editBtn, delBtn);
+            tdActions.appendChild(actions);
+
+            tr.append(tdPost, tdCat, tdDate, tdStatus, tdActions);
+            tableBody.appendChild(tr);
+          });
+
+          if (visible.length === 0) {
+            const tr = document.createElement('tr');
+            const td = document.createElement('td');
+            td.colSpan = 5;
+            td.className = 'admin-news-empty-cell';
+            td.textContent = 'Không tìm thấy bài viết phù hợp.';
+            tr.appendChild(td);
+            tableBody.appendChild(tr);
+          }
+
+          pageInfo.textContent = filtered.length
+            ? 'Hiển thị ' + (start + 1) + '–' + Math.min(start + PAGE_SIZE, filtered.length) + ' trên ' + filtered.length + ' bài viết'
+            : 'Không có bài viết';
+
+          renderPagination(totalPages);
+        }
+
+        function renderPagination(totalPages) {
+          paginationNav.innerHTML = '';
+          const ul = document.createElement('ul');
+          ul.className = 'admin-pagination';
+
+          function addLink(label, page, disabled, active) {
+            const li = document.createElement('li');
+            const btn = document.createElement('button');
+            btn.type = 'button';
+            btn.className = 'admin-pagination__link' + (active ? ' is-active' : '') + (disabled ? ' is-disabled' : '');
+            btn.textContent = label;
+            btn.disabled = disabled;
+            btn.addEventListener('click', function () {
+              currentPage = page;
+              renderTable();
+            });
+            li.appendChild(btn);
+            ul.appendChild(li);
+          }
+
+          addLink('« Trước', currentPage - 1, currentPage <= 1, false);
+          for (let p = 1; p <= totalPages; p += 1) {
+            addLink(String(p), p, false, p === currentPage);
+          }
+          addLink('Sau »', currentPage + 1, currentPage >= totalPages, false);
+          paginationNav.appendChild(ul);
+        }
+
+        titleInput.addEventListener('input', function () {
+          if (!editPostId.value) {
+            slugInput.value = toSlug(titleInput.value);
+          }
+        });
+
+        seoTitleInput.addEventListener('input', updateCounters);
+        seoDescInput.addEventListener('input', updateCounters);
+
+        document.getElementById('adminNewsFilterForm').addEventListener('submit', function (event) {
+          event.preventDefault();
+          query = document.getElementById('adminNewsSearch').value.trim();
+          filterCategory = document.getElementById('adminNewsCategoryFilter').value;
+          filterStatus = document.getElementById('adminNewsStatusFilter').value;
+          currentPage = 1;
+          renderTable();
+        });
+
+        document.getElementById('adminNewsResetBtn').addEventListener('click', function () {
+          document.getElementById('adminNewsSearch').value = '';
+          document.getElementById('adminNewsCategoryFilter').value = '';
+          document.getElementById('adminNewsStatusFilter').value = '';
+          query = '';
+          filterCategory = '';
+          filterStatus = '';
+          currentPage = 1;
+          renderTable();
+        });
+
+        document.getElementById('newPostBtn').addEventListener('click', function () {
+          resetFormState();
+          document.getElementById('newsEditorSection').scrollIntoView({ behavior: 'smooth', block: 'start' });
+          titleInput.focus();
+        });
+
+        cancelEditBtn.addEventListener('click', resetFormState);
+        document.getElementById('resetNewsFormBtn').addEventListener('click', function () {
+          window.setTimeout(resetFormState, 0);
+        });
+
+        form.addEventListener('submit', function (event) {
+          if (event.defaultPrevented) return;
+          event.preventDefault();
+
+          const id = editPostId.value;
+          const payload = {
+            id: id || 'BV0' + (posts.length + 1),
+            title: titleInput.value.trim(),
+            slug: toSlug(slugInput.value.trim()) || toSlug(titleInput.value.trim()),
+            category: categoryInput.value,
+            date: new Date().toLocaleDateString('vi-VN'),
+            status: statusInput.value,
+            image: coverPreview.getAttribute('src') || '../../public/assets/images/news/news-01-lam-moi-bua-an-salad.jpg',
+            summary: summaryInput.value.trim(),
+            content: contentSource.value,
+            seoTitle: seoTitleInput.value.trim(),
+            seoDesc: seoDescInput.value.trim(),
+            seoKeywords: seoKeywordsInput.value.trim()
+          };
+
+          const existingIdx = posts.findIndex(function (item) { return item.id === id; });
+          if (existingIdx !== -1) {
+            posts[existingIdx] = Object.assign({}, posts[existingIdx], payload);
+          } else {
+            posts.unshift(payload);
+          }
+
+          resetFormState();
+          renderTable();
+          showNotice('Bài viết đã được lưu.');
+        });
+
+        updateCounters();
+        renderTable();
+      });
+    })();
+  </script>
 </body>
 </html>

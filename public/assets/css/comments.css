@@ -1,0 +1,400 @@
+/* comments.css — [R4] TV4: Thành phần Bình luận/Đánh giá & Admin Kiểm duyệt */
+
+/* ==========================================================================
+   1. KHỐI BÌNH LUẬN (news-detail.html) & ĐÁNH GIÁ SAO (product-detail.html)
+   ========================================================================== */
+.feedback-box {
+  margin-top: 40px;
+  padding: 28px;
+  border: 1px solid var(--border-client);
+  border-radius: 16px;
+  background-color: var(--bg-white);
+  box-shadow: var(--shadow-sm);
+}
+
+.feedback-box--spaced {
+  margin-bottom: 44px;
+}
+
+.feedback-box__head {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 14px;
+  padding-bottom: 18px;
+  margin-bottom: 20px;
+  border-bottom: 1px solid var(--border-client);
+}
+
+.feedback-box__title {
+  margin: 0 0 4px;
+  font-size: 22px;
+  color: var(--text-heading);
+}
+
+.feedback-box__sub {
+  margin: 0;
+  font-size: 13.5px;
+  color: var(--text-muted);
+}
+
+.feedback-rating-summary {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  margin-top: 6px;
+  font-size: 14px;
+  font-weight: 600;
+  color: var(--text-heading);
+}
+
+.feedback-stars-static {
+  color: #EAB308;
+  font-size: 16px;
+  letter-spacing: 0.08em;
+}
+
+/* Chuyển nhanh chế độ Thành viên / Khách vãng lai ở GĐ1 */
+.feedback-role-switch {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 4px 6px;
+  border-radius: var(--radius-pill);
+  border: 1px solid var(--border-client);
+  background-color: var(--bg-client-soft);
+  font-size: 12px;
+  color: var(--text-muted);
+}
+
+.feedback-role-btn {
+  padding: 4px 10px;
+  border: 0;
+  border-radius: var(--radius-pill);
+  background: transparent;
+  font-family: var(--font-body);
+  font-size: 12px;
+  font-weight: 600;
+  color: var(--text-body);
+  cursor: pointer;
+}
+
+.feedback-role-btn.is-active {
+  background-color: var(--color-primary);
+  color: var(--bg-white);
+}
+
+/* Danh sách bình luận / đánh giá */
+.feedback-list {
+  list-style: none;
+  margin: 0 0 24px;
+  padding: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+
+.feedback-item {
+  display: flex;
+  align-items: flex-start;
+  gap: 14px;
+  padding: 16px 18px;
+  border: 1px solid #edf2ee;
+  border-radius: 12px;
+  background-color: var(--bg-client-soft);
+}
+
+.feedback-item__avatar {
+  width: 44px;
+  height: 44px;
+  flex: 0 0 44px;
+  border-radius: 50%;
+  object-fit: cover;
+  border: 1px solid var(--border-client);
+  background-color: var(--bg-white);
+}
+
+.feedback-item__body {
+  flex: 1;
+  min-width: 0;
+}
+
+.feedback-item__meta {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px 12px;
+  margin-bottom: 6px;
+}
+
+.feedback-item__author {
+  font-size: 14.5px;
+  color: var(--text-heading);
+}
+
+.feedback-item__stars {
+  color: #EAB308;
+  font-size: 14px;
+  letter-spacing: 0.06em;
+}
+
+.feedback-item__date {
+  font-size: 12.5px;
+  color: var(--text-muted);
+}
+
+.feedback-item__text {
+  margin: 0;
+  font-size: 14.5px;
+  line-height: 1.6;
+  color: var(--text-body);
+}
+
+/* Khối nhắc đăng nhập dành cho Khách */
+.feedback-guest-prompt {
+  padding: 16px 18px;
+  border: 1px dashed var(--border-client);
+  border-radius: 10px;
+  background-color: var(--bg-client-soft);
+  font-size: 14px;
+  color: var(--text-body);
+}
+
+.feedback-guest-prompt[hidden],
+.feedback-form[hidden] {
+  display: none;
+}
+
+.feedback-guest-prompt p {
+  margin: 0;
+}
+
+.feedback-guest-prompt a {
+  font-weight: 700;
+  text-decoration: underline;
+}
+
+/* Form gửi bình luận / đánh giá */
+.feedback-form {
+  padding-top: 18px;
+  border-top: 1px solid var(--border-client);
+}
+
+.feedback-form__field {
+  margin-bottom: 14px;
+}
+
+.feedback-form__field label,
+.feedback-star-label {
+  display: block;
+  margin-bottom: 6px;
+  font-size: 13.5px;
+  font-weight: 600;
+  color: var(--text-heading);
+}
+
+.feedback-req {
+  color: var(--color-error);
+}
+
+.feedback-star-picker {
+  display: inline-flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 4px;
+}
+
+.feedback-star-btn {
+  padding: 2px 4px;
+  border: 0;
+  background: transparent;
+  font-size: 26px;
+  line-height: 1;
+  color: #CBD5E1;
+  cursor: pointer;
+  transition: transform 0.15s ease, color 0.15s ease;
+}
+
+.feedback-star-btn:hover,
+.feedback-star-btn.is-selected {
+  color: #EAB308;
+  transform: scale(1.08);
+}
+
+.feedback-star-hint {
+  margin-left: 8px;
+  font-size: 13px;
+  font-weight: 600;
+  color: var(--text-muted);
+}
+
+.feedback-textarea {
+  width: 100%;
+  min-height: 92px;
+  padding: 12px 14px;
+  border: 1px solid var(--border-client);
+  border-radius: var(--radius-sm);
+  font-family: var(--font-body);
+  font-size: 14.5px;
+  color: var(--text-body);
+  background-color: var(--bg-white);
+  resize: vertical;
+}
+
+.feedback-textarea:focus {
+  outline: none;
+  border-color: var(--color-primary);
+  box-shadow: 0 0 0 3px rgba(46, 111, 64, 0.14);
+}
+
+.feedback-textarea.is-invalid {
+  border-color: var(--color-error);
+  background-color: #FEF2F2;
+}
+
+.feedback-status {
+  margin-top: 12px;
+  padding: 11px 14px;
+  border-radius: var(--radius-sm);
+  border: 1px solid #86EFAC;
+  background-color: #DCFCE7;
+  color: #166534;
+  font-size: 13.5px;
+  font-weight: 600;
+}
+
+.feedback-status[hidden] {
+  display: none;
+}
+
+/* ==========================================================================
+   2. TRANG ADMIN KIỂM DUYỆT BÌNH LUẬN & ĐÁNH GIÁ (admin/comments.html)
+   ========================================================================== */
+.admin-cmt-tabs {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-bottom: 16px;
+  border-bottom: 1px solid var(--border-admin);
+}
+
+.admin-cmt-tab {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  margin-bottom: -1px;
+  padding: 11px 16px;
+  border: 0;
+  border-bottom: 2px solid transparent;
+  background: transparent;
+  font-family: var(--font-body);
+  font-size: 13.5px;
+  font-weight: 600;
+  color: var(--text-muted);
+  cursor: pointer;
+}
+
+.admin-cmt-tab:hover,
+.admin-cmt-tab.is-active {
+  border-bottom-color: var(--color-primary);
+  color: var(--color-primary);
+}
+
+.admin-cmt-tab__badge {
+  padding: 1px 8px;
+  border-radius: 999px;
+  background-color: var(--bg-admin);
+  font-size: 11.5px;
+}
+
+.admin-cmt-tab.is-active .admin-cmt-tab__badge {
+  background-color: var(--color-primary-soft);
+  color: var(--color-primary);
+}
+
+.admin-cmt-user {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  min-width: 175px;
+}
+
+.admin-cmt-user img {
+  width: 36px;
+  height: 36px;
+  border-radius: 50%;
+  object-fit: cover;
+  flex-shrink: 0;
+}
+
+.admin-cmt-user__name {
+  display: block;
+  font-weight: 600;
+  color: var(--text-heading);
+}
+
+.admin-cmt-user__date {
+  display: block;
+  font-size: 11.5px;
+  color: var(--text-muted);
+}
+
+.admin-cmt-target {
+  display: block;
+  max-width: 190px;
+  font-weight: 600;
+  color: var(--color-primary);
+}
+
+.admin-cmt-stars {
+  display: block;
+  margin-top: 2px;
+  color: #EAB308;
+  font-size: 13px;
+}
+
+.admin-cmt-content {
+  max-width: 320px;
+  line-height: 1.5;
+}
+
+.admin-cmt-empty {
+  text-align: center;
+  padding: 24px;
+  color: var(--text-muted);
+}
+
+.admin-cmt-notice {
+  margin: 0 0 16px;
+  padding: 12px 16px;
+  border-radius: 10px;
+  border: 1px solid #BBF7D0;
+  background-color: #DCFCE7;
+  color: var(--color-success);
+  font-weight: 600;
+}
+
+.admin-cmt-notice[hidden] {
+  display: none;
+}
+
+.admin-btn--success {
+  background-color: #DCFCE7;
+  color: var(--color-success);
+}
+
+.admin-btn:disabled {
+  opacity: 0.45;
+  cursor: not-allowed;
+}
+
+@media (max-width: 640px) {
+  .feedback-box {
+    padding: 18px;
+  }
+
+  .feedback-item {
+    padding: 14px;
+  }
+}
