@@ -928,7 +928,8 @@ html {
 }
 
 .orders-admin-table .admin-select {
-  max-width: 150px;
+  min-width: 155px;
+  max-width: 185px;
   font-size: 12px;
 }
 

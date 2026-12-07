@@ -166,6 +166,7 @@
       author.textContent = 'Nguyễn Minh Anh';
       const stars = document.createElement('span');
       stars.className = 'feedback-item__stars';
+      stars.setAttribute('role', 'img');
       stars.setAttribute('aria-label', score + ' trên 5 sao');
       stars.textContent = starsText(score);
       const date = document.createElement('time');

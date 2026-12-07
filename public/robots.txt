@@ -1,4 +1,12 @@
 User-agent: *
 Allow: /
+Disallow: /admin
+Disallow: /admin/
+Disallow: /tai-khoan/
+Disallow: /gio-hang
+Disallow: /thanh-toan
+Disallow: /dang-nhap
+Disallow: /dang-ky
+Disallow: /health
 
-Sitemap: /sitemap.xml
+Sitemap: http://localhost:8080/sitemap.xml

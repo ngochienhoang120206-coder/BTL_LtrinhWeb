@@ -290,6 +290,12 @@ body.admin-body {
   background-color: var(--bg-white);
 }
 
+.admin-select {
+  padding-right: 38px;
+  background-position: right 10px center;
+  text-overflow: ellipsis;
+}
+
 .admin-input:focus,
 .admin-select:focus {
   outline: none;

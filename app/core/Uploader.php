@@ -1,49 +1,115 @@
 <?php
-
 declare(strict_types=1);
 
 class Uploader
 {
-    private const ALLOWED_MIMES = [
-        'image/jpeg' => 'jpg',
-        'image/png'  => 'png',
-        'image/webp' => 'webp',
+    private const MIME_TO_EXT = [
+        'image/jpeg'    => 'jpg',
+        'image/png'     => 'png',
+        'image/webp'    => 'webp',
+        'image/svg+xml' => 'svg',
     ];
 
-    private const MAX_SIZE = 5 * 1024 * 1024; // 5MB
-
     /**
-     * Trả về đường dẫn tương đối để lưu DB (ví dụ: uploads/products/abc123.jpg)
+     * Tải ảnh lên thư mục public/uploads/{subFolder}/
+     *
+     * @param array  $file       Phần tử từ $_FILES['...']
+     * @param string $subFolder  Thư mục con (vd: 'avatars', 'products', 'news', 'banners', 'about')
+     * @param int    $maxBytes   Giới hạn dung lượng (mặc định 5 MB)
+     * @param bool   $allowSvg   Chỉ bật true cho upload Logo công ty
+     * @return array{ok: bool, path?: string, error?: string}
      */
-    public static function uploadImage(array $file, string $subDir): string
-    {
-        if (($file['error'] ?? UPLOAD_ERR_NO_FILE) !== UPLOAD_ERR_OK) {
-            throw new RuntimeException('Tải tệp lên thất bại.');
+    public static function uploadImage(
+        array $file,
+        string $subFolder = 'general',
+        int $maxBytes = 5242880,
+        bool $allowSvg = false
+    ): array {
+        if (!isset($file['error']) || (int) $file['error'] === UPLOAD_ERR_NO_FILE) {
+            return ['ok' => false, 'error' => 'Chưa chọn tệp ảnh để tải lên.'];
         }
 
-        if (($file['size'] ?? 0) > self::MAX_SIZE) {
-            throw new RuntimeException('Ảnh vượt quá dung lượng tối đa 5MB.');
+        if ((int) $file['error'] !== UPLOAD_ERR_OK) {
+            return ['ok' => false, 'error' => 'Quá trình tải ảnh lên bị gián đoạn (mã lỗi ' . (int) $file['error'] . ').'];
+        }
+
+        $tmpName = (string) ($file['tmp_name'] ?? '');
+        if ($tmpName === '' || !is_uploaded_file($tmpName)) {
+            return ['ok' => false, 'error' => 'Tệp tải lên không hợp lệ.'];
+        }
+
+        $size = (int) ($file['size'] ?? 0);
+        if ($size <= 0 || $size > $maxBytes) {
+            $maxMb = round($maxBytes / 1048576, 2);
+            return ['ok' => false, 'error' => "Dung lượng ảnh vượt quá giới hạn tối đa {$maxMb} MB."];
         }
 
         $finfo = new finfo(FILEINFO_MIME_TYPE);
-        $mime = $finfo->file($file['tmp_name']);
-        if (!isset(self::ALLOWED_MIMES[$mime])) {
-            throw new RuntimeException('Chỉ chấp nhận định dạng ảnh JPG, PNG hoặc WEBP.');
+        $mime = (string) $finfo->file($tmpName);
+
+        $allowedMimes = ['image/jpeg', 'image/png', 'image/webp'];
+        if ($allowSvg) {
+            $allowedMimes[] = 'image/svg+xml';
         }
 
-        $safeSubDir = preg_replace('/[^a-z0-9_-]/i', '', $subDir);
-        $targetDir = UPLOAD_PATH . '/' . $safeSubDir;
-        if (!is_dir($targetDir)) {
-            mkdir($targetDir, 0755, true);
+        if (!in_array($mime, $allowedMimes, true) || !isset(self::MIME_TO_EXT[$mime])) {
+            $labels = $allowSvg ? 'JPG, PNG, WEBP, SVG' : 'JPG, PNG, WEBP';
+            return ['ok' => false, 'error' => "Định dạng tệp không hợp lệ. Chỉ chấp nhận {$labels}."];
         }
 
-        $filename = date('Ymd_His') . '_' . bin2hex(random_bytes(6)) . '.' . self::ALLOWED_MIMES[$mime];
+        // Kiểm tra bổ sung cho ảnh raster (chống giả mạo header ảnh)
+        if ($mime !== 'image/svg+xml' && @getimagesize($tmpName) === false) {
+            return ['ok' => false, 'error' => 'Tệp tải lên không phải là hình ảnh hợp lệ.'];
+        }
+
+        $safeFolder = preg_replace('/[^a-z0-9_-]/i', '', $subFolder) ?: 'general';
+        $targetDir = UPLOAD_PATH . '/' . $safeFolder;
+        if (!is_dir($targetDir) && !mkdir($targetDir, 0755, true) && !is_dir($targetDir)) {
+            return ['ok' => false, 'error' => 'Không thể tạo thư mục lưu trữ ảnh trên máy chủ.'];
+        }
+
+        self::ensureUploadProtection();
+
+        $ext = self::MIME_TO_EXT[$mime];
+        $filename = date('Ymd_His') . '_' . bin2hex(random_bytes(6)) . '.' . $ext;
         $destination = $targetDir . '/' . $filename;
 
-        if (!move_uploaded_file($file['tmp_name'], $destination)) {
-            throw new RuntimeException('Không thể lưu tệp hình ảnh lên máy chủ.');
+        if (!move_uploaded_file($tmpName, $destination)) {
+            return ['ok' => false, 'error' => 'Không thể lưu tệp ảnh lên máy chủ.'];
         }
 
-        return 'uploads/' . $safeSubDir . '/' . $filename;
+        return [
+            'ok'   => true,
+            'path' => 'uploads/' . $safeFolder . '/' . $filename,
+        ];
+    }
+
+    /** Xóa ảnh cũ (chỉ cho phép xóa tệp nằm trong public/uploads/) */
+    public static function delete(?string $relativePath): void
+    {
+        if ($relativePath === null || !str_starts_with($relativePath, 'uploads/')) {
+            return;
+        }
+        $fullPath = realpath(PUBLIC_PATH . '/' . $relativePath);
+        $uploadsRoot = realpath(UPLOAD_PATH);
+        if ($fullPath !== false && $uploadsRoot !== false && str_starts_with($fullPath, $uploadsRoot) && is_file($fullPath)) {
+            @unlink($fullPath);
+        }
+    }
+
+    /** Ghi .htaccess chặn thực thi PHP bên trong public/uploads/ */
+    private static function ensureUploadProtection(): void
+    {
+        if (!is_dir(UPLOAD_PATH)) {
+            @mkdir(UPLOAD_PATH, 0755, true);
+        }
+        $htaccess = UPLOAD_PATH . '/.htaccess';
+        if (!is_file($htaccess)) {
+            $rules = "<FilesMatch \"\\.(php|phtml|phar|php5|php7|php8)$\">\n"
+                . "    Require all denied\n"
+                . "</FilesMatch>\n"
+                . "Options -Indexes\n";
+            @file_put_contents($htaccess, $rules);
+        }
     }
 }
