@@ -9,5 +9,6 @@ Thumbs.db
 *.log
 
 # Bỏ qua ảnh người dùng upload thử nghiệm nhưng vẫn giữ cấu trúc thư mục rỗng bằng .gitkeep
-public/uploads/*/*
+public/uploads/*
 !public/uploads/*/.gitkeep
+!public/uploads/.htaccess

@@ -34,32 +34,32 @@
       <nav class="admin-nav" aria-label="Điều hướng quản trị">
         <p class="admin-nav__group">Tổng quan</p>
         <ul class="admin-nav__list">
-          <li><a class="admin-nav__link" href="dashboard.html"><span>Bảng điều khiển</span><span class="admin-nav__tag">C3</span></a></li>
+          <li><a class="admin-nav__link" href="dashboard.html"><span>Bảng điều khiển</span></a></li>
         </ul>
 
-        <p class="admin-nav__group">Hệ thống & Liên hệ (TV1)</p>
+        <p class="admin-nav__group">Hệ thống & Liên hệ</p>
         <ul class="admin-nav__list">
-          <li><a class="admin-nav__link" href="settings.html"><span>Cấu hình & Trang chủ</span><span class="admin-nav__tag">R1</span></a></li>
-          <li><a class="admin-nav__link" href="contacts.html"><span>Liên hệ khách hàng</span><span class="admin-nav__tag">R1</span></a></li>
+          <li><a class="admin-nav__link" href="settings.html"><span>Cấu hình & Trang chủ</span></a></li>
+          <li><a class="admin-nav__link" href="contacts.html"><span>Liên hệ khách hàng</span></a></li>
         </ul>
 
-        <p class="admin-nav__group">Người dùng & Nội dung (TV2)</p>
+        <p class="admin-nav__group">Người dùng & Nội dung</p>
         <ul class="admin-nav__list">
-          <li><a class="admin-nav__link" href="users.html"><span>Quản lý người dùng</span><span class="admin-nav__tag">C6</span></a></li>
-          <li><a class="admin-nav__link" href="about.html"><span>Trang Giới thiệu</span><span class="admin-nav__tag">R2</span></a></li>
-          <li><a class="admin-nav__link" href="faqs.html"><span>Câu hỏi Hỏi/đáp (FAQ)</span><span class="admin-nav__tag">R2</span></a></li>
+          <li><a class="admin-nav__link" href="users.html"><span>Quản lý người dùng</span></a></li>
+          <li><a class="admin-nav__link" href="about.html"><span>Trang Giới thiệu</span></a></li>
+          <li><a class="admin-nav__link" href="faqs.html"><span>Câu hỏi Hỏi/đáp (FAQ)</span></a></li>
         </ul>
 
-        <p class="admin-nav__group">Kinh doanh & Salad (TV3)</p>
+        <p class="admin-nav__group">Kinh doanh & Salad</p>
         <ul class="admin-nav__list">
-          <li><a class="admin-nav__link" href="products.html"><span>Sản phẩm & Bảng giá</span><span class="admin-nav__tag">R3</span></a></li>
-          <li><a class="admin-nav__link" href="orders.html"><span>Giỏ hàng & Đơn hàng</span><span class="admin-nav__tag">R3</span></a></li>
+          <li><a class="admin-nav__link" href="products.html"><span>Sản phẩm & Bảng giá</span></a></li>
+          <li><a class="admin-nav__link" href="orders.html"><span>Giỏ hàng & Đơn hàng</span></a></li>
         </ul>
 
-        <p class="admin-nav__group">Tin tức & Cộng đồng (TV4)</p>
+        <p class="admin-nav__group">Tin tức & Cộng đồng</p>
         <ul class="admin-nav__list">
-          <li><a class="admin-nav__link" href="news.html"><span>Tin tức & SEO</span><span class="admin-nav__tag">R4</span></a></li>
-          <li><a class="admin-nav__link is-active" href="comments.html" aria-current="page"><span>Bình luận & Đánh giá</span><span class="admin-nav__tag">R4</span></a></li>
+          <li><a class="admin-nav__link" href="news.html"><span>Tin tức & SEO</span></a></li>
+          <li><a class="admin-nav__link is-active" href="comments.html" aria-current="page"><span>Bình luận & Đánh giá</span></a></li>
         </ul>
       </nav>
     </aside>
@@ -97,18 +97,18 @@
         <p id="adminCmtNotice" class="admin-cmt-notice" role="status" aria-live="polite" hidden></p>
 
         <div class="admin-cmt-tabs" role="tablist" aria-label="Phân loại nội dung kiểm duyệt">
-          <button type="button" class="admin-cmt-tab is-active" role="tab" aria-selected="true" data-cmt-tab="all">
+          <button id="tabCmtAll" type="button" class="admin-cmt-tab is-active" role="tab" aria-selected="true" aria-controls="cmtTablePanel" data-cmt-tab="all">
             Tất cả <span id="countTabAll" class="admin-cmt-tab__badge">8</span>
           </button>
-          <button type="button" class="admin-cmt-tab" role="tab" aria-selected="false" data-cmt-tab="review">
+          <button id="tabCmtReview" type="button" class="admin-cmt-tab" role="tab" aria-selected="false" aria-controls="cmtTablePanel" data-cmt-tab="review">
             Đánh giá sản phẩm <span id="countTabReview" class="admin-cmt-tab__badge">4</span>
           </button>
-          <button type="button" class="admin-cmt-tab" role="tab" aria-selected="false" data-cmt-tab="article">
+          <button id="tabCmtArticle" type="button" class="admin-cmt-tab" role="tab" aria-selected="false" aria-controls="cmtTablePanel" data-cmt-tab="article">
             Bình luận bài viết <span id="countTabArticle" class="admin-cmt-tab__badge">4</span>
           </button>
         </div>
 
-        <section class="admin-card" aria-labelledby="cmtTableTitle">
+        <section id="cmtTablePanel" class="admin-card" role="tabpanel" aria-labelledby="tabCmtAll">
           <div class="admin-card-head">
             <h2 id="cmtTableTitle" class="admin-card-head__title">Danh sách kiểm duyệt</h2>
           </div>
