@@ -7,23 +7,23 @@ INSERT INTO users (
   address_street, address_ward, address_city, is_locked, lock_reason
 ) VALUES
 ('ND001', 'Nguyễn Minh Quân', 'admin@verdesana.vn', '0901234567',
- '$2y$10$92IXUNpkjO0rOQ5byMi.Ye4oKoEa3Ro9llC/.og/at2uheWG/igi.', 'admin',
+ '$2y$10$5VTosYnqZ1WT5PnwJtr0L.JZxh1okFX2YGxqDYQ1kiZu.M.u997x.', 'admin',
  'assets/images/avatars/avatar-default.png',
  '268 Lý Thường Kiệt', 'Phường Diên Hồng', 'TP. Hồ Chí Minh', 0, NULL),
 ('ND002', 'Nguyễn Minh Anh', 'minhanh@example.com', '0901234567',
- '$2y$10$92IXUNpkjO0rOQ5byMi.Ye4oKoEa3Ro9llC/.og/at2uheWG/igi.', 'member',
+ '$2y$10$5VTosYnqZ1WT5PnwJtr0L.JZxh1okFX2YGxqDYQ1kiZu.M.u997x.', 'member',
  'assets/images/avatars/avatar-member-01.jpg',
  '45 Trần Hưng Đạo', 'Phường Cầu Ông Lãnh', 'TP. Hồ Chí Minh', 0, NULL),
 ('ND003', 'Trần Minh', 'minh.tran@example.com', '0987654321',
- '$2y$10$92IXUNpkjO0rOQ5byMi.Ye4oKoEa3Ro9llC/.og/at2uheWG/igi.', 'member',
+ '$2y$10$5VTosYnqZ1WT5PnwJtr0L.JZxh1okFX2YGxqDYQ1kiZu.M.u997x.', 'member',
  'assets/images/avatars/avatar-member-02.jpg',
  '45 Nguyễn Tri Phương', 'Phường Vườn Lài', 'TP. Hồ Chí Minh', 0, NULL),
 ('ND004', 'Lê Anh', 'anh.le@example.com', '0932111222',
- '$2y$10$92IXUNpkjO0rOQ5byMi.Ye4oKoEa3Ro9llC/.og/at2uheWG/igi.', 'member',
+ '$2y$10$5VTosYnqZ1WT5PnwJtr0L.JZxh1okFX2YGxqDYQ1kiZu.M.u997x.', 'member',
  'assets/images/avatars/avatar-default.png',
  '12 Sư Vạn Hạnh', 'Phường Hòa Hưng', 'TP. Hồ Chí Minh', 0, NULL),
 ('ND005', 'Võ Thành Đạt', 'dat.vo@example.com', '0978123456',
- '$2y$10$92IXUNpkjO0rOQ5byMi.Ye4oKoEa3Ro9llC/.og/at2uheWG/igi.', 'member',
+ '$2y$10$5VTosYnqZ1WT5PnwJtr0L.JZxh1okFX2YGxqDYQ1kiZu.M.u997x.', 'member',
  'assets/images/avatars/avatar-default.png',
  '88 Cách Mạng Tháng Tám', 'Phường Bàn Cờ', 'TP. Hồ Chí Minh', 1, 'spam');
 
